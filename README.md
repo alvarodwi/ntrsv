@@ -34,8 +34,8 @@ songs are loaded from:
 public/songs.json
 
 structure is simple and it's easy to change it around too,
-currently listing 35 songs that are available in game
-[valid per 2026/05/16]
+currently listing 87 songs that are available in game
+[valid per 2026/11/15]
 
 ---
 

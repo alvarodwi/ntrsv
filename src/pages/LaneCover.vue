@@ -3,7 +3,7 @@ import { AnimatePresence, motion } from 'motion-v'
 import { onMounted } from 'vue'
 
 import { useLaneSync } from '@/composables/useLaneSync'
-import { laneChannel } from '@/services/channel'
+import { postLaneEvent } from '@/services/channel'
 import { onCustomSongsChange } from '@/services/songService'
 import { useRandomizerStore } from '@/stores/randomizerStore'
 import { useSongStore } from '@/stores/songStore'
@@ -20,7 +20,7 @@ onMounted(async () => {
   lane.init()
   onCustomSongsChange(() => songs.load())
 
-  laneChannel.postMessage({ type: 'REQUEST_STATE' })
+  postLaneEvent({ type: 'REQUEST_STATE' })
 })
 
 function randomize() {

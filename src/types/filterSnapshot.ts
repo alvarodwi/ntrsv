@@ -6,4 +6,5 @@ export type FilterSnapshot = {
   albums: string[]
   minRating: number
   maxRating: number
+  includePaid: boolean
 }

@@ -17,6 +17,14 @@ export const useSongStore = defineStore('songs', {
     allTags: (state) => [...new Set(state.songs.flatMap((s) => s.tags))].sort(),
 
     allAlbums: (state) => [...new Map(state.songs.map((s) => [s.album.code, s.album])).values()],
+
+    // Album codes with no free song in the active list.
+    paidOnlyAlbums: (state) => {
+      const withFree = new Set(
+        state.songs.filter((s) => s.access === 'free').map((s) => s.album.code),
+      )
+      return new Set(state.songs.map((s) => s.album.code).filter((code) => !withFree.has(code)))
+    },
   },
 
   actions: {
