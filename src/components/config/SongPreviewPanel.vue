@@ -31,75 +31,48 @@ const currentSongCount = computed(() => songs.songs.length)
 </script>
 
 <template>
-  <section class="flex h-full flex-col gap-4">
-    <!-- top bar -->
-    <div class="flex items-center justify-between gap-3">
+  <section class="flex flex-col gap-5">
+    <div class="flex items-end justify-between gap-3">
       <div>
-        <h3 class="text-charcoal text-sm font-semibold dark:text-white">Library Preview</h3>
-        <p class="text-charcoal/50 mt-0.5 text-xs dark:text-white/50">
-          Random sample from current dataset
-        </p>
+        <h3 class="text-lg font-bold">Library Preview</h3>
+        <p class="ink-soft mt-0.5 text-sm">Random sample from current dataset</p>
       </div>
-
       <button
-        class="border-charcoal/10 text-charcoal hover:border-purple/20 hover:bg-purple/10 dark:bg-charcoal/50 flex flex-row rounded-full border bg-white/50 px-4 py-2 text-xs font-medium tracking-wide uppercase transition-all duration-150 dark:border-white/10 dark:text-white"
+        class="focus press rule-ink hover:bg-charcoal/6 dark:hover:bg-cream/8 flex items-center gap-2 border-[1.5px] px-4 py-2 text-sm font-semibold"
         @click="shufflePreview"
       >
-        <div class="i-ph-shuffle-angular my-auto mr-2" />
+        <div class="i-ph-shuffle-bold" />
         Shuffle
       </button>
     </div>
 
-    <!-- preview list -->
-
-    <div
-      v-for="song in previewSongs"
-      :key="song.id"
-      class="group hover:border-purple/10 rounded-[18px] border border-transparent bg-white/45 p-4 transition-all duration-150 hover:bg-white/70 dark:bg-white/5 dark:hover:bg-white/10"
-    >
-      <!-- top row -->
-      <div class="flex items-start justify-between gap-2">
-        <!-- title -->
-        <div class="min-w-0 flex-1">
-          <div class="text-charcoal max-w-75% truncate text-sm font-semibold dark:text-white">
-            {{ song.title }}
-          </div>
-
-          <div class="text-charcoal/55 mt-1 truncate text-xs dark:text-white/55">
-            {{ song.artists.join(', ') }}
-          </div>
+    <ul class="rule-ink border-t-2">
+      <li v-for="song in previewSongs" :key="song.id" class="rule border-b py-4">
+        <div class="flex items-baseline gap-2">
+          <span class="min-w-0 truncate text-base font-bold">{{ song.title }}</span>
+          <span
+            class="border-charcoal/30 dark:border-cream/30 min-w-6 flex-1 -translate-y-1 border-b-2 border-dotted"
+            aria-hidden="true"
+          />
+          <span class="text-purple-ink dark:text-purple-night shrink-0 text-sm font-bold">
+            {{ song.album.code }}
+          </span>
+          <span class="text-coral-ink dark:text-coral shrink-0 text-sm font-semibold uppercase">
+            {{ song.access }}
+          </span>
         </div>
-
-        <!-- album -->
-        <div
-          class="bg-purple/10 text-purple shrink-0 rounded-full px-2.5 py-1 text-[0.65rem] font-semibold tracking-wide uppercase"
-        >
-          {{ song.album.code }}
+        <div class="ink-soft mt-1 truncate text-sm">{{ song.artists.join(', ') }}</div>
+        <div class="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-[0.8125rem] tabular-nums">
+          <span v-for="(rating, diff) in song.charts" :key="diff">
+            <span class="ink-soft">{{ diff }}</span>
+            <span class="ml-1 font-bold">{{ rating }}</span>
+          </span>
         </div>
-        <div
-          class="bg-coral/10 text-coral shrink-0 rounded-full px-2.5 py-1 text-[0.65rem] font-semibold tracking-wide uppercase"
-        >
-          {{ song.access }}
-        </div>
-      </div>
+      </li>
+    </ul>
 
-      <!-- difficulties -->
-      <div class="mt-3 flex flex-wrap gap-1.5">
-        <div
-          v-for="(rating, diff) in song.charts"
-          :key="diff"
-          class="bg-charcoal/[0.04] text-charcoal/70 rounded-full px-2 py-1 text-[0.65rem] font-medium dark:bg-white/[0.04] dark:text-white/70"
-        >
-          {{ diff }} {{ rating }}
-        </div>
-      </div>
-    </div>
-
-    <!-- footer -->
-    <div
-      class="bg-charcoal/[0.03] text-charcoal/60 flex items-center justify-between rounded-full px-4 py-2 text-xs dark:bg-white/[0.03] dark:text-white/60"
-    >
-      <span>Sample size: {{ previewSize }} out of {{ currentSongCount }} songs</span>
-    </div>
+    <p class="ink-soft text-sm tabular-nums">
+      Sample size: {{ previewSize }} out of {{ currentSongCount }} songs
+    </p>
   </section>
 </template>

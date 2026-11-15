@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { AnimatePresence, motion } from 'motion-v'
+import { motion } from 'motion-v'
 import { onMounted } from 'vue'
 
 import { useLaneSync } from '@/composables/useLaneSync'
@@ -29,118 +29,74 @@ function randomize() {
 </script>
 
 <template>
-  <div class="relative flex h-screen flex-col overflow-hidden bg-[#0d0d0f] text-white">
-    <!-- glow -->
-    <AnimatePresence mode="wait">
-      <motion.div
-        v-if="lane.selected.value"
-        :key="lane.selected.value.difficulty"
-        :initial="{ opacity: 0 }"
-        :animate="{ opacity: 0.15 }"
-        :exit="{ opacity: 0 }"
-        :transition="{
-          duration: 0.35,
-          ease: 'easeOut',
-        }"
-        class="pointer-events-none absolute inset-0 blur-3xl"
-        :class="difficultyClasses[lane.selected.value.difficulty].solidBg"
+  <!-- always opaque: the body is what hides the notes -->
+  <div
+    class="bg-lane text-cream relative flex h-screen flex-col justify-end overflow-hidden p-3 font-sans"
+  >
+    <!-- standby -->
+    <motion.div
+      v-if="!lane.selected.value"
+      :animate="{ opacity: [0.6, 1, 0.6] }"
+      :transition="{ duration: 4, repeat: Infinity, ease: 'easeInOut' }"
+      class="border-cream/25 border-t-2 pt-3 pb-1"
+    >
+      <div class="condensed text-3xl leading-none font-black">Standing By</div>
+      <p class="text-cream/75 mt-1.5 text-sm">Randomize from the main window</p>
+    </motion.div>
+
+    <!-- active -->
+    <motion.div
+      v-else
+      :key="`${lane.selected.value.song.id}-${lane.selected.value.difficulty}`"
+      :initial="{ opacity: 0, y: 4 }"
+      :animate="{ opacity: 1, y: 0 }"
+      :transition="{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }"
+    >
+      <div
+        class="h-1.5 w-full"
+        :class="difficultyClasses[lane.selected.value.difficulty].band"
+        aria-hidden="true"
       />
-    </AnimatePresence>
 
-    <!-- content -->
-    <div class="relative z-10 flex flex-1 flex-col justify-end p-3">
-      <!-- empty -->
-      <motion.div
-        v-if="!lane.selected.value"
-        :animate="{ opacity: [0.45, 0.7, 0.45] }"
-        :transition="{
-          duration: 4,
-          repeat: Infinity,
-          ease: 'easeInOut',
-        }"
-        class="my-2 flex flex-col items-center gap-2 text-center"
-      >
-        <!-- icon -->
-        <div class="i-ph-waveform text-5xl text-white/10" />
+      <div class="flex items-end gap-4 pt-2.5">
+        <div
+          class="condensed text-[4.5rem] leading-[0.8] font-black tabular-nums"
+          :class="difficultyClasses[lane.selected.value.difficulty].laneText"
+        >
+          {{ lane.selected.value.song.charts[lane.selected.value.difficulty] }}
+        </div>
 
-        <!-- title -->
-        <div class="text-[0.7rem] tracking-[0.28em] text-white/35 uppercase">Standing By</div>
-
-        <!-- hint -->
-        <p class="text-sm text-white/25">Randomize from the main window</p>
-      </motion.div>
-
-      <!-- active -->
-      <motion.div
-        v-else
-        :key="lane.selected.value.song.id"
-        :initial="{ opacity: 0, y: 2 }"
-        :animate="{ opacity: 1, y: 0 }"
-        :transition="{
-          duration: 0.35,
-          ease: 'easeOut',
-        }"
-        class="rounded-[24px] border border-white/5 bg-white/[0.03] p-3 backdrop-blur-xl"
-      >
-        <!-- top row -->
-        <div class="flex items-start gap-3">
-          <!-- rating -->
-          <div
-            class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border text-2xl font-black"
-            :class="difficultyClasses[lane.selected.value.difficulty].card"
-          >
-            {{ lane.selected.value.song.charts[lane.selected.value.difficulty] }}
+        <div class="min-w-0 flex-1">
+          <div class="flex items-baseline gap-2 text-[0.6875rem] font-bold tracking-[0.06em]">
+            <span :class="difficultyClasses[lane.selected.value.difficulty].laneText">
+              {{ lane.selected.value.difficulty }}
+            </span>
+            <span class="text-cream/75 truncate">{{ lane.selected.value.song.album.code }}</span>
           </div>
-
-          <!-- info -->
-          <div class="min-w-0 flex-1">
-            <!-- top metadata -->
-            <div class="mb-1 flex items-center gap-2">
-              <div
-                class="text-[0.6rem] font-semibold tracking-[0.18em] uppercase"
-                :class="difficultyClasses[lane.selected.value.difficulty].text"
-              >
-                {{ lane.selected.value.difficulty }}
-              </div>
-
-              <div class="h-1 w-1 rounded-full bg-white/20" />
-
-              <div class="truncate text-[0.65rem] text-white/40">
-                {{ lane.selected.value.song.album.code }}
-              </div>
-            </div>
-
-            <!-- title -->
-            <div class="truncate text-lg leading-tight font-black">
-              {{ lane.selected.value.song.title }}
-            </div>
-
-            <!-- artists -->
-            <div class="mt-1 truncate text-xs text-white/55">
-              {{ lane.selected.value.song.artists.join(', ') }}
-            </div>
+          <div class="truncate text-xl leading-tight font-extrabold [font-stretch:85%]">
+            {{ lane.selected.value.song.title }}
+          </div>
+          <div class="text-cream/75 truncate text-xs">
+            {{ lane.selected.value.song.artists.join(', ') }}
           </div>
         </div>
 
-        <!-- bottom row -->
-        <div class="mt-3 flex items-center justify-between gap-3">
-          <!-- hint -->
-          <div class="text-[0.6rem] text-white/30">
-            <template v-if="randomizer.noMatch">No charts match the current filters</template>
-          </div>
-
-          <!-- button -->
+        <div class="flex shrink-0 flex-col items-end gap-1">
+          <span
+            v-if="randomizer.noMatch"
+            class="text-cream/75 max-w-40 text-right text-[0.6875rem]"
+          >
+            No charts match the current filters
+          </span>
           <button
-            class="flex items-center gap-1.5 rounded-full px-4 py-2 text-[0.7rem] font-semibold tracking-wide uppercase transition-all duration-150 hover:-translate-y-0.5 hover:scale-[1.02] active:translate-y-0 active:scale-[0.98]"
-            :class="difficultyClasses[lane.selected.value.difficulty].button"
+            class="focus focus-visible:outline-cream bg-gold hover:bg-gold/85 flex items-center gap-1.5 px-4 py-2 text-[0.8125rem] font-extrabold tracking-[0.04em] text-black uppercase transition-[background-color,transform] duration-150 ease-out active:translate-y-px motion-reduce:transition-none"
             @click="randomize"
           >
-            <div class="i-ph-arrow-clockwise text-sm" />
-
-            <span>Randomize</span>
+            <div class="i-ph-shuffle-bold text-sm" />
+            Randomize
           </button>
         </div>
-      </motion.div>
-    </div>
+      </div>
+    </motion.div>
   </div>
 </template>

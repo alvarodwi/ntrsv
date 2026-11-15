@@ -1,56 +1,65 @@
 // @unocss-include
 // Literal class strings so UnoCSS can find them; colors live in uno.config.ts (theme.colors.diff).
+// Game colors are used as fills and rules; text uses the contrast-safe ink/night variants.
 import type { Difficulty } from '@/types/difficulty'
-
-const filterOff =
-  'bg-white/40 dark:bg-charcoal/40 text-charcoal/60 dark:text-white/60 hover:bg-white/5 dark:hover:bg-charcoal/5'
 
 export const difficultyClasses: Record<
   Difficulty,
   {
+    /** text on the themed page (cream or charcoal) */
     text: string
-    softBg: string
-    solidBg: string
-    card: string
-    button: string
-    filterOn: string
+    /** large display text (>= 3:1 is enough): keeps the game red for HARD in dark */
+    display: string
+    /** text on the always-dark lane cover */
+    laneText: string
+    /** solid fill with black text */
+    fill: string
+    /** light wash behind a selected cell */
+    tint: string
+    /** colored rule or band */
+    band: string
+    border: string
     filterOff: string
   }
 > = {
   CASUAL: {
-    text: 'text-diff-casual',
-    softBg: 'bg-diff-casual/10',
-    solidBg: 'bg-diff-casual',
-    card: 'border-diff-casual/30 bg-diff-casual/15 text-diff-casual',
-    button: 'bg-diff-casual text-black hover:brightness-110',
-    filterOn: 'border-diff-casual bg-diff-casual/20 text-diff-casual',
-    filterOff: `border-diff-casual/20 ${filterOff}`,
+    text: 'text-diff-ink-casual dark:text-diff-casual',
+    display: 'text-diff-ink-casual dark:text-diff-casual',
+    laneText: 'text-diff-casual',
+    fill: 'bg-diff-casual text-black',
+    tint: 'bg-diff-casual/12',
+    band: 'bg-diff-casual',
+    border: 'border-diff-casual',
+    filterOff: 'hover:bg-diff-casual/15',
   },
   NORMAL: {
-    text: 'text-diff-normal',
-    softBg: 'bg-diff-normal/10',
-    solidBg: 'bg-diff-normal',
-    card: 'border-diff-normal/30 bg-diff-normal/15 text-diff-normal',
-    button: 'bg-diff-normal text-black hover:brightness-110',
-    filterOn: 'border-diff-normal bg-diff-normal/20 text-diff-normal',
-    filterOff: `border-diff-normal/20 ${filterOff}`,
+    text: 'text-diff-ink-normal dark:text-diff-normal',
+    display: 'text-diff-ink-normal dark:text-diff-normal',
+    laneText: 'text-diff-normal',
+    fill: 'bg-diff-normal text-black',
+    tint: 'bg-diff-normal/12',
+    band: 'bg-diff-normal',
+    border: 'border-diff-normal',
+    filterOff: 'hover:bg-diff-normal/15',
   },
   HARD: {
-    text: 'text-diff-hard',
-    softBg: 'bg-diff-hard/10',
-    solidBg: 'bg-diff-hard',
-    card: 'border-diff-hard/30 bg-diff-hard/15 text-diff-hard',
-    button: 'bg-diff-hard text-black hover:brightness-110',
-    filterOn: 'border-diff-hard bg-diff-hard/20 text-diff-hard',
-    filterOff: `border-diff-hard/20 ${filterOff}`,
+    text: 'text-diff-ink-hard dark:text-diff-night-hard',
+    display: 'text-diff-ink-hard dark:text-diff-hard',
+    laneText: 'text-diff-hard',
+    fill: 'bg-diff-hard text-black',
+    tint: 'bg-diff-hard/12',
+    band: 'bg-diff-hard',
+    border: 'border-diff-hard',
+    filterOff: 'hover:bg-diff-hard/15',
   },
   EXPERT: {
-    text: 'text-diff-expert',
-    softBg: 'bg-diff-expert/10',
-    solidBg: 'bg-diff-expert',
-    card: 'border-diff-expert/30 bg-diff-expert/15 text-diff-expert',
-    button: 'bg-diff-expert text-black hover:brightness-110',
-    filterOn: 'border-diff-expert bg-diff-expert/20 text-diff-expert',
-    filterOff: `border-diff-expert/20 ${filterOff}`,
+    text: 'text-diff-ink-expert dark:text-diff-expert',
+    display: 'text-diff-ink-expert dark:text-diff-expert',
+    laneText: 'text-diff-expert',
+    fill: 'bg-diff-expert text-black',
+    tint: 'bg-diff-expert/12',
+    band: 'bg-diff-expert',
+    border: 'border-diff-expert',
+    filterOff: 'hover:bg-diff-expert/15',
   },
 }

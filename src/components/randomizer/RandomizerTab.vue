@@ -15,22 +15,26 @@ function randomize() {
 </script>
 
 <template>
-  <div class="flex flex-col gap-6">
-    <!-- action -->
-    <div class="flex justify-center">
+  <!-- DOM order = mobile order (result, filters, pinned Randomize); desktop places the button under the result -->
+  <div
+    class="flex flex-1 flex-col md:grid md:grid-cols-[minmax(0,1fr)_minmax(22rem,34rem)] md:grid-rows-[1fr_auto]"
+  >
+    <ResultPanel class="md:col-start-1 md:row-start-1 md:pr-10 md:pl-8 lg:pl-12" />
+
+    <FilterPanel
+      class="rule md:border-l-charcoal md:dark:border-l-cream md:col-start-2 md:row-span-2 md:row-start-1 md:border-l"
+    />
+
+    <div
+      class="paper rule-ink sticky bottom-0 z-10 border-t-2 px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] md:static md:col-start-1 md:row-start-2 md:border-t-0 md:pt-0 md:pr-10 md:pb-10 md:pl-8 lg:pl-12"
+    >
       <button
-        class="bg-gold dark:bg-gold/60 text-charcoal flex flex-row rounded-full px-8 py-3 text-sm font-semibold tracking-[0.15em] uppercase shadow-lg transition-all duration-150 hover:-translate-y-0.5 hover:scale-[1.02] hover:shadow-xl active:translate-y-0 active:scale-[0.98] dark:text-white dark:shadow-xl dark:hover:shadow-2xl"
+        class="focus bg-gold hover:bg-gold/85 border-charcoal dark:border-cream flex h-14 w-full items-center justify-center gap-3 border-2 text-lg font-extrabold tracking-[0.04em] text-black uppercase transition-[background-color,transform] duration-150 ease-out active:translate-y-px motion-reduce:transition-none md:h-16"
         @click="randomize"
       >
-        <div class="i-ph-sparkle my-auto mr-2 text-lg" />
-        Randomize
+        <div class="i-ph-shuffle-bold text-xl" />
+        <span class="condensed text-xl">Randomize</span>
       </button>
-    </div>
-
-    <!-- content -->
-    <div class="grid grid-cols-1 gap-4 md:grid-cols-[1.1fr_0.9fr]">
-      <ResultPanel />
-      <FilterPanel />
     </div>
   </div>
 </template>

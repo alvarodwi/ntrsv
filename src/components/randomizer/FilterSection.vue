@@ -4,15 +4,11 @@ defineProps<{ title: string }>()
 </script>
 
 <template>
-  <div class="flex flex-col gap-3">
-    <h3
-      class="text-charcoal/70 text-[0.7rem] font-semibold tracking-[0.18em] uppercase dark:text-white/70"
-    >
-      {{ title }}
-    </h3>
-
-    <div class="flex flex-wrap gap-2">
-      <slot />
+  <section class="rule border-b py-5">
+    <div class="mb-3 flex items-baseline justify-between gap-3">
+      <h3 class="text-[0.8125rem] font-bold tracking-[0.06em] uppercase">{{ title }}</h3>
+      <slot name="meta" />
     </div>
-  </div>
+    <slot />
+  </section>
 </template>

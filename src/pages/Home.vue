@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { motion } from 'motion-v'
 import { onMounted, ref } from 'vue'
 
 import ConfigTab from '@/components/config/ConfigTab.vue'
@@ -36,102 +35,95 @@ function openLaneCover() {
 
 const version = __APP_VERSION__
 const theme = useThemeStore()
+
+const tabBase =
+  'focus press flex h-full items-center border-b-4 px-5 text-[0.9375rem] font-semibold transition-colors duration-150'
 </script>
 
 <template>
-  <div class="bg-cream dark:bg-charcoal relative flex min-h-dvh flex-col overflow-hidden">
-    <motion.div
-      :animate="{
-        x: [0, 18, -10, 0],
-        y: [0, -10, 6, 0],
-        scale: [1, 1.08, 1],
-        opacity: [0.24, 0.34, 0.24],
-      }"
-      :transition="{
-        duration: 22,
-        repeat: Infinity,
-        ease: 'easeInOut',
-      }"
-      class="pointer-events-none absolute inset-0 z-0 bg-[radial-gradient(circle_at_50%_65%,#f4cb8f_0%,transparent_72%)]"
-    />
+  <div class="paper ink flex min-h-dvh flex-col font-sans">
+    <h1 class="sr-only">NIKKE Tracing the Stars Random Selector (NTRSV)</h1>
 
-    <button
-      class="bg-charcoal/90 dark:text-charcoal fixed right-4 bottom-4 z-100 rounded-xl p-2 text-white shadow-lg backdrop-blur-md transition-all duration-150 hover:scale-[1.03] active:scale-[0.97] md:p-4 dark:bg-white/90 dark:shadow-[0_8px_24px_rgba(0,0,0,0.28)]"
-      @click="theme.toggleTheme()"
+    <!-- desktop top bar -->
+    <header
+      class="rule-ink hidden h-16 grid-cols-[1fr_auto_1fr] items-center border-b-2 px-8 md:grid lg:px-12"
     >
-      <div v-if="theme.theme === 'light'" class="i-ph-sun text-lg" />
-      <div v-else class="i-ph-moon text-lg" />
-    </button>
+      <div class="flex items-baseline gap-3">
+        <span class="condensed text-[1.75rem] leading-none font-black">NTRSV</span>
+        <span class="ink-soft hidden text-[0.8125rem] lg:inline">tracing the stars</span>
+      </div>
 
-    <header class="font-display relative z-20">
-      <div
-        class="absolute top-4 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-4 md:flex"
-      >
-        <h1 class="sr-only">NIKKE Tracing the Stars Random Selector (NTRSV)</h1>
-
+      <nav class="flex h-16 self-stretch" aria-label="Main">
         <button
-          class="border-purple/20 bg-purple/10 text-charcoal hover:bg-purple/20 hover:border-purple/40 rounded-full border px-5 py-2 text-sm font-semibold tracking-wide uppercase backdrop-blur-md transition-all duration-150 hover:-translate-y-0.5 dark:text-white/75"
+          :class="[
+            tabBase,
+            activeTab === 'randomizer'
+              ? 'border-gold bg-gold/30 dark:bg-gold/12'
+              : 'ink-soft hover:bg-gold/15 hover:text-charcoal dark:hover:text-cream border-transparent',
+          ]"
+          :aria-current="activeTab === 'randomizer' ? 'page' : undefined"
+          @click="activeTab = 'randomizer'"
+        >
+          Randomizer
+        </button>
+        <button
+          :class="[
+            tabBase,
+            activeTab === 'config'
+              ? 'border-purple bg-purple/25'
+              : 'ink-soft hover:bg-purple/15 hover:text-charcoal dark:hover:text-cream border-transparent',
+          ]"
+          :aria-current="activeTab === 'config' ? 'page' : undefined"
+          @click="activeTab = 'config'"
+        >
+          Config
+        </button>
+      </nav>
+
+      <div class="flex items-center justify-end gap-2">
+        <button
+          class="focus press rule-ink hover:bg-charcoal/6 dark:hover:bg-cream/8 h-9 border-[1.5px] px-4 text-sm font-semibold"
           @click="openLaneCover"
         >
           Use Lane Cover
         </button>
-
-        <div
-          class="border-charcoal/5 dark:bg-charcoal/60 flex items-center gap-2 rounded-full border bg-white/70 p-1 shadow-sm backdrop-blur-md dark:border-white/8 dark:shadow-[0_8px_24px_rgba(0,0,0,0.35)]"
+        <button
+          class="focus press rule-ink hover:bg-charcoal/6 dark:hover:bg-cream/8 grid h-9 w-9 place-items-center border-[1.5px]"
+          :aria-label="theme.theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme'"
+          @click="theme.toggleTheme()"
         >
-          <button
-            class="rounded-full px-5 py-2 text-sm tracking-wide uppercase transition-all duration-150"
-            :class="
-              activeTab === 'randomizer'
-                ? 'bg-gold text-charcoal dark:bg-gold/40 shadow-sm dark:text-white'
-                : `text-charcoal/50 hover:bg-gold/20 hover:text-charcoal dark:hover:bg-gold/15 dark:text-white/45 dark:hover:text-white`
-            "
-            @click="activeTab = 'randomizer'"
-          >
-            Randomizer
-          </button>
-
-          <button
-            class="rounded-full px-5 py-2 text-sm tracking-wide uppercase transition-all duration-150"
-            :class="
-              activeTab === 'config'
-                ? 'bg-purple/20 text-charcoal dark:bg-purple/40 shadow-sm dark:text-white'
-                : 'text-charcoal/50 hover:bg-purple/10 hover:text-purple dark:hover:bg-purple/15 dark:text-white/45 dark:hover:text-white'
-            "
-            @click="activeTab = 'config'"
-          >
-            Config
-          </button>
-        </div>
-      </div>
-
-      <div
-        class="border-charcoal/5 dark:bg-charcoal/55 flex w-full flex-col items-center border-b bg-white/30 py-4 backdrop-blur-md md:hidden dark:border-white/8"
-      >
-        <h1 class="text-charcoal text-xl font-bold tracking-[0.2em] uppercase dark:text-white">
-          NTRSV
-        </h1>
-
-        <p class="text-charcoal/60 mt-1 text-center text-sm leading-relaxed dark:text-white/55">
-          Nikke Tracing the Stars <br />
-          Random Selector <span class="text-purple">v{{ version }}</span>
-        </p>
+          <div v-if="theme.theme === 'light'" class="i-ph-sun text-lg" />
+          <div v-else class="i-ph-moon text-lg" />
+        </button>
       </div>
     </header>
-    <main class="font-ui relative z-10 flex flex-1 items-center justify-center px-6 py-6 md:py-24">
-      <div
-        class="border-charcoal/8 dark:bg-charcoal/55 w-full max-w-6xl rounded-[28px] border bg-white/55 p-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.7),0_8px_30px_rgba(0,0,0,0.08)] backdrop-blur-xl md:p-8 dark:border-white/8 dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.04),0_8px_30px_rgba(0,0,0,0.35)]"
-      >
-        <RandomizerTab v-if="activeTab === 'randomizer'" />
-        <ConfigTab v-else />
+
+    <!-- mobile header -->
+    <header class="rule-ink flex items-center justify-between gap-4 border-b-2 px-4 py-3 md:hidden">
+      <div>
+        <div class="condensed text-2xl leading-none font-black">NTRSV</div>
+        <p class="ink-soft mt-1 text-[0.8125rem] leading-snug">
+          Nikke Tracing the Stars Random Selector
+          <span class="text-purple-ink dark:text-purple-night tabular-nums">v{{ version }}</span>
+        </p>
       </div>
+      <button
+        class="focus press rule-ink grid h-10 w-10 shrink-0 place-items-center border-[1.5px]"
+        :aria-label="theme.theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme'"
+        @click="theme.toggleTheme()"
+      >
+        <div v-if="theme.theme === 'light'" class="i-ph-sun text-lg" />
+        <div v-else class="i-ph-moon text-lg" />
+      </button>
+    </header>
+
+    <main class="flex flex-1 flex-col">
+      <RandomizerTab v-if="activeTab === 'randomizer'" />
+      <ConfigTab v-else />
     </main>
-    <footer class="font-display relative z-10">
-      <div
-        class="text-charcoal/35 flex flex-wrap items-center justify-center gap-2 pb-6 text-center text-xs dark:text-white/35"
-      >
-        <span>Nikke Tracing the Stars Random Selector v{{ version }}</span>
-      </div>
+
+    <footer class="rule ink-soft border-t px-4 py-3 text-center text-xs md:px-12 md:text-left">
+      Nikke Tracing the Stars Random Selector <span class="tabular-nums">v{{ version }}</span>
     </footer>
   </div>
 </template>
