@@ -42,9 +42,11 @@ touched file needs it.
 ## Capabilities
 
 ### New Capabilities
+
 <!-- none -->
 
 ### Modified Capabilities
+
 - `lane-sync`: adds the `CLEAR_RESULT` message. A pick sends one `RESULT`. `SYNC_FILTER` is sent on every main-page filter change, and applying a received snapshot does not echo it.
 - `chart-randomizer`: an empty pool clears the result, shows a "No matches" state and broadcasts a clear. Filters are no longer sent as part of a pick.
 - `lane-cover`: Randomize uses live filters, the outdated hint is removed, an empty pool shows an inline notice, and the song list reloads when another window changes it.

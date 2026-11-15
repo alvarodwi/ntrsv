@@ -1,9 +1,7 @@
 [
   {
     "title": "Be My Star",
-    "artists": [
-      "T.T. Star"
-    ],
+    "artists": ["T.T. Star"],
     "album": {
       "name": "TRACING THE STARS",
       "code": "TTS"
@@ -16,17 +14,11 @@
       "EXPERT": 15
     },
     "sortNumber": 1,
-    "tags": [
-      "Vocal",
-      "Event",
-      "TTStar"
-    ]
+    "tags": ["Vocal", "Event", "TTStar"]
   },
   {
     "title": "All Eyes On Me",
-    "artists": [
-      "T.T. Star"
-    ],
+    "artists": ["T.T. Star"],
     "album": {
       "name": "TRACING THE STARS",
       "code": "TTS"
@@ -39,17 +31,11 @@
       "EXPERT": 16
     },
     "sortNumber": 2,
-    "tags": [
-      "Vocal",
-      "Event",
-      "TTStar"
-    ]
+    "tags": ["Vocal", "Event", "TTStar"]
   },
   {
     "title": "Accelerate",
-    "artists": [
-      "T.T. Star"
-    ],
+    "artists": ["T.T. Star"],
     "album": {
       "name": "TRACING THE STARS",
       "code": "TTS"
@@ -62,17 +48,11 @@
       "EXPERT": 13
     },
     "sortNumber": 3,
-    "tags": [
-      "Vocal",
-      "Event",
-      "TTStar"
-    ]
+    "tags": ["Vocal", "Event", "TTStar"]
   },
   {
     "title": "Clickbait",
-    "artists": [
-      "T.T. Star"
-    ],
+    "artists": ["T.T. Star"],
     "album": {
       "name": "TRACING THE STARS",
       "code": "TTS"
@@ -85,18 +65,11 @@
       "EXPERT": 13
     },
     "sortNumber": 4,
-    "tags": [
-      "Vocal",
-      "Event",
-      "TTStar"
-    ]
+    "tags": ["Vocal", "Event", "TTStar"]
   },
   {
     "title": "Satellites",
-    "artists": [
-      "NieN",
-      "AmaLee"
-    ],
+    "artists": ["NieN", "AmaLee"],
     "album": {
       "name": "TRACING THE STARS",
       "code": "TTS"
@@ -109,18 +82,11 @@
       "EXPERT": 11
     },
     "sortNumber": 5,
-    "tags": [
-      "Vocal",
-      "Event"
-    ]
+    "tags": ["Vocal", "Event"]
   },
   {
     "title": "THE REDHOOD",
-    "artists": [
-      "Djerv",
-      "Cosmograph",
-      "NieN"
-    ],
+    "artists": ["Djerv", "Cosmograph", "NieN"],
     "album": {
       "name": "TRACING THE STARS",
       "code": "TTS"
@@ -133,17 +99,11 @@
       "EXPERT": 16
     },
     "sortNumber": 6,
-    "tags": [
-      "Vocal",
-      "Event"
-    ]
+    "tags": ["Vocal", "Event"]
   },
   {
     "title": "The Clarion Call",
-    "artists": [
-      "Cosmograph",
-      "Pernelle"
-    ],
+    "artists": ["Cosmograph", "Pernelle"],
     "album": {
       "name": "TRACING THE STARS",
       "code": "TTS"
@@ -156,17 +116,11 @@
       "EXPERT": 14
     },
     "sortNumber": 7,
-    "tags": [
-      "Vocal",
-      "Event"
-    ]
+    "tags": ["Vocal", "Event"]
   },
   {
     "title": "Unbreakable",
-    "artists": [
-      "Cosmograph",
-      "Yurisa"
-    ],
+    "artists": ["Cosmograph", "Yurisa"],
     "album": {
       "name": "TRACING THE STARS",
       "code": "TTS"
@@ -179,17 +133,11 @@
       "EXPERT": 15
     },
     "sortNumber": 8,
-    "tags": [
-      "Vocal",
-      "Event"
-    ]
+    "tags": ["Vocal", "Event"]
   },
   {
     "title": "Unbreakable Sphere",
-    "artists": [
-      "Cosmograph",
-      "Sunnie"
-    ],
+    "artists": ["Cosmograph", "Sunnie"],
     "album": {
       "name": "TRACING THE STARS",
       "code": "TTS"
@@ -202,18 +150,11 @@
       "EXPERT": 14
     },
     "sortNumber": 9,
-    "tags": [
-      "Vocal",
-      "Event"
-    ]
+    "tags": ["Vocal", "Event"]
   },
   {
     "title": "We RISE",
-    "artists": [
-      "Cosmograph",
-      "NieN",
-      "OYHN"
-    ],
+    "artists": ["Cosmograph", "NieN", "OYHN"],
     "album": {
       "name": "TRACING THE STARS",
       "code": "TTS"
@@ -226,16 +167,11 @@
       "EXPERT": 13
     },
     "sortNumber": 10,
-    "tags": [
-      "Vocal",
-      "Event"
-    ]
+    "tags": ["Vocal", "Event"]
   },
   {
     "title": "Artificial Shangri-La",
-    "artists": [
-      "Cosmograph"
-    ],
+    "artists": ["Cosmograph"],
     "album": {
       "name": "TRACING THE STARS",
       "code": "TTS"
@@ -248,15 +184,11 @@
       "EXPERT": 14
     },
     "sortNumber": 11,
-    "tags": [
-      "Menu"
-    ]
+    "tags": ["Menu"]
   },
   {
     "title": "Take My Money",
-    "artists": [
-      "Cosmograph"
-    ],
+    "artists": ["Cosmograph"],
     "album": {
       "name": "TRACING THE STARS",
       "code": "TTS"
@@ -269,15 +201,11 @@
       "EXPERT": 14
     },
     "sortNumber": 12,
-    "tags": [
-      "Menu"
-    ]
+    "tags": ["Menu"]
   },
   {
     "title": "Apricot",
-    "artists": [
-      "Kagi"
-    ],
+    "artists": ["Kagi"],
     "album": {
       "name": "TRACING THE STARS",
       "code": "TTS"
@@ -290,15 +218,11 @@
       "EXPERT": 17
     },
     "sortNumber": 13,
-    "tags": [
-      "Story"
-    ]
+    "tags": ["Story"]
   },
   {
     "title": "Afterglow",
-    "artists": [
-      "Cosmograph"
-    ],
+    "artists": ["Cosmograph"],
     "album": {
       "name": "TRACING THE STARS",
       "code": "TTS"
@@ -311,16 +235,11 @@
       "EXPERT": 17
     },
     "sortNumber": 14,
-    "tags": [
-      "Battle"
-    ]
+    "tags": ["Battle"]
   },
   {
     "title": "Rising Higher",
-    "artists": [
-      "NieN",
-      "CielA"
-    ],
+    "artists": ["NieN", "CielA"],
     "album": {
       "name": "TRACING THE STARS",
       "code": "TTS"
@@ -333,17 +252,11 @@
       "EXPERT": 16
     },
     "sortNumber": 15,
-    "tags": [
-      "Vocal",
-      "Event"
-    ]
+    "tags": ["Vocal", "Event"]
   },
   {
     "title": "Archemy",
-    "artists": [
-      "Feryquitous",
-      "Risa Yuzuki"
-    ],
+    "artists": ["Feryquitous", "Risa Yuzuki"],
     "album": {
       "name": "TRACING THE STARS",
       "code": "TTS"
@@ -356,16 +269,11 @@
       "EXPERT": 14
     },
     "sortNumber": 16,
-    "tags": [
-      "Vocal",
-      "Event"
-    ]
+    "tags": ["Vocal", "Event"]
   },
   {
     "title": "So Good",
-    "artists": [
-      "Stessie"
-    ],
+    "artists": ["Stessie"],
     "album": {
       "name": "TRACING THE STARS",
       "code": "TTS"
@@ -378,15 +286,11 @@
       "EXPERT": 14
     },
     "sortNumber": 17,
-    "tags": [
-      "Story"
-    ]
+    "tags": ["Story"]
   },
   {
     "title": "I FEEL SO ALIVE",
-    "artists": [
-      "Cosmograph"
-    ],
+    "artists": ["Cosmograph"],
     "album": {
       "name": "TRACING THE STARS",
       "code": "TTS"
@@ -399,16 +303,11 @@
       "EXPERT": 15
     },
     "sortNumber": 18,
-    "tags": [
-      "Vocal",
-      "Event"
-    ]
+    "tags": ["Vocal", "Event"]
   },
   {
     "title": "Rapture Storm",
-    "artists": [
-      "NieN"
-    ],
+    "artists": ["NieN"],
     "album": {
       "name": "TRACING THE STARS",
       "code": "TTS"
@@ -421,15 +320,11 @@
       "EXPERT": 19
     },
     "sortNumber": 19,
-    "tags": [
-      "Battle"
-    ]
+    "tags": ["Battle"]
   },
   {
     "title": "Void Seeker",
-    "artists": [
-      "Crayvxn"
-    ],
+    "artists": ["Crayvxn"],
     "album": {
       "name": "TRACING THE STARS",
       "code": "TTS"
@@ -442,15 +337,11 @@
       "EXPERT": 18
     },
     "sortNumber": 20,
-    "tags": [
-      "Battle"
-    ]
+    "tags": ["Battle"]
   },
   {
     "title": "FATAL MAID",
-    "artists": [
-      "Cynax"
-    ],
+    "artists": ["Cynax"],
     "album": {
       "name": "TRACING THE STARS",
       "code": "TTS"
@@ -463,15 +354,11 @@
       "EXPERT": 19
     },
     "sortNumber": 21,
-    "tags": [
-      "Event"
-    ]
+    "tags": ["Event"]
   },
   {
     "title": "Counter Attack",
-    "artists": [
-      "Cosmograph"
-    ],
+    "artists": ["Cosmograph"],
     "album": {
       "name": "TRACING THE STARS",
       "code": "TTS"
@@ -484,15 +371,11 @@
       "EXPERT": 16
     },
     "sortNumber": 22,
-    "tags": [
-      "Battle"
-    ]
+    "tags": ["Battle"]
   },
   {
     "title": "JINX PLAYER",
-    "artists": [
-      "Cosmograph"
-    ],
+    "artists": ["Cosmograph"],
     "album": {
       "name": "TRACING THE STARS",
       "code": "TTS"
@@ -505,16 +388,11 @@
       "EXPERT": 18
     },
     "sortNumber": 23,
-    "tags": [
-      "Event"
-    ]
+    "tags": ["Event"]
   },
   {
     "title": "Yes, My Commander",
-    "artists": [
-      "NieN",
-      "CielA"
-    ],
+    "artists": ["NieN", "CielA"],
     "album": {
       "name": "TRACING THE STARS",
       "code": "TTS"
@@ -527,16 +405,11 @@
       "EXPERT": 14
     },
     "sortNumber": 24,
-    "tags": [
-      "Vocal",
-      "Event"
-    ]
+    "tags": ["Vocal", "Event"]
   },
   {
     "title": "We Begin",
-    "artists": [
-      "Yu-dachi"
-    ],
+    "artists": ["Yu-dachi"],
     "album": {
       "name": "TRACING THE STARS",
       "code": "TTS"
@@ -549,16 +422,11 @@
       "EXPERT": 18
     },
     "sortNumber": 25,
-    "tags": [
-      "Event"
-    ]
+    "tags": ["Event"]
   },
   {
     "title": "Hurricanes",
-    "artists": [
-      "Cosmograph",
-      "Pernelle"
-    ],
+    "artists": ["Cosmograph", "Pernelle"],
     "album": {
       "name": "TRACING THE STARS",
       "code": "TTS"
@@ -571,16 +439,11 @@
       "EXPERT": 17
     },
     "sortNumber": 26,
-    "tags": [
-      "Vocal",
-      "Event"
-    ]
+    "tags": ["Vocal", "Event"]
   },
   {
     "title": "Pretty STAR",
-    "artists": [
-      "Pretty"
-    ],
+    "artists": ["Pretty"],
     "album": {
       "name": "T.T.S EXTENSION PACK V.1",
       "code": "TTS_EP_V1"
@@ -593,16 +456,11 @@
       "EXPERT": 18
     },
     "sortNumber": 27,
-    "tags": [
-      "Vocal",
-      "Event"
-    ]
+    "tags": ["Vocal", "Event"]
   },
   {
     "title": "The Harvester",
-    "artists": [
-      "Cosmograph"
-    ],
+    "artists": ["Cosmograph"],
     "album": {
       "name": "T.T.S EXTENSION PACK V.1",
       "code": "TTS_EP_V1"
@@ -615,16 +473,11 @@
       "EXPERT": 16
     },
     "sortNumber": 28,
-    "tags": [
-      "Vocal",
-      "Battle"
-    ]
+    "tags": ["Vocal", "Battle"]
   },
   {
     "title": "The Collector",
-    "artists": [
-      "Cosmograph"
-    ],
+    "artists": ["Cosmograph"],
     "album": {
       "name": "T.T.S EXTENSION PACK V.1",
       "code": "TTS_EP_V1"
@@ -637,15 +490,11 @@
       "EXPERT": 14
     },
     "sortNumber": 29,
-    "tags": [
-      "Battle"
-    ]
+    "tags": ["Battle"]
   },
   {
     "title": "Khamsin",
-    "artists": [
-      "Cosmograph"
-    ],
+    "artists": ["Cosmograph"],
     "album": {
       "name": "T.T.S EXTENSION PACK V.1",
       "code": "TTS_EP_V1"
@@ -658,15 +507,11 @@
       "EXPERT": 17
     },
     "sortNumber": 30,
-    "tags": [
-      "Battle"
-    ]
+    "tags": ["Battle"]
   },
   {
     "title": "Bullet Storm",
-    "artists": [
-      "NieN"
-    ],
+    "artists": ["NieN"],
     "album": {
       "name": "T.T.S EXTENSION PACK V.1",
       "code": "TTS_EP_V1"
@@ -679,15 +524,11 @@
       "EXPERT": 19
     },
     "sortNumber": 31,
-    "tags": [
-      "Battle"
-    ]
+    "tags": ["Battle"]
   },
   {
     "title": "Silver mane",
-    "artists": [
-      "Feryquitous"
-    ],
+    "artists": ["Feryquitous"],
     "album": {
       "name": "T.T.S EXTENSION PACK V.1",
       "code": "TTS_EP_V1"
@@ -700,16 +541,11 @@
       "EXPERT": 17
     },
     "sortNumber": 32,
-    "tags": [
-      "Battle"
-    ]
+    "tags": ["Battle"]
   },
   {
     "title": "Juvenile Days",
-    "artists": [
-      "seibin",
-      "chaerin"
-    ],
+    "artists": ["seibin", "chaerin"],
     "album": {
       "name": "T.T.S EXTENSION PACK V.1",
       "code": "TTS_EP_V1"
@@ -722,17 +558,11 @@
       "EXPERT": 14
     },
     "sortNumber": 33,
-    "tags": [
-      "Vocal",
-      "Event"
-    ]
+    "tags": ["Vocal", "Event"]
   },
   {
     "title": "CLAY! MORE!",
-    "artists": [
-      "Cosmograph",
-      "B.A. Wheeler"
-    ],
+    "artists": ["Cosmograph", "B.A. Wheeler"],
     "album": {
       "name": "T.T.S EXTENSION PACK V.1",
       "code": "TTS_EP_V1"
@@ -745,16 +575,11 @@
       "EXPERT": 16
     },
     "sortNumber": 34,
-    "tags": [
-      "Vocal",
-      "Event"
-    ]
+    "tags": ["Vocal", "Event"]
   },
   {
     "title": "Boogie Night",
-    "artists": [
-      "roop"
-    ],
+    "artists": ["roop"],
     "album": {
       "name": "T.T.S EXTENSION PACK V.1",
       "code": "TTS_EP_V1"
@@ -767,15 +592,11 @@
       "EXPERT": 15
     },
     "sortNumber": 35,
-    "tags": [
-      "Story"
-    ]
+    "tags": ["Story"]
   },
   {
     "title": "Pro-Fusion!",
-    "artists": [
-      "Soochan"
-    ],
+    "artists": ["Soochan"],
     "album": {
       "name": "TRACING THE STARS",
       "code": "TTS"
@@ -788,16 +609,11 @@
       "EXPERT": 15
     },
     "sortNumber": 36,
-    "tags": [
-      "Story"
-    ]
+    "tags": ["Story"]
   },
   {
     "title": "Mo Sho Chu☆it",
-    "artists": [
-      "Artive Sound",
-      "Yuri"
-    ],
+    "artists": ["Artive Sound", "Yuri"],
     "album": {
       "name": "T.T.S SUMMER PACK V.1",
       "code": "TTS_SP_V1"
@@ -810,17 +626,11 @@
       "EXPERT": 17
     },
     "sortNumber": 37,
-    "tags": [
-      "Vocal",
-      "Event"
-    ]
+    "tags": ["Vocal", "Event"]
   },
   {
     "title": "SO PLAYFUL",
-    "artists": [
-      "Nauts",
-      "towana"
-    ],
+    "artists": ["Nauts", "towana"],
     "album": {
       "name": "T.T.S SUMMER PACK V.1",
       "code": "TTS_SP_V1"
@@ -833,17 +643,11 @@
       "EXPERT": 17
     },
     "sortNumber": 38,
-    "tags": [
-      "Vocal",
-      "Event"
-    ]
+    "tags": ["Vocal", "Event"]
   },
   {
     "title": "Summer Seaside",
-    "artists": [
-      "Cosmograph",
-      "NieN"
-    ],
+    "artists": ["Cosmograph", "NieN"],
     "album": {
       "name": "T.T.S SUMMER PACK V.1",
       "code": "TTS_SP_V1"
@@ -856,17 +660,11 @@
       "EXPERT": 13
     },
     "sortNumber": 39,
-    "tags": [
-      "Vocal",
-      "Event"
-    ]
+    "tags": ["Vocal", "Event"]
   },
   {
     "title": "Set Sail",
-    "artists": [
-      "NieN",
-      "Diana Garnet"
-    ],
+    "artists": ["NieN", "Diana Garnet"],
     "album": {
       "name": "T.T.S SUMMER PACK V.1",
       "code": "TTS_SP_V1"
@@ -879,17 +677,11 @@
       "EXPERT": 18
     },
     "sortNumber": 40,
-    "tags": [
-      "Vocal",
-      "Event"
-    ]
+    "tags": ["Vocal", "Event"]
   },
   {
     "title": "Midnight Memories",
-    "artists": [
-      "Cosmograph",
-      "chaerin"
-    ],
+    "artists": ["Cosmograph", "chaerin"],
     "album": {
       "name": "T.T.S SUMMER PACK V.1",
       "code": "TTS_SP_V1"
@@ -902,16 +694,11 @@
       "EXPERT": 12
     },
     "sortNumber": 41,
-    "tags": [
-      "Vocal",
-      "Event"
-    ]
+    "tags": ["Vocal", "Event"]
   },
   {
     "title": "It's VOLT TIME",
-    "artists": [
-      "Cosmograph"
-    ],
+    "artists": ["Cosmograph"],
     "album": {
       "name": "T.T.S SUMMER PACK V.1",
       "code": "TTS_SP_V1"
@@ -924,15 +711,11 @@
       "EXPERT": 16
     },
     "sortNumber": 42,
-    "tags": [
-      "Menu"
-    ]
+    "tags": ["Menu"]
   },
   {
     "title": "HOLY CRAB",
-    "artists": [
-      "Cosmograph"
-    ],
+    "artists": ["Cosmograph"],
     "album": {
       "name": "T.T.S SUMMER PACK V.1",
       "code": "TTS_SP_V1"
@@ -945,16 +728,11 @@
       "EXPERT": 18
     },
     "sortNumber": 43,
-    "tags": [
-      "Event",
-      "Battle"
-    ]
+    "tags": ["Event", "Battle"]
   },
   {
     "title": "BASS BOMB",
-    "artists": [
-      "Cosmograph"
-    ],
+    "artists": ["Cosmograph"],
     "album": {
       "name": "T.T.S SUMMER PACK V.1",
       "code": "TTS_SP_V1"
@@ -967,16 +745,11 @@
       "EXPERT": 18
     },
     "sortNumber": 44,
-    "tags": [
-      "Event",
-      "Battle"
-    ]
+    "tags": ["Event", "Battle"]
   },
   {
     "title": "Kraken (VIP)",
-    "artists": [
-      "Blacklolita"
-    ],
+    "artists": ["Blacklolita"],
     "album": {
       "name": "T.T.S SUMMER PACK V.1",
       "code": "TTS_SP_V1"
@@ -989,16 +762,11 @@
       "EXPERT": 19
     },
     "sortNumber": 45,
-    "tags": [
-      "Battle"
-    ]
+    "tags": ["Battle"]
   },
   {
     "title": "Hero",
-    "artists": [
-      "Moeki Harada",
-      "Luna Goami"
-    ],
+    "artists": ["Moeki Harada", "Luna Goami"],
     "album": {
       "name": "TRACING THE STARS",
       "code": "TTS"
@@ -1011,16 +779,11 @@
       "EXPERT": 11
     },
     "sortNumber": 46,
-    "tags": [
-      "Vocal",
-      "Story"
-    ]
+    "tags": ["Vocal", "Story"]
   },
   {
     "title": "PROJECT MATIS",
-    "artists": [
-      "Cosmograph"
-    ],
+    "artists": ["Cosmograph"],
     "album": {
       "name": "T.T.S EXTENSION PACK V.2",
       "code": "TTS_EP_V2"
@@ -1033,15 +796,11 @@
       "EXPERT": 17
     },
     "sortNumber": 47,
-    "tags": [
-      "Event"
-    ]
+    "tags": ["Event"]
   },
   {
     "title": "The Wings of Victory",
-    "artists": [
-      "AJURIKA"
-    ],
+    "artists": ["AJURIKA"],
     "album": {
       "name": "T.T.S EXTENSION PACK V.2",
       "code": "TTS_EP_V2"
@@ -1054,16 +813,11 @@
       "EXPERT": 17
     },
     "sortNumber": 48,
-    "tags": [
-      "Vocal",
-      "Battle"
-    ]
+    "tags": ["Vocal", "Battle"]
   },
   {
     "title": "Resist",
-    "artists": [
-      "Blacklolita"
-    ],
+    "artists": ["Blacklolita"],
     "album": {
       "name": "T.T.S EXTENSION PACK V.2",
       "code": "TTS_EP_V2"
@@ -1076,15 +830,11 @@
       "EXPERT": 18
     },
     "sortNumber": 49,
-    "tags": [
-      "Battle"
-    ]
+    "tags": ["Battle"]
   },
   {
     "title": "Astronaut Airlines",
-    "artists": [
-      "Xuxhiz"
-    ],
+    "artists": ["Xuxhiz"],
     "album": {
       "name": "T.T.S EXTENSION PACK V.2",
       "code": "TTS_EP_V2"
@@ -1097,16 +847,11 @@
       "EXPERT": 14
     },
     "sortNumber": 50,
-    "tags": [
-      "Event",
-      "Vocal"
-    ]
+    "tags": ["Event", "Vocal"]
   },
   {
     "title": "ALIVE",
-    "artists": [
-      "Cosmograph"
-    ],
+    "artists": ["Cosmograph"],
     "album": {
       "name": "T.T.S EXTENSION PACK V.2",
       "code": "TTS_EP_V2"
@@ -1119,17 +864,11 @@
       "EXPERT": 17
     },
     "sortNumber": 51,
-    "tags": [
-      "Battle"
-    ]
+    "tags": ["Battle"]
   },
   {
     "title": "Burn it All",
-    "artists": [
-      "Cosmograph",
-      "A.MON",
-      "Springhead"
-    ],
+    "artists": ["Cosmograph", "A.MON", "Springhead"],
     "album": {
       "name": "T.T.S EXTENSION PACK V.2",
       "code": "TTS_EP_V2"
@@ -1142,16 +881,11 @@
       "EXPERT": 19
     },
     "sortNumber": 52,
-    "tags": [
-      "Battle"
-    ]
+    "tags": ["Battle"]
   },
   {
     "title": "TRUE FIREPOWER",
-    "artists": [
-      "NieN",
-      "B.A. Wheeler"
-    ],
+    "artists": ["NieN", "B.A. Wheeler"],
     "album": {
       "name": "T.T.S EXTENSION PACK V.2",
       "code": "TTS_EP_V2"
@@ -1164,16 +898,11 @@
       "EXPERT": 16
     },
     "sortNumber": 53,
-    "tags": [
-      "Vocal",
-      "Story"
-    ]
+    "tags": ["Vocal", "Story"]
   },
   {
     "title": "TRUE FLAVOR",
-    "artists": [
-      "cynax"
-    ],
+    "artists": ["cynax"],
     "album": {
       "name": "T.T.S EXTENSION PACK V.2",
       "code": "TTS_EP_V2"
@@ -1186,16 +915,11 @@
       "EXPERT": 17
     },
     "sortNumber": 54,
-    "tags": [
-      "Event"
-    ]
+    "tags": ["Event"]
   },
   {
     "title": "Outbreak - BREAKER -",
-    "artists": [
-      "NieN",
-      "Cosmograph"
-    ],
+    "artists": ["NieN", "Cosmograph"],
     "album": {
       "name": "T.T.S EXTENSION PACK V.2",
       "code": "TTS_EP_V2"
@@ -1208,15 +932,11 @@
       "EXPERT": 16
     },
     "sortNumber": 55,
-    "tags": [
-      "Battle"
-    ]
+    "tags": ["Battle"]
   },
   {
     "title": "EEEEEEEEE-ntertainment",
-    "artists": [
-      "Cosmograph"
-    ],
+    "artists": ["Cosmograph"],
     "album": {
       "name": "TRACING THE STARS",
       "code": "TTS"
@@ -1229,16 +949,11 @@
       "EXPERT": 14
     },
     "sortNumber": 56,
-    "tags": [
-      "Story"
-    ]
+    "tags": ["Story"]
   },
   {
     "title": "Lucky Night",
-    "artists": [
-      "Cosmograph",
-      "Shabel Tonya"
-    ],
+    "artists": ["Cosmograph", "Shabel Tonya"],
     "album": {
       "name": "T.T.S TETRA ENTERTAINMENT PACK V.1",
       "code": "TTS_TE_V1"
@@ -1251,17 +966,11 @@
       "EXPERT": 16
     },
     "sortNumber": 57,
-    "tags": [
-      "Event",
-      "Vocal"
-    ]
+    "tags": ["Event", "Vocal"]
   },
   {
     "title": "SHOW DOWN",
-    "artists": [
-      "Cosmograph",
-      "Shabel Tonya"
-    ],
+    "artists": ["Cosmograph", "Shabel Tonya"],
     "album": {
       "name": "T.T.S TETRA ENTERTAINMENT PACK V.1",
       "code": "TTS_TE_V1"
@@ -1274,16 +983,11 @@
       "EXPERT": 17
     },
     "sortNumber": 58,
-    "tags": [
-      "Event",
-      "Vocal"
-    ]
+    "tags": ["Event", "Vocal"]
   },
   {
     "title": "Running, SODA!",
-    "artists": [
-      "kagi"
-    ],
+    "artists": ["kagi"],
     "album": {
       "name": "T.T.S TETRA ENTERTAINMENT PACK V.1",
       "code": "TTS_TE_V1"
@@ -1296,15 +1000,11 @@
       "EXPERT": 16
     },
     "sortNumber": 59,
-    "tags": [
-      "Event"
-    ]
+    "tags": ["Event"]
   },
   {
     "title": "Catch coin, SODA!",
-    "artists": [
-      "kagi"
-    ],
+    "artists": ["kagi"],
     "album": {
       "name": "T.T.S TETRA ENTERTAINMENT PACK V.1",
       "code": "TTS_TE_V1"
@@ -1317,15 +1017,11 @@
       "EXPERT": 17
     },
     "sortNumber": 60,
-    "tags": [
-      "Event"
-    ]
+    "tags": ["Event"]
   },
   {
     "title": "Mission Possible",
-    "artists": [
-      "cynax"
-    ],
+    "artists": ["cynax"],
     "album": {
       "name": "T.T.S TETRA ENTERTAINMENT PACK V.1",
       "code": "TTS_TE_V1"
@@ -1338,15 +1034,11 @@
       "EXPERT": 16
     },
     "sortNumber": 61,
-    "tags": [
-      "Event"
-    ]
+    "tags": ["Event"]
   },
   {
     "title": "Manners Maketh Maid",
-    "artists": [
-      "cynax"
-    ],
+    "artists": ["cynax"],
     "album": {
       "name": "T.T.S TETRA ENTERTAINMENT PACK V.1",
       "code": "TTS_TE_V1"
@@ -1359,15 +1051,11 @@
       "EXPERT": 18
     },
     "sortNumber": 62,
-    "tags": [
-      "Event"
-    ]
+    "tags": ["Event"]
   },
   {
     "title": "MEKAMI SHIFTY",
-    "artists": [
-      "Nauts"
-    ],
+    "artists": ["Nauts"],
     "album": {
       "name": "T.T.S TETRA ENTERTAINMENT PACK V.1",
       "code": "TTS_TE_V1"
@@ -1380,15 +1068,11 @@
       "EXPERT": 17
     },
     "sortNumber": 63,
-    "tags": [
-      "Event"
-    ]
+    "tags": ["Event"]
   },
   {
     "title": "FIGHT! ARK RANGER!",
-    "artists": [
-      "steelplus"
-    ],
+    "artists": ["steelplus"],
     "album": {
       "name": "T.T.S TETRA ENTERTAINMENT PACK V.1",
       "code": "TTS_TE_V1"
@@ -1401,15 +1085,11 @@
       "EXPERT": 16
     },
     "sortNumber": 64,
-    "tags": [
-      "Event"
-    ]
+    "tags": ["Event"]
   },
   {
     "title": "A.C.P.U.! FREEZE!",
-    "artists": [
-      "Cosmograph"
-    ],
+    "artists": ["Cosmograph"],
     "album": {
       "name": "T.T.S TETRA ENTERTAINMENT PACK V.1",
       "code": "TTS_TE_V1"
@@ -1422,15 +1102,11 @@
       "EXPERT": 15
     },
     "sortNumber": 65,
-    "tags": [
-      "Event"
-    ]
+    "tags": ["Event"]
   },
   {
     "title": "Providence (NIKKE Remix)",
-    "artists": [
-      "Cosmograph"
-    ],
+    "artists": ["Cosmograph"],
     "album": {
       "name": "TRACING THE STARS",
       "code": "TTS"
@@ -1443,16 +1119,11 @@
       "EXPERT": 19
     },
     "sortNumber": 66,
-    "tags": [
-      "Battle"
-    ]
+    "tags": ["Battle"]
   },
   {
     "title": "Into The Fire",
-    "artists": [
-      "Cosmograph",
-      "Victor Barba"
-    ],
+    "artists": ["Cosmograph", "Victor Barba"],
     "album": {
       "name": "TRACING THE STARS",
       "code": "TTS"
@@ -1465,15 +1136,11 @@
       "EXPERT": 18
     },
     "sortNumber": 67,
-    "tags": [
-      "Battle"
-    ]
+    "tags": ["Battle"]
   },
   {
     "title": "Raven",
-    "artists": [
-      "Oliver Good"
-    ],
+    "artists": ["Oliver Good"],
     "album": {
       "name": "T.T.S. STELLAR BLADE V.1",
       "code": "TTS_SB_V1"
@@ -1486,15 +1153,11 @@
       "EXPERT": 18
     },
     "sortNumber": 68,
-    "tags": [
-      "Battle"
-    ]
+    "tags": ["Battle"]
   },
   {
     "title": "Everglow",
-    "artists": [
-      "Hyunmin Cho"
-    ],
+    "artists": ["Hyunmin Cho"],
     "album": {
       "name": "T.T.S. STELLAR BLADE V.1",
       "code": "TTS_SB_V1"
@@ -1507,16 +1170,11 @@
       "EXPERT": 13
     },
     "sortNumber": 69,
-    "tags": [
-      "Battle"
-    ]
+    "tags": ["Battle"]
   },
   {
     "title": "Silent Street Battle",
-    "artists": [
-      "Hyunmin Cho",
-      "seibin"
-    ],
+    "artists": ["Hyunmin Cho", "seibin"],
     "album": {
       "name": "T.T.S. STELLAR BLADE V.1",
       "code": "TTS_SB_V1"
@@ -1529,15 +1187,11 @@
       "EXPERT": 15
     },
     "sortNumber": 70,
-    "tags": [
-      "Battle"
-    ]
+    "tags": ["Battle"]
   },
   {
     "title": "Flooded Commercial Sector",
-    "artists": [
-      "Oliver Good"
-    ],
+    "artists": ["Oliver Good"],
     "album": {
       "name": "T.T.S. STELLAR BLADE V.1",
       "code": "TTS_SB_V1"
@@ -1550,15 +1204,11 @@
       "EXPERT": 11
     },
     "sortNumber": 71,
-    "tags": [
-      "Battle"
-    ]
+    "tags": ["Battle"]
   },
   {
     "title": "Karakuri",
-    "artists": [
-      "seibin"
-    ],
+    "artists": ["seibin"],
     "album": {
       "name": "T.T.S. STELLAR BLADE V.1",
       "code": "TTS_SB_V1"
@@ -1571,15 +1221,11 @@
       "EXPERT": 16
     },
     "sortNumber": 72,
-    "tags": [
-      "Battle"
-    ]
+    "tags": ["Battle"]
   },
   {
     "title": "Don't Forget Me",
-    "artists": [
-      "Youngjee Lee"
-    ],
+    "artists": ["Youngjee Lee"],
     "album": {
       "name": "T.T.S. STELLAR BLADE V.1",
       "code": "TTS_SB_V1"
@@ -1592,15 +1238,11 @@
       "EXPERT": 15
     },
     "sortNumber": 73,
-    "tags": [
-      "Battle"
-    ]
+    "tags": ["Battle"]
   },
   {
     "title": "Belial",
-    "artists": [
-      "Muwen"
-    ],
+    "artists": ["Muwen"],
     "album": {
       "name": "T.T.S. STELLAR BLADE V.1",
       "code": "TTS_SB_V1"
@@ -1613,15 +1255,11 @@
       "EXPERT": 17
     },
     "sortNumber": 74,
-    "tags": [
-      "Battle"
-    ]
+    "tags": ["Battle"]
   },
   {
     "title": "Stalker",
-    "artists": [
-      "Keita Inoue"
-    ],
+    "artists": ["Keita Inoue"],
     "album": {
       "name": "T.T.S. STELLAR BLADE V.1",
       "code": "TTS_SB_V1"
@@ -1634,15 +1272,11 @@
       "EXPERT": 17
     },
     "sortNumber": 75,
-    "tags": [
-      "Battle"
-    ]
+    "tags": ["Battle"]
   },
   {
     "title": "Mann (Phase Mixed)",
-    "artists": [
-      "Youngjee Lee"
-    ],
+    "artists": ["Youngjee Lee"],
     "album": {
       "name": "T.T.S. STELLAR BLADE V.1",
       "code": "TTS_SB_V1"
@@ -1655,15 +1289,11 @@
       "EXPERT": 18
     },
     "sortNumber": 76,
-    "tags": [
-      "Battle"
-    ]
+    "tags": ["Battle"]
   },
   {
     "title": "The Song of The Traveler",
-    "artists": [
-      "Mothervibes"
-    ],
+    "artists": ["Mothervibes"],
     "album": {
       "name": "TRACING THE STARS",
       "code": "TTS"
@@ -1676,15 +1306,11 @@
       "EXPERT": 10
     },
     "sortNumber": 77,
-    "tags": [
-      "Battle"
-    ]
+    "tags": ["Battle"]
   },
   {
     "title": "TAKE ME AWAY",
-    "artists": [
-      "Youngjee Lee"
-    ],
+    "artists": ["Youngjee Lee"],
     "album": {
       "name": "TRACING THE STARS",
       "code": "TTS"
@@ -1697,16 +1323,11 @@
       "EXPERT": 15
     },
     "sortNumber": 78,
-    "tags": [
-      "Battle"
-    ]
+    "tags": ["Battle"]
   },
   {
     "title": "SCARLET (Phase 2)",
-    "artists": [
-      "Hyunmin Cho",
-      "Youngjee Lee"
-    ],
+    "artists": ["Hyunmin Cho", "Youngjee Lee"],
     "album": {
       "name": "T.T.S. STELLAR BLADE V.2",
       "code": "TTS_SB_V2"
@@ -1719,15 +1340,11 @@
       "EXPERT": 16
     },
     "sortNumber": 79,
-    "tags": [
-      "Battle"
-    ]
+    "tags": ["Battle"]
   },
   {
     "title": "BLUR",
-    "artists": [
-      "Youngjee Lee"
-    ],
+    "artists": ["Youngjee Lee"],
     "album": {
       "name": "T.T.S. STELLAR BLADE V.2",
       "code": "TTS_SB_V2"
@@ -1740,16 +1357,11 @@
       "EXPERT": 15
     },
     "sortNumber": 80,
-    "tags": [
-      "Battle"
-    ]
+    "tags": ["Battle"]
   },
   {
     "title": "Star Descent",
-    "artists": [
-      "Oliver Good",
-      "Keita Inoue"
-    ],
+    "artists": ["Oliver Good", "Keita Inoue"],
     "album": {
       "name": "T.T.S. STELLAR BLADE V.2",
       "code": "TTS_SB_V2"
@@ -1762,15 +1374,11 @@
       "EXPERT": 16
     },
     "sortNumber": 81,
-    "tags": [
-      "Battle"
-    ]
+    "tags": ["Battle"]
   },
   {
     "title": "BATTLE DROID",
-    "artists": [
-      "Youngjee Lee"
-    ],
+    "artists": ["Youngjee Lee"],
     "album": {
       "name": "T.T.S. STELLAR BLADE V.2",
       "code": "TTS_SB_V2"
@@ -1783,15 +1391,11 @@
       "EXPERT": 17
     },
     "sortNumber": 82,
-    "tags": [
-      "Battle"
-    ]
+    "tags": ["Battle"]
   },
   {
     "title": "Abaddon",
-    "artists": [
-      "ko.yo"
-    ],
+    "artists": ["ko.yo"],
     "album": {
       "name": "T.T.S. STELLAR BLADE V.2",
       "code": "TTS_SB_V2"
@@ -1804,16 +1408,11 @@
       "EXPERT": 18
     },
     "sortNumber": 83,
-    "tags": [
-      "Battle"
-    ]
+    "tags": ["Battle"]
   },
   {
     "title": "Tachy Mode",
-    "artists": [
-      "Hyunmin Cho",
-      "Youngkyong Choi"
-    ],
+    "artists": ["Hyunmin Cho", "Youngkyong Choi"],
     "album": {
       "name": "T.T.S. STELLAR BLADE V.2",
       "code": "TTS_SB_V2"
@@ -1826,15 +1425,11 @@
       "EXPERT": 17
     },
     "sortNumber": 84,
-    "tags": [
-      "Battle"
-    ]
+    "tags": ["Battle"]
   },
   {
     "title": "Dawn (Lively)",
-    "artists": [
-      "seibin"
-    ],
+    "artists": ["seibin"],
     "album": {
       "name": "T.T.S. STELLAR BLADE V.2",
       "code": "TTS_SB_V2"
@@ -1847,15 +1442,11 @@
       "EXPERT": 13
     },
     "sortNumber": 85,
-    "tags": [
-      "Battle"
-    ]
+    "tags": ["Battle"]
   },
   {
     "title": "Pathway to Atelier",
-    "artists": [
-      "Hyunmin Cho"
-    ],
+    "artists": ["Hyunmin Cho"],
     "album": {
       "name": "T.T.S. STELLAR BLADE V.2",
       "code": "TTS_SB_V2"
@@ -1868,15 +1459,11 @@
       "EXPERT": 16
     },
     "sortNumber": 86,
-    "tags": [
-      "Battle"
-    ]
+    "tags": ["Battle"]
   },
   {
     "title": "Hypertube",
-    "artists": [
-      "seibin"
-    ],
+    "artists": ["seibin"],
     "album": {
       "name": "T.T.S. STELLAR BLADE V.2",
       "code": "TTS_SB_V2"
@@ -1889,8 +1476,6 @@
       "EXPERT": 16
     },
     "sortNumber": 87,
-    "tags": [
-      "Battle"
-    ]
+    "tags": ["Battle"]
   }
 ]
