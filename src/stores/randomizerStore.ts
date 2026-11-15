@@ -18,6 +18,8 @@ export const useRandomizerStore = defineStore('randomizer', {
       const songs = songStore.songs
 
       return songs.flatMap((song) => {
+        if (!filter.includePaid && song.access !== 'free') return []
+
         // album filter
         const albumPass = filter.albums.size === 0 || filter.albums.has(song.album.code)
 

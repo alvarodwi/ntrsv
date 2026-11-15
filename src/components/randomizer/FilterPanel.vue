@@ -1,8 +1,6 @@
 <script setup lang="ts">
-import { computed } from 'vue'
-
 import FilterSection from '@/components/randomizer/FilterSection.vue'
-import { useFilterStore } from '@/stores/filterStore'
+import { RATING_MAX, RATING_MIN, useFilterStore } from '@/stores/filterStore'
 import { useSongStore } from '@/stores/songStore'
 import { DifficultyList, type Difficulty } from '@/types/difficulty'
 import { difficultyClasses } from '@/utils/difficultyClasses'
@@ -10,23 +8,9 @@ import { difficultyClasses } from '@/utils/difficultyClasses'
 const songs = useSongStore()
 const filter = useFilterStore()
 
-const allTags = computed(() => [...new Set(songs.songs.flatMap((s) => s.tags))].sort())
+const accessOn = 'border-coral/40 bg-coral/25 text-coral translate-y-[-1px] font-medium'
 
-const allAlbums = computed(() =>
-  Array.from(new Map(songs.songs.map((s) => [s.album.code, s.album])).values()),
-)
-
-const allAccess = computed(() => Array.from(new Set(songs.songs.map((s) => s.access))).sort())
-
-const hasActiveFilters = computed(() => {
-  return (
-    filter.tags.size > 0 ||
-    filter.albums.size > 0 ||
-    filter.minRating !== 1 ||
-    filter.maxRating !== 19 ||
-    filter.difficulties.size > 0
-  )
-})
+const albumDisabled = (code: string) => !filter.includePaid && songs.paidOnlyAlbums.has(code)
 
 const difficultyFilterClass = (diff: Difficulty) => {
   const c = difficultyClasses[diff]
@@ -46,7 +30,7 @@ const difficultyFilterClass = (diff: Difficulty) => {
       leave-from-class="opacity-100"
       leave-to-class="opacity-0"
     >
-      <div v-if="hasActiveFilters" class="absolute top-4 right-4 flex items-center">
+      <div v-if="filter.hasActiveFilters" class="absolute top-4 right-4 flex items-center">
         <button
           class="text-charcoal/50 hover:text-charcoal border-charcoal/10 hover:border-charcoal/5 hover:bg-charcoal/[0.03] flex items-center justify-center rounded-full border px-3 py-1 text-[0.7rem] font-medium transition-colors duration-300 dark:border-white/10 dark:text-white/50 hover:dark:border-white/5 hover:dark:bg-white/[0.03] hover:dark:text-white"
           @click="filter.reset()"
@@ -81,10 +65,10 @@ const difficultyFilterClass = (diff: Difficulty) => {
           </span>
 
           <input
-            v-model.number="filter.minRating"
+            :value="filter.minRating"
             type="range"
-            min="1"
-            max="19"
+            :min="RATING_MIN"
+            :max="RATING_MAX"
             class="accent-purple w-full dark:opacity-60"
             @input="filter.setMinRating(Number(($event.target as HTMLInputElement).value))"
           />
@@ -101,10 +85,10 @@ const difficultyFilterClass = (diff: Difficulty) => {
           </span>
 
           <input
-            v-model.number="filter.maxRating"
+            :value="filter.maxRating"
             type="range"
-            min="1"
-            max="19"
+            :min="RATING_MIN"
+            :max="RATING_MAX"
             class="accent-purple w-full dark:opacity-60"
             @input="filter.setMaxRating(Number(($event.target as HTMLInputElement).value))"
           />
@@ -126,21 +110,26 @@ const difficultyFilterClass = (diff: Difficulty) => {
     <div class="border-charcoal/5 border-t dark:border-white/5" />
 
     <!-- Access -->
-    <FilterSection v-if="false" title="Access">
+    <FilterSection title="Access">
       <div class="flex flex-wrap gap-2">
+        <!-- FREE is always included -->
         <button
-          v-for="access in allAccess"
-          :key="access"
+          class="border-charcoal/10 text-charcoal/70 cursor-default rounded-full border px-2.5 py-1 text-xs sm:px-3 sm:py-1.5 sm:text-xs dark:border-white/20 dark:text-white/70"
+          :class="accessOn"
+          disabled
+        >
+          FREE
+        </button>
+        <button
           class="border-charcoal/10 text-charcoal/70 rounded-full border px-2.5 py-1 text-xs transition-[background-color,border-color,color,transform] duration-300 ease-out sm:px-3 sm:py-1.5 sm:text-xs dark:border-white/20 dark:text-white/70"
-          :disabled="access === 'free'"
           :class="
-            filter.access.has(access)
-              ? 'border-coral/40 bg-coral/25 text-coral translate-y-[-1px] font-medium'
+            filter.includePaid
+              ? accessOn
               : 'hover:bg-coral/10 text-charcoal/50 hover:dark:bg-coral/15 dark:text-white/50 dark:hover:text-white'
           "
-          @click="filter.toggleAccess(access)"
+          @click="filter.setIncludePaid(!filter.includePaid)"
         >
-          {{ access.toUpperCase() }}
+          PAID
         </button>
       </div>
     </FilterSection>
@@ -149,9 +138,10 @@ const difficultyFilterClass = (diff: Difficulty) => {
     <FilterSection title="Albums">
       <div class="flex flex-wrap gap-2">
         <button
-          v-for="album in allAlbums"
+          v-for="album in songs.allAlbums"
           :key="album.code"
-          class="border-charcoal/10 text-charcoal/70 rounded-full border px-2.5 py-1 text-xs transition-[background-color,border-color,color,transform] duration-300 ease-out sm:px-3 sm:py-1.5 sm:text-xs dark:border-white/20 dark:text-white/70"
+          class="border-charcoal/10 text-charcoal/70 rounded-full border px-2.5 py-1 text-xs transition-[background-color,border-color,color,transform,opacity] duration-300 ease-out disabled:pointer-events-none disabled:opacity-30 sm:px-3 sm:py-1.5 sm:text-xs dark:border-white/20 dark:text-white/70"
+          :disabled="albumDisabled(album.code)"
           :class="
             filter.albums.has(album.code)
               ? 'border-purple/40 bg-purple/25 text-purple translate-y-[-1px] font-medium'
@@ -168,7 +158,7 @@ const difficultyFilterClass = (diff: Difficulty) => {
     <FilterSection title="Tags">
       <div class="flex flex-wrap gap-2">
         <button
-          v-for="tag in allTags"
+          v-for="tag in songs.allTags"
           :key="tag"
           class="border-charcoal/10 rounded-full border px-2.5 py-1 text-xs text-[0.7rem] transition-[background-color,border-color,color,transform] duration-300 ease-out sm:px-3 sm:py-1.5 dark:border-white/20 dark:text-white/70"
           :class="

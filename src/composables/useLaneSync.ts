@@ -1,6 +1,6 @@
 import { ref, watch } from 'vue'
 
-import { laneChannel } from '@/services/channel'
+import { onLaneEvent, postLaneEvent } from '@/services/channel'
 import { useFilterStore } from '@/stores/filterStore'
 import { useRandomizerStore } from '@/stores/randomizerStore'
 import { useSongStore } from '@/stores/songStore'
@@ -20,6 +20,7 @@ function serializeFilter(filter: ReturnType<typeof useFilterStore>): FilterSnaps
     albums: [...filter.albums],
     minRating: filter.minRating,
     maxRating: filter.maxRating,
+    includePaid: filter.includePaid,
   }
 }
 
@@ -38,13 +39,11 @@ export function useLaneSync() {
 
   // Call once per page.
   function init() {
-    laneChannel.onmessage = (event) => {
-      const { type, payload } = event.data
-
-      switch (type) {
+    onLaneEvent((event) => {
+      switch (event.type) {
         case 'RESULT':
         case 'SYNC_RESULT':
-          apply(payload.songId, payload.difficulty)
+          apply(event.payload.songId, event.payload.difficulty)
           break
 
         case 'CLEAR_RESULT':
@@ -56,10 +55,10 @@ export function useLaneSync() {
           break
 
         case 'SYNC_FILTER':
-          applyFilter(payload)
+          applyFilter(event.payload)
           break
       }
-    }
+    })
 
     watch(
       () => JSON.stringify(serializeFilter(filterStore)),
@@ -67,7 +66,7 @@ export function useLaneSync() {
         randomizer.noMatch = false
         if (snapshot === lastApplied) return
 
-        laneChannel.postMessage({ type: 'SYNC_FILTER', payload: JSON.parse(snapshot) })
+        postLaneEvent({ type: 'SYNC_FILTER', payload: JSON.parse(snapshot) })
       },
     )
 
@@ -83,7 +82,7 @@ export function useLaneSync() {
 
   function syncState() {
     if (selected.value) {
-      laneChannel.postMessage({
+      postLaneEvent({
         type: 'SYNC_RESULT',
         payload: {
           songId: selected.value.song.id,
@@ -92,7 +91,7 @@ export function useLaneSync() {
       })
     }
 
-    laneChannel.postMessage({
+    postLaneEvent({
       type: 'SYNC_FILTER',
       payload: serializeFilter(filterStore),
     })
@@ -106,7 +105,7 @@ export function useLaneSync() {
       difficulty,
     }
 
-    laneChannel.postMessage({
+    postLaneEvent({
       type: 'RESULT',
       payload,
     })
@@ -114,7 +113,7 @@ export function useLaneSync() {
 
   function emitClear() {
     selected.value = null
-    laneChannel.postMessage({ type: 'CLEAR_RESULT' })
+    postLaneEvent({ type: 'CLEAR_RESULT' })
   }
 
   function applyFilter(payload: FilterSnapshot) {
@@ -124,6 +123,7 @@ export function useLaneSync() {
     filterStore.albums = new Set(payload.albums)
     filterStore.minRating = payload.minRating
     filterStore.maxRating = payload.maxRating
+    filterStore.includePaid = payload.includePaid
   }
 
   return {

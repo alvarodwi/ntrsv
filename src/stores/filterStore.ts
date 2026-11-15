@@ -1,6 +1,10 @@
 import { defineStore } from 'pinia'
 
+import { useSongStore } from '@/stores/songStore'
 import type { Difficulty } from '@/types/difficulty'
+
+export const RATING_MIN = 1
+export const RATING_MAX = 19
 
 function toggleSetValue<T>(set: Set<T>, value: T) {
   if (set.has(value)) {
@@ -15,11 +19,21 @@ export const useFilterStore = defineStore('filters', {
     difficulties: new Set<Difficulty>(),
     tags: new Set<string>(),
     albums: new Set<string>(),
-    access: new Set<string>(),
+    includePaid: true,
 
-    minRating: 1,
-    maxRating: 19,
+    minRating: RATING_MIN,
+    maxRating: RATING_MAX,
   }),
+
+  getters: {
+    hasActiveFilters: (state) =>
+      state.difficulties.size > 0 ||
+      state.tags.size > 0 ||
+      state.albums.size > 0 ||
+      state.minRating !== RATING_MIN ||
+      state.maxRating !== RATING_MAX ||
+      !state.includePaid,
+  },
 
   actions: {
     toggleDifficulty(d: Difficulty) {
@@ -34,8 +48,10 @@ export const useFilterStore = defineStore('filters', {
       toggleSetValue(this.albums, album)
     },
 
-    toggleAccess(access: string) {
-      toggleSetValue(this.access, access)
+    setIncludePaid(v: boolean) {
+      this.includePaid = v
+      if (v) return
+      for (const code of useSongStore().paidOnlyAlbums) this.albums.delete(code)
     },
 
     setMinRating(v: number) {
@@ -52,10 +68,9 @@ export const useFilterStore = defineStore('filters', {
       this.difficulties.clear()
       this.tags.clear()
       this.albums.clear()
-      this.minRating = 1
-      this.maxRating = 19
-      this.access.clear()
-      this.access.add('free')
+      this.minRating = RATING_MIN
+      this.maxRating = RATING_MAX
+      this.includePaid = true
     },
   },
 })

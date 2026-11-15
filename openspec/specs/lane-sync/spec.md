@@ -36,7 +36,7 @@ A selection SHALL be sent as `RESULT` (new pick) or `SYNC_RESULT` (state reply) 
 
 ### Requirement: Filter snapshot messages
 
-`SYNC_FILTER` SHALL carry `{ difficulties, tags, albums, minRating, maxRating }`. A receiving window SHALL replace its filters with the snapshot. The main page SHALL send it whenever its filters change and in reply to `REQUEST_STATE`. Applying a received snapshot SHALL NOT cause the receiving window to send `SYNC_FILTER`.
+`SYNC_FILTER` SHALL carry `{ difficulties, tags, albums, minRating, maxRating, includePaid }`. A receiving window SHALL replace its filters with the snapshot. The main page SHALL send it whenever its filters change and in reply to `REQUEST_STATE`. Applying a received snapshot SHALL NOT cause the receiving window to send `SYNC_FILTER`.
 
 #### Scenario: Filter edit without randomize
 
@@ -57,6 +57,11 @@ A selection SHALL be sent as `RESULT` (new pick) or `SYNC_RESULT` (state reply) 
 
 - **WHEN** two main-page tabs are open and the user changes a filter in one
 - **THEN** the other tab adopts the filters and does not send `SYNC_FILTER` back
+
+#### Scenario: PAID off reaches the lane cover
+
+- **WHEN** the user turns PAID off on the main page and then presses Randomize on the lane cover
+- **THEN** the lane cover's snapshot has `includePaid: false` and its pick is a chart of a `free` song
 
 ### Requirement: Opening handshake
 

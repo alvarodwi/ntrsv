@@ -1,3 +1,4 @@
+import type { Difficulty } from './difficulty'
 import type { FilterSnapshot } from './filterSnapshot'
 
 export type LaneEvent = LaneSelectionEvent | LaneClearEvent | LaneStateEvent | LaneFilterEvent
@@ -14,7 +15,7 @@ export type LaneSelectionEvent =
 
 export type LaneSelectionPayload = {
   songId: string
-  difficulty: string
+  difficulty: Difficulty
 }
 
 export type LaneClearEvent = {
