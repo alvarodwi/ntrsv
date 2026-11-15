@@ -95,7 +95,7 @@ const theme = useThemeStore()
             class="rounded-full px-5 py-2 text-sm tracking-wide uppercase transition-all duration-150"
             :class="
               activeTab === 'config'
-                ? 'bg-purple/20 text-charcoal dark:bg-purple:40 shadow-sm dark:text-white'
+                ? 'bg-purple/20 text-charcoal dark:bg-purple/40 shadow-sm dark:text-white'
                 : 'text-charcoal/50 hover:bg-purple/10 hover:text-purple dark:hover:bg-purple/15 dark:text-white/45 dark:hover:text-white'
             "
             @click="activeTab = 'config'"
@@ -114,7 +114,7 @@ const theme = useThemeStore()
 
         <p class="text-charcoal/60 mt-1 text-center text-sm leading-relaxed dark:text-white/55">
           Nikke Tracing the Stars <br />
-          Random Selector <span class="text-purple">v1.2.0</span>
+          Random Selector <span class="text-purple">v{{ version }}</span>
         </p>
       </div>
     </header>

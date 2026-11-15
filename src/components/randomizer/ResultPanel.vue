@@ -3,43 +3,17 @@ import { motion } from 'motion-v'
 
 import { useLaneSync } from '@/composables/useLaneSync'
 import { useRandomizerStore } from '@/stores/randomizerStore'
+import type { Difficulty } from '@/types/difficulty'
+import { difficultyClasses } from '@/utils/difficultyClasses'
 
 const lane = useLaneSync()
 const randomizer = useRandomizerStore()
 
-const selectedDifficultyGlow = (diff: string) => {
-  switch (diff.toLowerCase()) {
-    case 'casual':
-      return 'bg-[#9eac53]/10'
-    case 'normal':
-      return 'bg-[#c78a03]/10'
-    case 'hard':
-      return 'bg-[#f03055]/10'
-    case 'expert':
-      return 'bg-[#cc7dfa]/10'
-    default:
-      return 'bg-gold/10'
-  }
-}
+const selectedDifficultyGlow = (diff: string) =>
+  difficultyClasses[diff as Difficulty]?.softBg ?? 'bg-gold/10'
 
-const selectedDifficultyText = (diff: string) => {
-  switch (diff.toLowerCase()) {
-    case 'casual':
-      return 'text-[#9eac53]'
-
-    case 'normal':
-      return 'text-[#c78a03]'
-
-    case 'hard':
-      return 'text-[#f03055]'
-
-    case 'expert':
-      return 'text-[#cc7dfa]'
-
-    default:
-      return 'text-gold'
-  }
-}
+const selectedDifficultyText = (diff: string) =>
+  difficultyClasses[diff as Difficulty]?.text ?? 'text-gold'
 </script>
 
 <template>

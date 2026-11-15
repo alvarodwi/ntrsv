@@ -32,6 +32,12 @@ export default defineConfig({
       gold: '#f4cb8f',
       purple: '#b07bac',
       coral: '#d48275',
+      diff: {
+        casual: '#9eac53',
+        normal: '#c78a03',
+        hard: '#f03055',
+        expert: '#cc7dfa',
+      },
     },
   },
 })
