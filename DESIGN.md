@@ -136,11 +136,11 @@ A paper-and-ink neutral pair with single-job accents and the game's four difficu
 
 ### Secondary
 
-- **Dusk Mauve** (purple): config and data. The active Config tab, the rating range fill and slider accent, the input caret, the upload icon, album codes and source links. Small text uses **Mauve Ink** (purple-ink) on cream and **Mauve Night** (purple-night) on charcoal, both 4.6:1.
+- **Dusk Mauve** (purple): config and data. The active Config tab, the rating range fill and slider accent, the input caret, the song editor's draft wash, album codes and source links. Small text uses **Mauve Ink** (purple-ink) on cream and **Mauve Night** (purple-night) on charcoal, both 4.6:1.
 
 ### Tertiary
 
-- **Clay Coral** (coral): PAID access and errors. The PAID toggle fills coral with black text when on; the upload error is a 1.5px coral border over a 12% coral wash. Small PAID text on cream uses **Coral Ink** (coral-ink).
+- **Clay Coral** (coral): PAID access and errors. The PAID toggle fills coral with black text when on; errors are a 1.5px coral border over a 12% coral wash. Small PAID text on cream uses **Coral Ink** (coral-ink).
 
 ### Difficulty (game colors)
 
@@ -205,7 +205,7 @@ Flat. There are no shadows anywhere in the build, and no blur or glow. Hierarchy
 
 ## Shapes
 
-Square corners on every element, including the range thumb (14px square, 1.5px ink border). Borders are the form language: 2px ink rules frame the entry and the chart row, 1.5px borders outline buttons and the difficulty segmented control, 1px borders outline toggles. Dot leaders (2px dotted bottom border) join a label to its value. Bands of 4px (selected chart cell) and 6px (lane cover) mark the chosen difficulty. The upload zone is the one dashed border (2px).
+Square corners on every element, including the range thumb (14px square, 1.5px ink border). Borders are the form language: 2px ink rules frame the entry and the chart row, 1.5px borders outline buttons and the difficulty segmented control, 1px borders outline toggles. Dot leaders (2px dotted bottom border) join a label to its value. Bands of 4px (selected chart cell) and 6px (lane cover) mark the chosen difficulty.
 
 ## Components
 
@@ -213,7 +213,8 @@ Square corners on every element, including the range thumb (14px square, 1.5px i
 
 - **Shape:** square (0px).
 - **Randomize (primary):** full-width gold bar, 56px tall on mobile and 64px on desktop, 2px ink border, black uppercase condensed label with a shuffle icon. Hover drops gold to 85%. On the lane cover it is a compact borderless gold button.
-- **Outline (secondary):** transparent with a 1.5px ink border and semibold 14px label; hover adds a 6% ink wash. Used for Use Lane Cover, theme toggle, Reset and Shuffle.
+- **Outline (secondary):** transparent with a 1.5px ink border and semibold 14px label; hover adds a 6% ink wash. Used for Use Lane Cover, theme toggle and the song table toolbar (Import, Export, Edit, Reset, Add rows, Discard).
+- **Inked (commit):** charcoal fill with cream text (inverted in dark), 1.5px border. Apply in the song editor, where gold would read as Randomize.
 - **Text action:** Reset filters is an underlined soft-ink link-style button.
 - **Focus:** 2px ink outline offset 2px (cream outline in dark and on the lane cover).
 - **Press:** 1px downward translate over 150ms ease-out.
@@ -232,7 +233,8 @@ Top-bar tabs are full bar height with a 4px bottom border. Active Randomizer: go
 ### Inputs
 
 - **Range:** 2px ink track at 25%, purple progress fill, 14px square thumb.
-- **Upload zone:** 2px dashed ink border, min-height 14rem, 10% purple wash on hover, ink focus-within outline.
+- **Cell input:** plain text, number or select on a ruled cell: 1px hairline border, transparent fill, 14px text, ink border at 50% on hover, ink focus outline. Interim style, due a refinement pass.
+- **File import:** an outline button wrapping a visually hidden file input, with the outline shown on focus-within so it stays keyboard reachable.
 - **Error:** 1.5px coral border, 12% coral wash, ink text, role alert.
 
 ### Songbook Entry (signature)
@@ -242,6 +244,15 @@ A 2px ink rule tops the entry. Under it: the rating numeral in difficulty color 
 ### Album Thumb Index (signature)
 
 Album codes as index tabs. Desktop: a vertical strip on the page edge, labels set vertically, each tab at least 64px tall. Mobile: a horizontal row of tabs standing on a 2px ink rule. Each tab is a sticky note in pale palette paper (see Album Notes), cycling gold, coral, sage, purple. A selected tab deepens to its full note color with a 1.5px ink border (cream in dark mode); on desktop it slides flush to the page edge, on mobile it lifts 2px. Unavailable albums drop to 40% opacity.
+
+### Song Table
+
+Config's one surface, desktop only. A sticky toolbar on a 2px ink rule sits over a full-width ruled grid: a 2px ink rule under uppercase label headers, 1px hairline rows, tabular figures, chart headers in difficulty ink colors, album codes in Mauve Ink, PAID in Coral Ink.
+
+- **Viewing:** song count and source joined by a dot leader; outline buttons right.
+- **Drafting:** the toolbar takes a 15% purple wash (20% in dark) layered over the paper so it stays opaque while sticky. Cells become cell inputs, access becomes the FREE/PAID toggle, and Apply is the inked button.
+- **Invalid row:** 12% coral wash, with the coral alert above the table naming the row.
+- **Review:** a native modal dialog on paper with a 2px ink frame and a lane-black backdrop at 45%. Added, changed and removed lists sit in three ruled columns, then the JSON in a hairline-framed scroll box.
 
 ### Lane Cover
 

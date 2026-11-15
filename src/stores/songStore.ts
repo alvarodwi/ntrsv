@@ -7,6 +7,8 @@ export const useSongStore = defineStore('songs', {
   state: () => ({
     songs: [] as Song[],
     isCustom: false,
+    // label for a custom list set in this session (file name or 'edited'); not persisted
+    sourceName: null as string | null,
   }),
 
   getters: {
@@ -36,6 +38,7 @@ export const useSongStore = defineStore('songs', {
     async load() {
       const { songs, isCustom } = await loadSongs()
       this.setSongs(songs, isCustom)
+      this.sourceName = null
     },
   },
 })

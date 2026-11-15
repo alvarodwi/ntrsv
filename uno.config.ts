@@ -72,6 +72,12 @@ export default defineConfig({
 html { scrollbar-color: rgb(39 38 42 / 0.3) transparent; scrollbar-width: thin; }
 html.dark { scrollbar-color: rgb(253 252 249 / 0.3) transparent; }
 input, textarea { caret-color: #b07bac; }
+html.dark { color-scheme: dark; }
+input[type='number'] { appearance: textfield; -moz-appearance: textfield; }
+input[type='number']::-webkit-inner-spin-button, input[type='number']::-webkit-outer-spin-button { appearance: none; margin: 0; }
+dialog::backdrop { background: rgb(13 13 15 / 0.45); }
+.draft-wash { background-image: linear-gradient(rgb(176 123 172 / 0.15), rgb(176 123 172 / 0.15)); }
+html.dark .draft-wash { background-image: linear-gradient(rgb(176 123 172 / 0.2), rgb(176 123 172 / 0.2)); }
 input[type='range'] { appearance: none; background: transparent; height: 1.25rem; cursor: pointer; }
 input[type='range'] { --rule: rgb(39 38 42 / 0.25); }
 html.dark input[type='range'] { --rule: rgb(253 252 249 / 0.25); }

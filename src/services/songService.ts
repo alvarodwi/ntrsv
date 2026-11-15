@@ -3,7 +3,7 @@ import type { Song } from '@/types/song'
 
 const CUSTOM_SONGS_KEY = 'ntrsv-songs-json-override'
 
-function slugify(value: string): string {
+export function slugify(value: string): string {
   return value
     .normalize('NFKD')
     .replace(/\p{Diacritic}/gu, '')
@@ -37,7 +37,7 @@ function generateSongId(song: any, usedIds: Set<string>): string {
   return id
 }
 
-function normalizeSongs(raw: any[]): Song[] {
+export function normalizeSongs(raw: any[]): Song[] {
   const usedIds = new Set<string>()
 
   return raw.map((song: any) => {
@@ -54,11 +54,12 @@ function normalizeSongs(raw: any[]): Song[] {
 }
 
 const isStringArray = (v: unknown) => Array.isArray(v) && v.every((x) => typeof x === 'string')
+const isRating = (v: unknown) => Number.isInteger(v) && (v as number) >= 1 && (v as number) <= 19
 
 function invalidField(song: any): string | null {
-  if (typeof song !== 'object' || song === null) return 'entry'
+  if (typeof song !== 'object' || song === null || Array.isArray(song)) return 'entry'
   if (typeof song.title !== 'string' || !song.title) return 'title'
-  if (!isStringArray(song.artists)) return 'artists'
+  if (!isStringArray(song.artists) || !song.artists.length) return 'artists'
   if (
     typeof song.album !== 'object' ||
     song.album === null ||
@@ -66,23 +67,40 @@ function invalidField(song: any): string | null {
     typeof song.album.code !== 'string'
   )
     return 'album'
+  if (song.access !== 'free' && song.access !== 'paid') return 'access'
   if (
     typeof song.charts !== 'object' ||
     song.charts === null ||
-    !Object.entries(song.charts).every(
-      ([diff, rating]) =>
-        (DifficultyList as readonly string[]).includes(diff) && typeof rating === 'number',
-    )
+    Object.keys(song.charts).length !== DifficultyList.length ||
+    !DifficultyList.every((diff) => isRating(song.charts[diff]))
   )
     return 'charts'
+  if (!Number.isInteger(song.sortNumber)) return 'sortNumber'
   if (!isStringArray(song.tags)) return 'tags'
   return null
 }
 
-function validateSongs(raw: unknown): asserts raw is unknown[] {
+// Fields unique across the list; the later entry of a clash is the one reported.
+function invalidListField(song: any, seen: ListSeen): string | null {
+  const slug = slugify(song.title)
+  if (seen.slugs.has(slug)) return 'title'
+  if (seen.sortNumbers.has(song.sortNumber)) return 'sortNumber'
+  const albumName = seen.albums.get(song.album.code)
+  if (albumName !== undefined && albumName !== song.album.name) return 'album'
+
+  seen.slugs.add(slug)
+  seen.sortNumbers.add(song.sortNumber)
+  seen.albums.set(song.album.code, song.album.name)
+  return null
+}
+
+type ListSeen = { slugs: Set<string>; sortNumbers: Set<number>; albums: Map<string, string> }
+
+export function validateSongs(raw: unknown): asserts raw is unknown[] {
   if (!Array.isArray(raw)) throw new Error('Song list must be a JSON array.')
+  const seen: ListSeen = { slugs: new Set(), sortNumbers: new Set(), albums: new Map() }
   raw.forEach((song, i) => {
-    const field = invalidField(song)
+    const field = invalidField(song) ?? invalidListField(song, seen)
     if (field) throw new Error(`Song ${i + 1}: invalid ${field}`)
   })
 }
@@ -123,15 +141,48 @@ export function onCustomSongsChange(cb: () => void): void {
   })
 }
 
-export async function loadSongsFromFile(file: File): Promise<Song[]> {
-  const text = await file.text()
-  const raw = JSON.parse(text)
+// Shape check only: field errors are left for Apply so they can be fixed in the editor.
+export async function parseSongsFile(file: File): Promise<Record<string, unknown>[]> {
+  if (!file.name.toLowerCase().endsWith('.json')) throw new Error('Please choose a JSON file.')
+
+  let raw: unknown
+  try {
+    raw = JSON.parse(await file.text())
+  } catch {
+    throw new Error('File is not valid JSON.')
+  }
+
+  if (!Array.isArray(raw)) throw new Error('Song list must be a JSON array.')
+  raw.forEach((song, i) => {
+    if (typeof song !== 'object' || song === null || Array.isArray(song))
+      throw new Error(`Song ${i + 1}: invalid entry`)
+  })
+  return raw
+}
+
+// The one way a custom list becomes active: validate, persist, then assign IDs.
+export function setCustomSongs(raw: unknown[]): Song[] {
   validateSongs(raw)
   saveCustomSongs(raw)
   return normalizeSongs(raw)
 }
 
-export function saveCustomSongs(raw: any[]): void {
+const SONG_KEYS = ['title', 'artists', 'album', 'access', 'charts', 'sortNumber', 'tags']
+
+// songs.json shape: no ids, known keys first, sorted by sortNumber. Prettier collapses arrays later.
+export function toSongsJson(songs: object[]): string {
+  const ordered = [...songs]
+    .sort((a: any, b: any) => a.sortNumber - b.sortNumber)
+    .map((song: any) => {
+      const out: Record<string, unknown> = {}
+      for (const key of SONG_KEYS) if (key in song) out[key] = song[key]
+      for (const key of Object.keys(song)) if (key !== 'id' && !(key in out)) out[key] = song[key]
+      return out
+    })
+  return JSON.stringify(ordered, null, 2) + '\n'
+}
+
+function saveCustomSongs(raw: any[]): void {
   window.localStorage.setItem(CUSTOM_SONGS_KEY, JSON.stringify(raw))
 }
 

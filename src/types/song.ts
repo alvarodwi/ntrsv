@@ -7,7 +7,7 @@ export interface Song {
   artists: string[]
   album: Album
   access: 'free' | 'paid'
-  charts: Partial<Record<Difficulty, number>>
+  charts: Record<Difficulty, number>
   sortNumber: number
   tags: string[]
 }
