@@ -6,6 +6,7 @@ popup lane cover (always-on-top lane blocker acting like a fade-in mod),
 synced over BroadcastChannel `ntrsv-lane`. Netlify deploys from `main`.
 
 ## Before working
+
 - Read `CONTRIBUTING.md` and follow the matching flow (song pack vs code change).
 - Behavior specs live in `openspec/specs/`; read the relevant ones before
   changing behavior. Code changes go through OpenSpec (`/openspec-propose`,
@@ -15,9 +16,14 @@ synced over BroadcastChannel `ntrsv-lane`. Netlify deploys from `main`.
   Don't "fix" those silently; fixing one is a spec change.
 
 ## Checks
-- `yarn lint && yarn check && yarn build`. No test suite exists.
+
+- `yarn format && yarn lint && yarn check && yarn build`. No test suite exists.
+- Prettier formats markdown too. OpenSpec and agents write unformatted `.md`,
+  so run `yarn format` before `yarn check`. `.agents/` and `.claude/` are
+  tool-managed and prettier-ignored.
 - Touching lane sync: verify with the main window and the popup open together.
 
 ## Data
+
 - `public/songs.json` has no `id`s; IDs derive from title slugs. Renaming a
   title changes its ID.
