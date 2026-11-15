@@ -4,7 +4,7 @@ import { onMounted } from 'vue'
 
 import { useLaneSync } from '@/composables/useLaneSync'
 import { laneChannel } from '@/services/channel'
-import { loadSongs } from '@/services/songService'
+import { onCustomSongsChange } from '@/services/songService'
 import { useRandomizerStore } from '@/stores/randomizerStore'
 import { useSongStore } from '@/stores/songStore'
 
@@ -14,18 +14,16 @@ const randomizer = useRandomizerStore()
 const lane = useLaneSync()
 
 onMounted(async () => {
-  songs.setSongs(await loadSongs())
+  await songs.load()
   lane.init()
+  onCustomSongsChange(() => songs.load())
 
   laneChannel.postMessage({ type: 'REQUEST_STATE' })
 })
 
 function randomize() {
-  randomizer.randomize()
-
-  const pick = randomizer.selected
-  if (!pick) return
-  lane.emitSelection(pick.song.id, pick.difficulty)
+  const pick = randomizer.randomize()
+  if (pick) lane.emitSelection(pick.song.id, pick.difficulty)
 }
 
 const selectedDifficultyText = (diff: string) => {
@@ -203,7 +201,7 @@ const difficultyGlowClass = (diff: string) => {
         <div class="mt-3 flex items-center justify-between gap-3">
           <!-- hint -->
           <div class="text-[0.6rem] text-white/30">
-            Randomize from main page after changing filters
+            <template v-if="randomizer.noMatch">No charts match the current filters</template>
           </div>
 
           <!-- button -->

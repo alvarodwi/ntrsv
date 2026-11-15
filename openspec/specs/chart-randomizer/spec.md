@@ -23,27 +23,39 @@ Pressing Randomize SHALL pick one candidate uniformly at random from the pool. R
 - **WHEN** the user presses Randomize twice
 - **THEN** the same chart may be picked both times
 
-### Requirement: Empty pool keeps previous result
-When no candidate passes the filters, pressing Randomize SHALL NOT pick a chart and SHALL NOT broadcast a selection. The previously shown result SHALL remain on screen with no "no matches" message (known issue).
-
-#### Scenario: Filters exclude everything
-- **WHEN** a result is shown, the user sets filters that match no chart, and presses Randomize
-- **THEN** the old result stays displayed and no message is shown
-
-#### Scenario: Empty pool before any pick
-- **WHEN** no result has been shown and the pool is empty
-- **THEN** the empty "Ready to Randomize" state stays displayed
-
 ### Requirement: Result display
-The main page SHALL show the selected song title, artists, album name and all of its charts with ratings, highlighting the selected difficulty in its color (CASUAL olive, NORMAL amber, HARD red, EXPERT violet) and labelling it "selected". Before any pick, it SHALL show "Ready to Randomize".
+The main page SHALL show the selected song title, artists, album name and all of its charts with ratings, highlighting the selected difficulty in its color (CASUAL olive, NORMAL amber, HARD red, EXPERT violet) and labelling it "selected". Before any pick, it SHALL show "Ready to Randomize". After a Randomize that found no candidates, it SHALL show a "No matches" state instead.
 
 #### Scenario: Result shown
 - **WHEN** the pick is "Be My Star" EXPERT
 - **THEN** the page shows "Be My Star", its artists and album, all four charts, with EXPERT 15 highlighted in violet and labelled "selected"
 
+#### Scenario: No matches shown
+- **WHEN** the last Randomize on the main page found no candidates
+- **THEN** the page shows "No matches" with a hint to change the filters, and no song
+
 ### Requirement: Randomize broadcasts to the lane cover
-After a successful pick in the main window, the system SHALL broadcast the selection and the current filter snapshot to the lane cover (see lane-sync).
+After a successful pick in the main window, the system SHALL broadcast the selection to the lane cover (see lane-sync). Filters reach the lane cover through their own sync, not as part of the pick.
 
 #### Scenario: Pick in main window
 - **WHEN** the user randomizes successfully on the main page
-- **THEN** an open lane cover shows the same chart and receives the current filters
+- **THEN** an open lane cover shows the same chart
+
+### Requirement: Empty pool clears result
+When no candidate passes the filters, pressing Randomize on the main page SHALL NOT pick a chart. It SHALL clear the current pick, show the "No matches" state and broadcast a clear selection (see lane-sync). The "No matches" state SHALL stay until the next successful pick, a pick received from another window, or a filter change, after which the page shows the pick or "Ready to Randomize".
+
+#### Scenario: Filters exclude everything
+- **WHEN** a result is shown, the user sets filters that match no chart, and presses Randomize
+- **THEN** the old result is removed, "No matches" is shown, and an open lane cover returns to standby
+
+#### Scenario: Empty pool before any pick
+- **WHEN** no result has been shown, the pool is empty, and the user presses Randomize
+- **THEN** "No matches" is shown
+
+#### Scenario: Filter change after no matches
+- **WHEN** "No matches" is shown and the user changes a filter
+- **THEN** the page shows "Ready to Randomize"
+
+#### Scenario: Recover after no matches
+- **WHEN** "No matches" is shown and the user widens the filters and presses Randomize
+- **THEN** the new pick is shown

@@ -1,6 +1,6 @@
 import type { FilterSnapshot } from './filterSnapshot'
 
-export type LaneEvent = LaneSelectionEvent | LaneStateEvent | LaneFilterEvent
+export type LaneEvent = LaneSelectionEvent | LaneClearEvent | LaneStateEvent | LaneFilterEvent
 
 export type LaneSelectionEvent =
   | {
@@ -15,6 +15,10 @@ export type LaneSelectionEvent =
 export type LaneSelectionPayload = {
   songId: string
   difficulty: string
+}
+
+export type LaneClearEvent = {
+  type: 'CLEAR_RESULT'
 }
 
 export type LaneStateEvent = {
