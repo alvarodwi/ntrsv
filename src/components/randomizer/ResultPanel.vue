@@ -2,8 +2,10 @@
 import { motion } from 'motion-v'
 
 import { useLaneSync } from '@/composables/useLaneSync'
+import { useRandomizerStore } from '@/stores/randomizerStore'
 
 const lane = useLaneSync()
+const randomizer = useRandomizerStore()
 
 const selectedDifficultyGlow = (diff: string) => {
   switch (diff.toLowerCase()) {
@@ -58,10 +60,16 @@ const selectedDifficultyText = (diff: string) => {
       <div class="i-ph-waveform text-charcoal/15 text-5xl dark:text-white/15" />
 
       <div class="text-charcoal/40 text-sm tracking-[0.25em] uppercase dark:text-white/40">
-        Ready to Randomize
+        {{ randomizer.noMatch ? 'No matches' : 'Ready to Randomize' }}
       </div>
 
-      <p class="text-charcoal/55 text-sm dark:text-white/55">Press randomize to generate a chart</p>
+      <p class="text-charcoal/55 text-sm dark:text-white/55">
+        {{
+          randomizer.noMatch
+            ? 'No charts match the current filters. Try widening them.'
+            : 'Press randomize to generate a chart'
+        }}
+      </p>
     </motion.div>
 
     <!-- RESULT STATE -->

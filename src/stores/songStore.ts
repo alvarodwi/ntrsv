@@ -1,10 +1,12 @@
 import { defineStore } from 'pinia'
 
+import { loadSongs } from '@/services/songService'
 import type { Song } from '@/types/song'
 
 export const useSongStore = defineStore('songs', {
   state: () => ({
     songs: [] as Song[],
+    isCustom: false,
   }),
 
   getters: {
@@ -18,8 +20,14 @@ export const useSongStore = defineStore('songs', {
   },
 
   actions: {
-    setSongs(songs: Song[]) {
+    setSongs(songs: Song[], isCustom: boolean) {
       this.songs = songs
+      this.isCustom = isCustom
+    },
+
+    async load() {
+      const { songs, isCustom } = await loadSongs()
+      this.setSongs(songs, isCustom)
     },
   },
 })

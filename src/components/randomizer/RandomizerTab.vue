@@ -1,6 +1,4 @@
 <script setup lang="ts">
-import { onMounted } from 'vue'
-
 import FilterPanel from '@/components/randomizer/FilterPanel.vue'
 import ResultPanel from '@/components/randomizer/ResultPanel.vue'
 import { useLaneSync } from '@/composables/useLaneSync'
@@ -9,17 +7,10 @@ import { useRandomizerStore } from '@/stores/randomizerStore'
 const randomizer = useRandomizerStore()
 const lane = useLaneSync()
 
-onMounted(() => {
-  lane.init()
-})
-
 function randomize() {
-  randomizer.randomize()
-
-  const pick = randomizer.selected
-  if (!pick) return
-  lane.emitSelection(pick.song.id, pick.difficulty)
-  lane.emitFilterSync()
+  const pick = randomizer.randomize()
+  if (pick) lane.emitSelection(pick.song.id, pick.difficulty)
+  else lane.emitClear()
 }
 </script>
 

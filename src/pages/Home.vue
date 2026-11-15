@@ -1,12 +1,24 @@
 <script setup lang="ts">
 import { motion } from 'motion-v'
-import { ref } from 'vue'
+import { onMounted, ref } from 'vue'
 
 import ConfigTab from '@/components/config/ConfigTab.vue'
 import RandomizerTab from '@/components/randomizer/RandomizerTab.vue'
+import { useLaneSync } from '@/composables/useLaneSync'
+import { onCustomSongsChange } from '@/services/songService'
+import { useSongStore } from '@/stores/songStore'
 import { useThemeStore } from '@/stores/themes'
 
 const activeTab = ref<'randomizer' | 'config'>('randomizer')
+
+const songs = useSongStore()
+const lane = useLaneSync()
+
+onMounted(() => {
+  lane.init()
+  songs.load()
+  onCustomSongsChange(() => songs.load())
+})
 
 function openLaneCover() {
   const width = 640

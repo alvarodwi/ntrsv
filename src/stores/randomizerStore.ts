@@ -1,15 +1,13 @@
 import { defineStore } from 'pinia'
 
-import { laneChannel } from '@/services/channel'
 import { useFilterStore } from '@/stores/filterStore'
 import { useSongStore } from '@/stores/songStore'
 import type { Candidate } from '@/types/candidate'
 import type { Difficulty } from '@/types/difficulty'
-import type { SongPick } from '@/types/songPick'
 
 export const useRandomizerStore = defineStore('randomizer', {
   state: () => ({
-    selected: null as SongPick | null,
+    noMatch: false,
   }),
 
   actions: {
@@ -49,24 +47,12 @@ export const useRandomizerStore = defineStore('randomizer', {
       })
     },
 
-    randomize() {
+    randomize(): Candidate | null {
       const candidates = this.getCandidates()
+      this.noMatch = !candidates.length
+      if (this.noMatch) return null
 
-      if (!candidates.length) {
-        this.selected = null
-        return
-      }
-
-      const pick = candidates[Math.floor(Math.random() * candidates.length)]
-
-      this.selected = pick
-      laneChannel.postMessage({
-        type: 'RESULT',
-        payload: {
-          songId: pick.song.id,
-          difficulty: pick.difficulty,
-        },
-      })
+      return candidates[Math.floor(Math.random() * candidates.length)]
     },
   },
 })

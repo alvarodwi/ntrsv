@@ -1,22 +1,13 @@
 <script setup lang="ts">
-import { onMounted, computed } from 'vue'
+import { computed } from 'vue'
 
 import FilterSection from '@/components/randomizer/FilterSection.vue'
-import { loadSongs } from '@/services/songService'
 import { useFilterStore } from '@/stores/filterStore'
 import { useSongStore } from '@/stores/songStore'
 import { DifficultyList, type Difficulty } from '@/types/difficulty'
 
 const songs = useSongStore()
 const filter = useFilterStore()
-
-async function reloadSongs() {
-  songs.setSongs(await loadSongs())
-}
-
-onMounted(async () => {
-  await reloadSongs()
-})
 
 const allTags = computed(() => [...new Set(songs.songs.flatMap((s) => s.tags))].sort())
 

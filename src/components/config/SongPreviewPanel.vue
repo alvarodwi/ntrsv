@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onMounted, ref } from 'vue'
+import { computed, ref, watch } from 'vue'
 
 import { useSongStore } from '@/stores/songStore'
 import type { Song } from '@/types/song'
@@ -25,9 +25,7 @@ function shufflePreview() {
   previewSongs.value = getRandomSample(songs.songs, previewSize)
 }
 
-onMounted(() => {
-  shufflePreview()
-})
+watch(() => songs.songs, shufflePreview, { immediate: true })
 
 const currentSongCount = computed(() => songs.songs.length)
 </script>

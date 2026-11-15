@@ -1,3 +1,4 @@
+import { DifficultyList } from '@/types/difficulty'
 import type { Song } from '@/types/song'
 
 const CUSTOM_SONGS_KEY = 'ntrsv-songs-json-override'
@@ -56,6 +57,39 @@ function normalizeSongs(raw: any): Song[] {
   })
 }
 
+const isStringArray = (v: unknown) => Array.isArray(v) && v.every((x) => typeof x === 'string')
+
+function invalidField(song: any): string | null {
+  if (typeof song !== 'object' || song === null) return 'entry'
+  if (typeof song.title !== 'string' || !song.title) return 'title'
+  if (!isStringArray(song.artists)) return 'artists'
+  if (
+    typeof song.album !== 'object' ||
+    song.album === null ||
+    typeof song.album.name !== 'string' ||
+    typeof song.album.code !== 'string'
+  )
+    return 'album'
+  if (
+    typeof song.charts !== 'object' ||
+    song.charts === null ||
+    !Object.entries(song.charts).every(
+      ([diff, rating]) =>
+        (DifficultyList as readonly string[]).includes(diff) && typeof rating === 'number',
+    )
+  )
+    return 'charts'
+  if (!isStringArray(song.tags)) return 'tags'
+  return null
+}
+
+function validateSongs(raw: unknown[]): void {
+  raw.forEach((song, i) => {
+    const field = invalidField(song)
+    if (field) throw new Error(`Song ${i + 1}: invalid ${field}`)
+  })
+}
+
 function loadCustomSongData(): any[] | null {
   if (typeof window === 'undefined') return null
 
@@ -64,7 +98,9 @@ function loadCustomSongData(): any[] | null {
 
   try {
     const parsed = JSON.parse(raw)
-    return Array.isArray(parsed) ? parsed : null
+    if (!Array.isArray(parsed)) return null
+    validateSongs(parsed)
+    return parsed
   } catch {
     return null
   }
@@ -74,15 +110,22 @@ export function hasCustomSongs(): boolean {
   return typeof window !== 'undefined' && window.localStorage.getItem(CUSTOM_SONGS_KEY) !== null
 }
 
-export async function loadSongs(): Promise<Song[]> {
+export async function loadSongs(): Promise<{ songs: Song[]; isCustom: boolean }> {
   const override = loadCustomSongData()
   if (override) {
-    return normalizeSongs(override)
+    return { songs: normalizeSongs(override), isCustom: true }
   }
 
   const res = await fetch(import.meta.env.BASE_URL + 'songs.json')
   const raw = await res.json()
-  return normalizeSongs(raw)
+  return { songs: normalizeSongs(raw), isCustom: false }
+}
+
+// The browser fires `storage` only in other windows, so the window that changed it updates itself.
+export function onCustomSongsChange(cb: () => void): void {
+  window.addEventListener('storage', (event) => {
+    if (event.key === CUSTOM_SONGS_KEY || event.key === null) cb()
+  })
 }
 
 export async function loadSongsFromFile(file: File): Promise<Song[]> {
@@ -93,6 +136,7 @@ export async function loadSongsFromFile(file: File): Promise<Song[]> {
     throw new Error('Uploaded JSON must be an array of songs.')
   }
 
+  validateSongs(raw)
   saveCustomSongs(raw)
   return normalizeSongs(raw)
 }
