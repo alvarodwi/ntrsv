@@ -33,7 +33,7 @@ export const useRandomizerStore = defineStore('randomizer', {
         return Object.entries(song.charts)
           .map(([diff, rating]) => ({
             diff: diff as Difficulty,
-            rating: rating as number,
+            rating,
           }))
           .filter(({ diff, rating }) => {
             const difficultyPass = filter.difficulties.size === 0 || filter.difficulties.has(diff)
