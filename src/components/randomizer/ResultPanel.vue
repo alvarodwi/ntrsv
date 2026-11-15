@@ -3,17 +3,10 @@ import { motion } from 'motion-v'
 
 import { useLaneSync } from '@/composables/useLaneSync'
 import { useRandomizerStore } from '@/stores/randomizerStore'
-import type { Difficulty } from '@/types/difficulty'
 import { difficultyClasses } from '@/utils/difficultyClasses'
 
 const lane = useLaneSync()
 const randomizer = useRandomizerStore()
-
-const selectedDifficultyGlow = (diff: string) =>
-  difficultyClasses[diff as Difficulty]?.softBg ?? 'bg-gold/10'
-
-const selectedDifficultyText = (diff: string) =>
-  difficultyClasses[diff as Difficulty]?.text ?? 'text-gold'
 </script>
 
 <template>
@@ -52,7 +45,7 @@ const selectedDifficultyText = (diff: string) =>
       <div class="flex flex-col gap-2">
         <div
           class="text-[0.7rem] tracking-[0.25em] uppercase transition-colors duration-700 ease-out dark:font-bold"
-          :class="selectedDifficultyText(lane.selected.value.difficulty)"
+          :class="difficultyClasses[lane.selected.value.difficulty].text"
         >
           Selected Track
         </div>
@@ -121,7 +114,7 @@ const selectedDifficultyText = (diff: string) =>
           <div
             v-if="diff === lane.selected.value?.difficulty"
             class="absolute inset-0 rounded-2xl opacity-100 transition-colors duration-700 ease-out"
-            :class="selectedDifficultyGlow(diff)"
+            :class="difficultyClasses[diff].softBg"
           />
 
           <!-- content wrapper -->
@@ -138,7 +131,7 @@ const selectedDifficultyText = (diff: string) =>
               class="text-[0.7rem] tracking-[0.15em] uppercase transition-colors duration-700 ease-out dark:font-medium"
               :class="
                 diff === lane.selected.value?.difficulty
-                  ? selectedDifficultyText(diff)
+                  ? difficultyClasses[diff].text
                   : 'text-charcoal/70 dark:text-white/70'
               "
             >
@@ -150,7 +143,7 @@ const selectedDifficultyText = (diff: string) =>
               class="text-3xl font-black transition-colors duration-700 ease-out dark:font-bold"
               :class="
                 diff === lane.selected.value?.difficulty
-                  ? selectedDifficultyText(diff)
+                  ? difficultyClasses[diff].text
                   : 'text-charcoal dark:text-white'
               "
             >
@@ -162,7 +155,7 @@ const selectedDifficultyText = (diff: string) =>
               class="min-h-[1rem] text-[0.65rem] tracking-wide uppercase transition-colors duration-700 ease-out dark:font-bold"
               :class="
                 diff === lane.selected.value?.difficulty
-                  ? selectedDifficultyText(diff)
+                  ? difficultyClasses[diff].text
                   : 'text-transparent'
               "
             >

@@ -9,7 +9,7 @@ const lane = useLaneSync()
 
 function randomize() {
   const pick = randomizer.randomize()
-  if (pick) lane.emitSelection(pick.song.id, pick.difficulty)
+  if (pick) lane.emitSelection(pick)
   else lane.emitClear()
 }
 </script>

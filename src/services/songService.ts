@@ -37,12 +37,8 @@ function generateSongId(song: any, usedIds: Set<string>): string {
   return id
 }
 
-function normalizeSongs(raw: any): Song[] {
+function normalizeSongs(raw: any[]): Song[] {
   const usedIds = new Set<string>()
-
-  if (!Array.isArray(raw)) {
-    throw new Error('Song data must be an array.')
-  }
 
   return raw.map((song: any) => {
     const id =
@@ -83,7 +79,8 @@ function invalidField(song: any): string | null {
   return null
 }
 
-function validateSongs(raw: unknown[]): void {
+function validateSongs(raw: unknown): asserts raw is unknown[] {
+  if (!Array.isArray(raw)) throw new Error('Song list must be a JSON array.')
   raw.forEach((song, i) => {
     const field = invalidField(song)
     if (field) throw new Error(`Song ${i + 1}: invalid ${field}`)
@@ -91,14 +88,11 @@ function validateSongs(raw: unknown[]): void {
 }
 
 function loadCustomSongData(): any[] | null {
-  if (typeof window === 'undefined') return null
-
   const raw = window.localStorage.getItem(CUSTOM_SONGS_KEY)
   if (!raw) return null
 
   try {
     const parsed = JSON.parse(raw)
-    if (!Array.isArray(parsed)) return null
     validateSongs(parsed)
     return parsed
   } catch {
@@ -107,7 +101,7 @@ function loadCustomSongData(): any[] | null {
 }
 
 export function hasCustomSongs(): boolean {
-  return typeof window !== 'undefined' && window.localStorage.getItem(CUSTOM_SONGS_KEY) !== null
+  return window.localStorage.getItem(CUSTOM_SONGS_KEY) !== null
 }
 
 export async function loadSongs(): Promise<{ songs: Song[]; isCustom: boolean }> {
@@ -118,6 +112,7 @@ export async function loadSongs(): Promise<{ songs: Song[]; isCustom: boolean }>
 
   const res = await fetch(import.meta.env.BASE_URL + 'songs.json')
   const raw = await res.json()
+  validateSongs(raw)
   return { songs: normalizeSongs(raw), isCustom: false }
 }
 
@@ -131,22 +126,15 @@ export function onCustomSongsChange(cb: () => void): void {
 export async function loadSongsFromFile(file: File): Promise<Song[]> {
   const text = await file.text()
   const raw = JSON.parse(text)
-
-  if (!Array.isArray(raw)) {
-    throw new Error('Uploaded JSON must be an array of songs.')
-  }
-
   validateSongs(raw)
   saveCustomSongs(raw)
   return normalizeSongs(raw)
 }
 
 export function saveCustomSongs(raw: any[]): void {
-  if (typeof window === 'undefined') return
   window.localStorage.setItem(CUSTOM_SONGS_KEY, JSON.stringify(raw))
 }
 
 export function clearCustomSongs(): void {
-  if (typeof window === 'undefined') return
   window.localStorage.removeItem(CUSTOM_SONGS_KEY)
 }

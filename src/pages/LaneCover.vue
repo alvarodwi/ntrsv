@@ -7,7 +7,6 @@ import { postLaneEvent } from '@/services/channel'
 import { onCustomSongsChange } from '@/services/songService'
 import { useRandomizerStore } from '@/stores/randomizerStore'
 import { useSongStore } from '@/stores/songStore'
-import type { Difficulty } from '@/types/difficulty'
 import { difficultyClasses } from '@/utils/difficultyClasses'
 
 const songs = useSongStore()
@@ -25,19 +24,8 @@ onMounted(async () => {
 
 function randomize() {
   const pick = randomizer.randomize()
-  if (pick) lane.emitSelection(pick.song.id, pick.difficulty)
+  if (pick) lane.emitSelection(pick)
 }
-
-const classesFor = (diff: string) => difficultyClasses[diff as Difficulty]
-
-const selectedDifficultyText = (diff: string) => classesFor(diff)?.text ?? 'text-white'
-
-const selectedDifficultyCard = (diff: string) =>
-  classesFor(diff)?.card ?? 'border-white/10 bg-white/5 text-white'
-
-const selectedDifficultyButton = (diff: string) => classesFor(diff)?.button ?? 'bg-white text-black'
-
-const difficultyGlowClass = (diff: string) => classesFor(diff)?.solidBg ?? 'bg-white'
 </script>
 
 <template>
@@ -55,7 +43,7 @@ const difficultyGlowClass = (diff: string) => classesFor(diff)?.solidBg ?? 'bg-w
           ease: 'easeOut',
         }"
         class="pointer-events-none absolute inset-0 blur-3xl"
-        :class="difficultyGlowClass(lane.selected.value.difficulty)"
+        :class="difficultyClasses[lane.selected.value.difficulty].solidBg"
       />
     </AnimatePresence>
 
@@ -99,7 +87,7 @@ const difficultyGlowClass = (diff: string) => classesFor(diff)?.solidBg ?? 'bg-w
           <!-- rating -->
           <div
             class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border text-2xl font-black"
-            :class="selectedDifficultyCard(lane.selected.value.difficulty)"
+            :class="difficultyClasses[lane.selected.value.difficulty].card"
           >
             {{ lane.selected.value.song.charts[lane.selected.value.difficulty] }}
           </div>
@@ -110,7 +98,7 @@ const difficultyGlowClass = (diff: string) => classesFor(diff)?.solidBg ?? 'bg-w
             <div class="mb-1 flex items-center gap-2">
               <div
                 class="text-[0.6rem] font-semibold tracking-[0.18em] uppercase"
-                :class="selectedDifficultyText(lane.selected.value.difficulty)"
+                :class="difficultyClasses[lane.selected.value.difficulty].text"
               >
                 {{ lane.selected.value.difficulty }}
               </div>
@@ -144,7 +132,7 @@ const difficultyGlowClass = (diff: string) => classesFor(diff)?.solidBg ?? 'bg-w
           <!-- button -->
           <button
             class="flex items-center gap-1.5 rounded-full px-4 py-2 text-[0.7rem] font-semibold tracking-wide uppercase transition-all duration-150 hover:-translate-y-0.5 hover:scale-[1.02] active:translate-y-0 active:scale-[0.98]"
-            :class="selectedDifficultyButton(lane.selected.value.difficulty)"
+            :class="difficultyClasses[lane.selected.value.difficulty].button"
             @click="randomize"
           >
             <div class="i-ph-arrow-clockwise text-sm" />
