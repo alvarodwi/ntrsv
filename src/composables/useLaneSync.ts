@@ -4,11 +4,11 @@ import { onLaneEvent, postLaneEvent } from '@/services/channel'
 import { useFilterStore } from '@/stores/filterStore'
 import { useRandomizerStore } from '@/stores/randomizerStore'
 import { useSongStore } from '@/stores/songStore'
+import type { Candidate } from '@/types/candidate'
 import type { Difficulty } from '@/types/difficulty'
 import type { FilterSnapshot } from '@/types/filterSnapshot'
-import type { SongPick } from '@/types/songPick'
 
-const selected = ref<SongPick | null>(null)
+const selected = ref<Candidate | null>(null)
 
 // JSON of the last snapshot applied from the channel; a matching local change is not re-broadcast.
 let lastApplied = ''
@@ -97,17 +97,11 @@ export function useLaneSync() {
     })
   }
 
-  function emitSelection(songId: string, difficulty: Difficulty) {
-    const payload = { songId, difficulty }
-
-    selected.value = {
-      song: songStore.byId(songId)!,
-      difficulty,
-    }
-
+  function emitSelection(pick: Candidate) {
+    selected.value = pick
     postLaneEvent({
       type: 'RESULT',
-      payload,
+      payload: { songId: pick.song.id, difficulty: pick.difficulty },
     })
   }
 
