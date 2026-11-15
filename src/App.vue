@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { MotionConfig } from 'motion-v'
 import { onMounted } from 'vue'
 
 import { useThemeStore } from '@/stores/themes'
@@ -11,5 +12,8 @@ onMounted(() => {
 </script>
 
 <template>
-  <router-view />
+  <!-- 'user': motion-v drops transform animations when the OS asks for reduced motion -->
+  <MotionConfig reduced-motion="user">
+    <router-view />
+  </MotionConfig>
 </template>

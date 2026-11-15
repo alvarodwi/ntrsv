@@ -1,0 +1,456 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-15T06:48:26+00:00",
+  "title": "Design System: NTRSV",
+  "extensions": {
+    "colorMeta": {
+      "cream": {
+        "role": "neutral",
+        "displayName": "Songbook Cream",
+        "canonical": "#fdfcf9",
+        "tonalRamp": [
+          "#4c4c4b",
+          "#7e7e7c",
+          "#b1b0ae",
+          "#e4e3e0",
+          "#fdfdfa",
+          "#fefdfc",
+          "#fefefd",
+          "#fffffe"
+        ]
+      },
+      "charcoal": {
+        "role": "neutral",
+        "displayName": "Charcoal Ink",
+        "canonical": "#27262a",
+        "tonalRamp": [
+          "#0c0b0d",
+          "#141315",
+          "#1b1b1d",
+          "#232226",
+          "#525155",
+          "#88888a",
+          "#bebebf",
+          "#e9e9ea"
+        ]
+      },
+      "lane-black": {
+        "role": "neutral",
+        "displayName": "Lane Black",
+        "canonical": "#0d0d0f",
+        "tonalRamp": [
+          "#040405",
+          "#060608",
+          "#09090a",
+          "#0c0c0e",
+          "#3d3d3f",
+          "#7a7a7b",
+          "#b6b6b7",
+          "#e7e7e7"
+        ]
+      },
+      "gold": {
+        "role": "primary",
+        "displayName": "Marigold Gold",
+        "canonical": "#f4cb8f",
+        "tonalRamp": [
+          "#493d2b",
+          "#7a6648",
+          "#ab8e64",
+          "#dcb781",
+          "#f6d5a5",
+          "#f9e2c1",
+          "#fcefdd",
+          "#fefaf4"
+        ]
+      },
+      "purple": {
+        "role": "secondary",
+        "displayName": "Dusk Mauve",
+        "canonical": "#b07bac",
+        "tonalRamp": [
+          "#352534",
+          "#583e56",
+          "#7b5678",
+          "#9e6f9b",
+          "#c095bd",
+          "#d4b6d1",
+          "#e7d7e6",
+          "#f7f2f7"
+        ]
+      },
+      "purple-ink": {
+        "role": "secondary",
+        "displayName": "Mauve Ink",
+        "canonical": "#9b5d96",
+        "tonalRamp": [
+          "#2f1c2d",
+          "#4e2e4b",
+          "#6c4169",
+          "#8c5487",
+          "#af7dab",
+          "#c8a6c5",
+          "#e1cee0",
+          "#f5eff4"
+        ]
+      },
+      "purple-night": {
+        "role": "secondary",
+        "displayName": "Mauve Night",
+        "canonical": "#b27eae",
+        "tonalRamp": [
+          "#352634",
+          "#593f57",
+          "#7d587a",
+          "#a0719d",
+          "#c198be",
+          "#d5b8d2",
+          "#e8d8e7",
+          "#f7f2f7"
+        ]
+      },
+      "coral": {
+        "role": "tertiary",
+        "displayName": "Clay Coral",
+        "canonical": "#d48275",
+        "tonalRamp": [
+          "#402723",
+          "#6a413a",
+          "#945b52",
+          "#bf7569",
+          "#dd9b91",
+          "#e7bab3",
+          "#f2dad6",
+          "#fbf2f1"
+        ]
+      },
+      "coral-ink": {
+        "role": "tertiary",
+        "displayName": "Coral Ink",
+        "canonical": "#c14e3c",
+        "tonalRamp": [
+          "#3a1712",
+          "#60271e",
+          "#87372a",
+          "#ae4636",
+          "#cd7163",
+          "#dd9e94",
+          "#eccac4",
+          "#f9edec"
+        ]
+      },
+      "diff-casual": {
+        "role": "difficulty",
+        "displayName": "Casual Olive",
+        "canonical": "#9eac53",
+        "tonalRamp": [
+          "#2f3419",
+          "#4f562a",
+          "#6f783a",
+          "#8e9b4b",
+          "#b1bd75",
+          "#cad1a0",
+          "#e2e6cb",
+          "#f5f7ee"
+        ]
+      },
+      "diff-normal": {
+        "role": "difficulty",
+        "displayName": "Normal Amber",
+        "canonical": "#c78a03",
+        "tonalRamp": [
+          "#3c2901",
+          "#644502",
+          "#8b6102",
+          "#b37c03",
+          "#d2a135",
+          "#e0bf74",
+          "#eedcb3",
+          "#f9f3e6"
+        ]
+      },
+      "diff-hard": {
+        "role": "difficulty",
+        "displayName": "Hard Crimson",
+        "canonical": "#f03055",
+        "tonalRamp": [
+          "#480e1a",
+          "#78182a",
+          "#a8223b",
+          "#d82b4c",
+          "#f35977",
+          "#f78da2",
+          "#fac1cc",
+          "#feeaee"
+        ]
+      },
+      "diff-expert": {
+        "role": "difficulty",
+        "displayName": "Expert Violet",
+        "canonical": "#cc7dfa",
+        "tonalRamp": [
+          "#3d264b",
+          "#663e7d",
+          "#8f58af",
+          "#b870e1",
+          "#d697fb",
+          "#e3b8fc",
+          "#f0d8fe",
+          "#faf2fe"
+        ]
+      },
+      "diff-ink-casual": {
+        "role": "difficulty",
+        "displayName": "Casual Olive Ink",
+        "canonical": "#6f783a",
+        "tonalRamp": [
+          "#212411",
+          "#383c1d",
+          "#4e5429",
+          "#646c34",
+          "#8c9361",
+          "#b0b593",
+          "#d4d6c4",
+          "#f1f2eb"
+        ]
+      },
+      "diff-ink-normal": {
+        "role": "difficulty",
+        "displayName": "Normal Amber Ink",
+        "canonical": "#976902",
+        "tonalRamp": [
+          "#2d2001",
+          "#4c3401",
+          "#6a4a01",
+          "#885e02",
+          "#ac8735",
+          "#c6ac74",
+          "#e0d2b3",
+          "#f5f0e6"
+        ]
+      },
+      "diff-ink-hard": {
+        "role": "difficulty",
+        "displayName": "Hard Crimson Ink",
+        "canonical": "#e41139",
+        "tonalRamp": [
+          "#440511",
+          "#72081c",
+          "#a00c28",
+          "#cd0f33",
+          "#e94161",
+          "#f07c92",
+          "#f7b8c4",
+          "#fce7eb"
+        ]
+      },
+      "diff-ink-expert": {
+        "role": "difficulty",
+        "displayName": "Expert Violet Ink",
+        "canonical": "#ab2af7",
+        "tonalRamp": [
+          "#330d4a",
+          "#56157c",
+          "#781dad",
+          "#9a26de",
+          "#bc55f9",
+          "#d18afb",
+          "#e6bffd",
+          "#f7eafe"
+        ]
+      },
+      "diff-night-hard": {
+        "role": "difficulty",
+        "displayName": "Hard Night",
+        "canonical": "#f35876",
+        "tonalRamp": [
+          "#491a23",
+          "#7a2c3b",
+          "#aa3e53",
+          "#db4f6a",
+          "#f57991",
+          "#f8a3b4",
+          "#fbcdd6",
+          "#feeef1"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Rating Numeral",
+        "purpose": "The chart rating, once per screen; 4.5rem on the lane cover."
+      },
+      "headline": {
+        "displayName": "Song Title",
+        "purpose": "The picked song title."
+      },
+      "title": {
+        "displayName": "Panel Title",
+        "purpose": "Config panel headings."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Descriptions and dot-leader rows."
+      },
+      "label": {
+        "displayName": "Ruled Label",
+        "purpose": "Filter section heads, difficulty names, button labels."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "entry-fade",
+        "value": "opacity 0 to 1, y 6px to 0, 350ms cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "New pick enters on the main page (300ms and 4px on the lane cover)."
+      },
+      {
+        "name": "press",
+        "value": "translateY(1px), 150ms ease-out",
+        "purpose": "Active state on buttons and toggles; transition removed under prefers-reduced-motion."
+      },
+      {
+        "name": "standby-pulse",
+        "value": "opacity 0.6 to 1 to 0.6, 4s ease-in-out, infinite",
+        "purpose": "Lane cover Standing By state."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Randomize Bar",
+      "kind": "button",
+      "refersTo": "button-randomize",
+      "description": "The one gold action: full-width bar closing the entry column, sticky at the bottom on mobile.",
+      "html": "<button class=\"ds-randomize\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 256 256\" fill=\"currentColor\"><path d=\"M237.66 178.34a8 8 0 0 1 0 11.32l-24 24a8 8 0 0 1-11.32-11.32L212.69 192H200.94a72.12 72.12 0 0 1-58.59-30.15l-41.72-58.4A56.1 56.1 0 0 0 55.06 80H32a8 8 0 0 1 0-16h23.06a72.12 72.12 0 0 1 58.59 30.15l41.72 58.4A56.1 56.1 0 0 0 200.94 176h11.75l-10.35-10.34a8 8 0 0 1 11.32-11.32ZM143 107a8 8 0 0 0 11.16-1.86l1.2-1.67A56.1 56.1 0 0 1 200.94 80h11.75l-10.35 10.34a8 8 0 0 0 11.32 11.32l24-24a8 8 0 0 0 0-11.32l-24-24a8 8 0 0 0-11.32 11.32L212.69 64H200.94a72.12 72.12 0 0 0-58.59 30.15l-1.2 1.67A8 8 0 0 0 143 107Zm-30 42a8 8 0 0 0-11.16 1.86l-1.2 1.67A56.1 56.1 0 0 1 55.06 176H32a8 8 0 0 0 0 16h23.06a72.12 72.12 0 0 0 58.59-30.15l1.2-1.67A8 8 0 0 0 113 149Z\"/></svg><span>RANDOMIZE</span></button>",
+      "css": ".ds-randomize { font-family: Archivo, ui-sans-serif, system-ui, sans-serif; display: flex; align-items: center; justify-content: center; gap: 12px; width: 100%; height: 64px; background: #f4cb8f; color: #000; border: 2px solid #27262a; border-radius: 0; font-size: 1.25rem; font-weight: 800; font-stretch: 70%; letter-spacing: 0.04em; cursor: pointer; transition: background-color 150ms ease-out, transform 150ms ease-out; } .ds-randomize:hover { background: rgb(244 203 143 / 0.85); } .ds-randomize:active { transform: translateY(1px); } .ds-randomize:focus-visible { outline: 2px solid #27262a; outline-offset: 2px; }"
+    },
+    {
+      "name": "Outline Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Secondary actions: Use Lane Cover, theme toggle, Reset, Shuffle.",
+      "html": "<button class=\"ds-btn-outline\">Use Lane Cover</button>",
+      "css": ".ds-btn-outline { font-family: Archivo, ui-sans-serif, system-ui, sans-serif; background: transparent; color: #27262a; border: 1.5px solid #27262a; border-radius: 0; padding: 8px 16px; font-size: 0.875rem; font-weight: 600; cursor: pointer; transition: transform 150ms ease-out; } .ds-btn-outline:hover { background: rgb(39 38 42 / 0.06); } .ds-btn-outline:active { transform: translateY(1px); } .ds-btn-outline:focus-visible { outline: 2px solid #27262a; outline-offset: 2px; }"
+    },
+    {
+      "name": "Filter Toggles",
+      "kind": "chip",
+      "refersTo": "toggle-on",
+      "description": "Tag and access toggles: hairline when off, inked solid when on, coral for PAID.",
+      "html": "<div class=\"ds-toggles\"><button class=\"ds-toggle ds-on\">FREE</button><button class=\"ds-toggle ds-paid\">PAID</button><button class=\"ds-toggle\">Battle</button><button class=\"ds-toggle ds-on\">Story</button></div>",
+      "css": ".ds-toggles { display: flex; gap: 8px; flex-wrap: wrap; } .ds-toggle { font-family: Archivo, ui-sans-serif, system-ui, sans-serif; background: transparent; color: #27262a; border: 1px solid rgb(39 38 42 / 0.2); border-radius: 0; padding: 6px 12px; font-size: 0.8125rem; cursor: pointer; transition: background-color 150ms, transform 150ms ease-out; } .ds-toggle:hover { background: rgb(39 38 42 / 0.06); } .ds-toggle:active { transform: translateY(1px); } .ds-toggle:focus-visible { outline: 2px solid #27262a; outline-offset: 2px; } .ds-toggle.ds-on { background: #27262a; color: #fdfcf9; border-color: #27262a; } .ds-toggle.ds-paid { background: #d48275; color: #000; border-color: #d48275; }"
+    },
+    {
+      "name": "Difficulty Control",
+      "kind": "custom",
+      "description": "Four-cell segmented filter in a 1.5px ink frame; selected cells fill with the game color.",
+      "html": "<div class=\"ds-diff\"><button>CASUAL</button><button class=\"ds-hard\">HARD</button><button>NORMAL</button><button class=\"ds-expert\">EXPERT</button></div>",
+      "css": ".ds-diff { display: grid; grid-template-columns: repeat(4, 1fr); border: 1.5px solid #27262a; max-width: 440px; } .ds-diff button { font-family: Archivo, ui-sans-serif, system-ui, sans-serif; background: transparent; color: #27262a; border: 0; border-left: 1.5px solid #27262a; border-radius: 0; padding: 10px 0; font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.04em; cursor: pointer; } .ds-diff button:first-child { border-left: 0; } .ds-diff button:hover { background: rgb(158 172 83 / 0.15); } .ds-diff .ds-hard { background: #f03055; color: #000; } .ds-diff .ds-expert { background: #cc7dfa; color: #000; } .ds-diff button:focus-visible { outline: 2px solid #27262a; outline-offset: 2px; }"
+    },
+    {
+      "name": "Top Bar Tabs",
+      "kind": "nav",
+      "refersTo": "nav-tab-randomizer-active",
+      "description": "Full-height tabs with a 4px bottom border; gold for Randomizer, purple for Config.",
+      "html": "<nav class=\"ds-nav\"><button class=\"ds-tab ds-tab-rand\">Randomizer</button><button class=\"ds-tab\">Config</button></nav>",
+      "css": ".ds-nav { display: flex; height: 64px; border-bottom: 2px solid #27262a; } .ds-tab { font-family: Archivo, ui-sans-serif, system-ui, sans-serif; display: flex; align-items: center; padding: 0 20px; background: transparent; color: rgb(39 38 42 / 0.75); border: 0; border-bottom: 4px solid transparent; border-radius: 0; font-size: 0.9375rem; font-weight: 600; cursor: pointer; transition: background-color 150ms, color 150ms; } .ds-tab:hover { background: rgb(176 123 172 / 0.15); color: #27262a; } .ds-tab-rand { border-bottom-color: #f4cb8f; background: rgb(244 203 143 / 0.3); color: #27262a; } .ds-tab:focus-visible { outline: 2px solid #27262a; outline-offset: 2px; }"
+    },
+    {
+      "name": "Songbook Entry",
+      "kind": "custom",
+      "description": "The pick typeset as a songbook entry: giant condensed rating, title, dot leaders, ruled chart row.",
+      "html": "<div class=\"ds-entry\"><div class=\"ds-head\"><span class=\"ds-num\">13</span><span class=\"ds-dname\">HARD</span></div><h2 class=\"ds-title\">Manners Maketh Maid</h2><div class=\"ds-lead\"><b>cynax</b><i></i><span class=\"ds-code\">TTS_TE_V1</span></div><ul class=\"ds-charts\"><li><span>CASUAL</span><b>3</b></li><li><span>NORMAL</span><b>8</b></li><li class=\"ds-sel\"><span>HARD</span><b>13</b></li><li><span>EXPERT</span><b>18</b></li></ul></div>",
+      "css": ".ds-entry { font-family: Archivo, ui-sans-serif, system-ui, sans-serif; color: #27262a; border-top: 2px solid #27262a; padding-top: 16px; max-width: 640px; } .ds-head { display: flex; align-items: flex-end; gap: 16px; color: #e41139; } .ds-num { font-size: 8rem; line-height: 0.78; font-weight: 900; font-stretch: 70%; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; } .ds-dname { font-size: 1.5rem; font-weight: 800; font-stretch: 70%; padding-bottom: 8px; } .ds-title { margin: 24px 0 0; font-size: 2.5rem; line-height: 1.02; font-weight: 800; font-stretch: 85%; } .ds-lead { display: flex; align-items: baseline; gap: 8px; margin-top: 16px; } .ds-lead i { flex: 1; border-bottom: 2px dotted rgb(39 38 42 / 0.35); transform: translateY(-4px); } .ds-code { color: #9b5d96; font-weight: 700; } .ds-charts { display: grid; grid-template-columns: repeat(4, 1fr); list-style: none; margin: 24px 0 0; padding: 0; border-top: 2px solid #27262a; border-bottom: 2px solid #27262a; } .ds-charts li { position: relative; display: flex; justify-content: space-between; align-items: baseline; padding: 8px 12px 10px; border-left: 1px solid rgb(39 38 42 / 0.2); } .ds-charts li:first-child { border-left: 0; } .ds-charts span { font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.05em; } .ds-charts b { font-size: 2rem; font-weight: 800; font-stretch: 70%; font-variant-numeric: tabular-nums; } .ds-sel { background: rgb(240 48 85 / 0.12); color: #e41139; } .ds-sel::after { content: \"\"; position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: #f03055; }"
+    },
+    {
+      "name": "Album Thumb Index",
+      "kind": "custom",
+      "refersTo": "album-tab-on",
+      "description": "Album codes as page-edge sticky-note tabs (vertical on desktop) in pale palette tints cycling gold, coral, sage, purple; selected tab deepens to its full note color with an ink border.",
+      "html": "<div class=\"ds-index\"><button class=\"ds-gold\">TTS</button><button class=\"ds-coral ds-on\">TTS_EP_V1</button><button class=\"ds-sage\">TTS_SP_V1</button><button class=\"ds-purple\" disabled>TTS_EP_V2</button></div>",
+      "css": ".ds-index { display: flex; flex-direction: column; gap: 1px; width: 44px; } .ds-index button { font-family: Archivo, ui-sans-serif, system-ui, sans-serif; writing-mode: vertical-rl; min-height: 64px; padding: 12px 0; margin-left: 8px; background: #f9e8cf; color: #27262a; border: 1.5px solid transparent; border-radius: 0; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.03em; cursor: pointer; transition: background-color 150ms ease-out; } .ds-index button:hover { filter: brightness(0.97); } .ds-index .ds-gold { background: #f9e8cf; } .ds-index .ds-coral { background: #edcbc4; } .ds-index .ds-sage { background: #d1dfd3; } .ds-index .ds-purple { background: #dec8da; } .ds-index .ds-coral.ds-on { margin-left: 0; background: #dea096; border-color: #27262a; } .ds-index button:disabled { opacity: 0.4; cursor: not-allowed; } .ds-index button:focus-visible { outline: 2px solid #27262a; outline-offset: 2px; }"
+    },
+    {
+      "name": "Lane Cover",
+      "kind": "custom",
+      "refersTo": "lane-cover",
+      "description": "Always-opaque lane black popup: 6px difficulty band, miniature entry, gold Randomize.",
+      "html": "<div class=\"ds-lane\"><div class=\"ds-band\"></div><div class=\"ds-lrow\"><span class=\"ds-lnum\">13</span><div class=\"ds-lmeta\"><small><em>HARD</em> TTS_TE_V1</small><strong>Manners Maketh Maid</strong><small>cynax</small></div><button class=\"ds-lbtn\">RANDOMIZE</button></div></div>",
+      "css": ".ds-lane { font-family: Archivo, ui-sans-serif, system-ui, sans-serif; background: #0d0d0f; color: #fdfcf9; width: 640px; max-width: 100%; height: 160px; padding: 12px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: flex-end; } .ds-band { height: 6px; background: #f03055; } .ds-lrow { display: flex; align-items: flex-end; gap: 16px; padding-top: 10px; } .ds-lnum { font-size: 4.5rem; line-height: 0.8; font-weight: 900; font-stretch: 70%; color: #f03055; font-variant-numeric: tabular-nums; } .ds-lmeta { flex: 1; min-width: 0; display: flex; flex-direction: column; } .ds-lmeta small { font-size: 0.6875rem; color: rgb(253 252 249 / 0.75); font-weight: 700; letter-spacing: 0.06em; } .ds-lmeta em { font-style: normal; color: #f03055; } .ds-lmeta strong { font-size: 1.25rem; font-weight: 800; font-stretch: 85%; } .ds-lbtn { font-family: Archivo, ui-sans-serif, system-ui, sans-serif; background: #f4cb8f; color: #000; border: 0; border-radius: 0; padding: 8px 16px; font-size: 0.8125rem; font-weight: 800; letter-spacing: 0.04em; cursor: pointer; transition: filter 150ms ease-out, transform 150ms ease-out; } .ds-lbtn:hover { filter: brightness(1.1); } .ds-lbtn:active { transform: translateY(1px); } .ds-lbtn:focus-visible { outline: 2px solid #fdfcf9; outline-offset: 2px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Songbook",
+    "overview": "The randomizer is a karaoke songbook. You are handed one entry, typeset big, and the book stays open beside it. The page is cream paper (charcoal paper at night) with charcoal ink. Structure comes from ruled lines, dot leaders and a strict column grid, never from cards, pills or blurred color. One number is the headline: the chart rating, set in heavy condensed Archivo and colored by its difficulty.\n\nDensity is calm on the entry side and compact on the filter side. Filters read as ruled sections of a book's index, and albums are thumb-index tabs cut into the page edge. Color is spent like ink in a printed book: neutral by default, with each accent assigned a single job. The game's difficulty colors carry the chart data, and gold marks the one action that matters.\n\nThis world replaced a frosted-glass card dashboard. Cards in cards, pill shapes, glass blur and glow are the rejected vocabulary.",
+    "keyCharacteristics": [
+      "Cream and charcoal paper, charcoal and cream ink, full light/dark parity.",
+      "1-2px ruled lines and dot leaders instead of cards and shadows; no shadows anywhere.",
+      "Square corners on every element.",
+      "One giant condensed rating numeral per screen, in difficulty color.",
+      "Gold only for Randomize and the active Randomizer tab.",
+      "Selected toggles are inked solid, not tinted.",
+      "Motion is limited to a short entry fade, a 1px press and the lane standby pulse."
+    ],
+    "rules": [
+      {
+        "name": "The One Job Rule",
+        "body": "Each accent has one job. Gold means randomize, purple means config and data, coral means paid or error. Do not borrow an accent for decoration. The album notes are the one exception: pale tints with no meaning beyond telling tabs apart.",
+        "section": "colors"
+      },
+      {
+        "name": "The Recognizable Chart Rule",
+        "body": "Difficulty colors appear only on chart data and must stay recognizable as the game's colors. Fills, bands and display numerals use the game hex; small text switches to the same-hue ink or night variant, never to a different hue.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Headline Rule",
+        "body": "The rating numeral is the only display-size element on a screen. Everything else steps down.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tabular Figure Rule",
+        "body": "Every rating, range, count and version uses tabular figures so numbers sit on a fixed grid.",
+        "section": "typography"
+      },
+      {
+        "name": "The Ruled Page Rule",
+        "body": "If something needs separating, rule it. Never wrap it in a card, raise it with a shadow or float it on blur.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** separate content with ruled lines: 2px ink for major divisions, 1px at 20% for hairlines.",
+      "**Do** keep every corner square (0px).",
+      "**Do** use dot leaders to join a label to its value.",
+      "**Do** reserve gold for Randomize and the active Randomizer tab.",
+      "**Do** ink selected toggles solid: charcoal fill with cream text, inverted in dark.",
+      "**Do** use the diff-ink variants for small difficulty text on cream and diff-night-hard for small HARD text on charcoal.",
+      "**Do** keep the lane cover opaque lane black (#0d0d0f) in both themes.",
+      "**Do** use tabular figures for every number.",
+      "**Do** keep motion to the entry fade, the 1px press and the lane standby pulse, and honor prefers-reduced-motion."
+    ],
+    "donts": [
+      "**Don't** use cards, shadows, blur or glow.",
+      "**Don't** use pill or rounded shapes.",
+      "**Don't** put gold, purple or coral on anything outside their one job.",
+      "**Don't** put difficulty colors on anything but chart data, or shift them away from the game's hues.",
+      "**Don't** set a second display-size element beside the rating numeral.",
+      "**Don't** make the lane cover translucent or theme it light."
+    ]
+  }
+}
