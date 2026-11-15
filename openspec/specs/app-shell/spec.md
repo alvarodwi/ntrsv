@@ -1,6 +1,7 @@
 # app-shell Specification
 
 ## Purpose
+
 The frame of the main page around the Randomizer and Config tabs: the header, tab switcher, footer, how the layout changes on narrow screens, and the metadata used when the site is installed as an app.
 
 ## Requirements

@@ -18,11 +18,13 @@ Current state, as it relates to the issues in proposal.md:
 ## Goals / Non-Goals
 
 **Goals:**
+
 - One owner for the displayed pick and one place that posts selection messages.
 - Keep sync logic inside `useLaneSync`, song loading inside `songStore` /
   `songService`, and the draw inside `randomizerStore`.
 
 **Non-Goals:**
+
 - Typing `laneChannel` or reworking the message protocol beyond `CLEAR_RESULT`.
 - Validating the bundled `songs.json` (there is nothing to fall back to).
 - Removing an invalid stored override from local storage.
@@ -30,9 +32,11 @@ Current state, as it relates to the issues in proposal.md:
 ## Decisions
 
 ### D1. `useLaneSync.selected` is the only pick; `randomizerStore` only draws
+
 `randomizerStore` drops its `selected` state and its channel post. `randomize()`
 returns `Candidate | null` and sets a `noMatch` flag (`true` on empty, `false` on a
 pick). Callers act on the result:
+
 - Main page (`RandomizerTab`): a pick calls `lane.emitSelection()`. No pick calls a
   new `lane.emitClear()`, which sets `selected = null` and posts `CLEAR_RESULT`.
 - Lane cover: a pick calls `lane.emitSelection()`. No pick does nothing more, and the
@@ -48,6 +52,7 @@ That moves display state into a store that both pages already treat as a pure
 draw, and it still leaves two writers. Rejected.
 
 ### D2. Filter sync is a watcher in `useLaneSync.init()`, with an echo guard
+
 `init()` adds a deep `watch` on the serialized filter snapshot. On change, it resets
 `noMatch` and posts `SYNC_FILTER`, unless the snapshot equals the last one applied
 from the channel (`lastApplied`, kept as a JSON string and set in `applyFilter`).
@@ -61,12 +66,14 @@ The alternative was a role flag (main vs. lane) that decides who may emit. That
 would still loop between two main tabs. Rejected.
 
 ### D3. `init()` runs once per page
+
 `init()` moves out of `RandomizerTab` into `Home.vue` (on mount) and stays in
 `LaneCover.vue` (after the song load). This prevents duplicate watchers when the
 Randomizer tab remounts. It also lets the main page answer `REQUEST_STATE` while
 the Config tab is shown (lane-sync "Opening handshake").
 
 ### D4. `songStore.load()` owns loading; pages call it once
+
 `songStore` gets `isCustom` state and a `load()` action. `loadSongs()` returns
 `{ songs, isCustom }`, where `isCustom` is true only if a valid override was used.
 `Home.vue` and `LaneCover.vue` call `load()` on mount. `FilterPanel` and
@@ -76,6 +83,7 @@ on upload. `SongPreviewPanel` reshuffles when `songs.songs` changes, so it fills
 after a late load or a reload from another window.
 
 ### D5. Cross-window song changes use the `storage` event
+
 The override already lives in local storage, which all windows share. The browser
 fires `storage` in every other same-origin window when the key is set or removed.
 It does not fire in the window that made the change, which updates itself. A new
@@ -88,12 +96,14 @@ something the platform already reports, and it would fire even when the stored
 value did not change. Rejected.
 
 ### D6. The pick is re-resolved when the song list changes
+
 `useLaneSync.init()` also watches `songStore.songs`. When the list changes, a
 current pick is replaced with `byId(selected.song.id)`, or cleared if that ID is
 missing. This covers the window that uploaded and every window reloaded by D5. No
 message is sent, because each window derives the same IDs from the same data.
 
 ### D7. Hand-written entry validation in `songService`
+
 `validateSongs(raw: unknown[])` checks the fields in the song-library spec. On the
 first failure it throws `Error("Song <n>: invalid <field>")` with a 1-based `n`.
 `loadSongsFromFile` calls it before `saveCustomSongs`, so a rejected file is never
