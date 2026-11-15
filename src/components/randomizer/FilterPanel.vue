@@ -5,6 +5,7 @@ import FilterSection from '@/components/randomizer/FilterSection.vue'
 import { useFilterStore } from '@/stores/filterStore'
 import { useSongStore } from '@/stores/songStore'
 import { DifficultyList, type Difficulty } from '@/types/difficulty'
+import { difficultyClasses } from '@/utils/difficultyClasses'
 
 const songs = useSongStore()
 const filter = useFilterStore()
@@ -28,38 +29,14 @@ const hasActiveFilters = computed(() => {
 })
 
 const difficultyFilterClass = (diff: Difficulty) => {
-  const active = filter.difficulties.has(diff)
-
-  switch (diff.toLowerCase()) {
-    case 'casual':
-      return active
-        ? 'border-[#9eac53] bg-[#9eac53]/20 text-[#9eac53]'
-        : 'border-[#9eac53]/20 bg-white/40 dark:bg-charcoal/40 text-charcoal/60 dark:text-white/60 hover:bg-white/5 dark:hover:bg-charcoal/5'
-
-    case 'normal':
-      return active
-        ? 'border-[#c78a03] bg-[#c78a03]/20 text-[#c78a03]'
-        : 'border-[#c78a03]/20 bg-white/40 dark:bg-charcoal/40 text-charcoal/60 dark:text-white/60 hover:bg-white/5 dark:hover:bg-charcoal/5'
-
-    case 'hard':
-      return active
-        ? 'border-[#f03055] bg-[#f03055]/20 text-[#f03055]'
-        : 'border-[#f03055]/20 bg-white/40 dark:bg-charcoal/40 text-charcoal/60 dark:text-white/60 hover:bg-white/5 dark:hover:bg-charcoal/5'
-
-    case 'expert':
-      return active
-        ? 'border-[#cc7dfa] bg-[#cc7dfa]/20 text-[#cc7dfa]'
-        : 'border-[#cc7dfa]/20 bg-white/40 dark:bg-charcoal/40 text-charcoal/60 dark:text-white/60 hover:bg-white/5 dark:hover:bg-charcoal/5'
-
-    default:
-      return 'border-charcoal/10 bg-white/40 dark:bg-charcoal/40 dark:text-white text-charcoal'
-  }
+  const c = difficultyClasses[diff]
+  return filter.difficulties.has(diff) ? c.filterOn : c.filterOff
 }
 </script>
 
 <template>
   <section
-    class="border-charcoal/5 flex h-full flex-col gap-4 rounded-[24px] border bg-white/55 p-4 backdrop-blur-md sm:p-5 md:gap-6 md:p-6 dark:border-white/5 dark:bg-white/5"
+    class="border-charcoal/5 relative flex h-full flex-col gap-4 rounded-[24px] border bg-white/55 p-4 backdrop-blur-md sm:p-5 md:gap-6 md:p-6 dark:border-white/5 dark:bg-white/5"
   >
     <Transition
       enter-active-class="transition-opacity duration-700 ease-out"

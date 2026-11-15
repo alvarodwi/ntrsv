@@ -7,6 +7,8 @@ import { laneChannel } from '@/services/channel'
 import { onCustomSongsChange } from '@/services/songService'
 import { useRandomizerStore } from '@/stores/randomizerStore'
 import { useSongStore } from '@/stores/songStore'
+import type { Difficulty } from '@/types/difficulty'
+import { difficultyClasses } from '@/utils/difficultyClasses'
 
 const songs = useSongStore()
 const randomizer = useRandomizerStore()
@@ -26,81 +28,16 @@ function randomize() {
   if (pick) lane.emitSelection(pick.song.id, pick.difficulty)
 }
 
-const selectedDifficultyText = (diff: string) => {
-  switch (diff.toLowerCase()) {
-    case 'casual':
-      return 'text-[#9eac53]'
+const classesFor = (diff: string) => difficultyClasses[diff as Difficulty]
 
-    case 'normal':
-      return 'text-[#c78a03]'
+const selectedDifficultyText = (diff: string) => classesFor(diff)?.text ?? 'text-white'
 
-    case 'hard':
-      return 'text-[#f03055]'
+const selectedDifficultyCard = (diff: string) =>
+  classesFor(diff)?.card ?? 'border-white/10 bg-white/5 text-white'
 
-    case 'expert':
-      return 'text-[#cc7dfa]'
+const selectedDifficultyButton = (diff: string) => classesFor(diff)?.button ?? 'bg-white text-black'
 
-    default:
-      return 'text-white'
-  }
-}
-
-const selectedDifficultyCard = (diff: string) => {
-  switch (diff.toLowerCase()) {
-    case 'casual':
-      return 'border-[#9eac53]/30 bg-[#9eac53]/15 text-[#9eac53]'
-
-    case 'normal':
-      return 'border-[#c78a03]/30 bg-[#c78a03]/15 text-[#c78a03]'
-
-    case 'hard':
-      return 'border-[#f03055]/30 bg-[#f03055]/15 text-[#f03055]'
-
-    case 'expert':
-      return 'border-[#cc7dfa]/30 bg-[#cc7dfa]/15 text-[#cc7dfa]'
-
-    default:
-      return 'border-white/10 bg-white/5 text-white'
-  }
-}
-
-const selectedDifficultyButton = (diff: string) => {
-  switch (diff.toLowerCase()) {
-    case 'casual':
-      return 'bg-[#9eac53] text-black hover:brightness-110'
-
-    case 'normal':
-      return 'bg-[#c78a03] text-black hover:brightness-110'
-
-    case 'hard':
-      return 'bg-[#f03055] text-black hover:brightness-110'
-
-    case 'expert':
-      return 'bg-[#cc7dfa] text-black hover:brightness-110'
-
-    default:
-      return 'bg-white text-black'
-  }
-}
-
-const difficultyGlowClass = (diff: string) => {
-  switch (diff.toLowerCase()) {
-    case 'casual':
-      return 'bg-[#9eac53]'
-
-    case 'normal':
-      return 'bg-[#c78a03]'
-
-    case 'hard':
-      return 'bg-[#f03055]'
-
-    case 'expert':
-      return 'bg-[#cc7dfa]'
-
-    default:
-      return 'bg-white'
-  }
-}
+const difficultyGlowClass = (diff: string) => classesFor(diff)?.solidBg ?? 'bg-white'
 </script>
 
 <template>
