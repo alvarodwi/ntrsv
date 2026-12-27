@@ -17,7 +17,7 @@ bun install
 git config core.hooksPath .githooks
 ```
 
-The hook runs `bun run check` (formatting, lint and types) before each commit.
+The hook runs `bun run check` (formatting, lint, types and tests) before each commit.
 `mise.toml` pins the Bun version.
 
 ## A. Song pack update (data only)
@@ -50,9 +50,9 @@ Specs in `openspec/specs/` describe current behavior and are the source of truth
 3. Propose: `/openspec-propose` creates `openspec/changes/<name>/`
    (proposal, delta specs, design, tasks).
 4. Implement: `/openspec-apply-change` works through `tasks.md`.
-5. Check: `bun run format && bun run check && bun run build`. There are no automated
-   tests; verify by hand, including the lane cover popup if sync is touched
-   (open both windows and randomize from each).
+5. Check: `bun run format && bun run check && bun run build`. `check` runs the
+   tests. A UI change needs a component test. If sync is touched, also verify the
+   lane cover popup by hand (open both windows and randomize from each).
 6. Archive: `/openspec-archive-change` merges delta specs into `openspec/specs/`.
    Do this on the same branch, before merging.
 7. Merge into `develop` with `git merge --no-ff`.
@@ -60,6 +60,10 @@ Specs in `openspec/specs/` describe current behavior and are the source of truth
 
 Import from `@/` instead of `../`, and end page component names in `Page`
 (`HomePage.vue`). ESLint enforces the first.
+
+Tests sit beside their source as `*.test.ts`, and their shared helpers in
+`src/testing/`. Run them with `bun run test`, or `bun run test --coverage` to
+measure coverage too.
 
 Known issues to pick from: "Known issues" in
 `openspec/changes/archive/2026-11-15-add-baseline-specs/proposal.md`.
@@ -70,8 +74,8 @@ After a merge to `develop`, run `mise run sonar` on `develop`. It needs
 `SONAR_HOST_URL` and `SONAR_TOKEN` in `.env`; copy `.env.example` to start.
 Never commit either value, as this repo is public.
 
-The scan only reports and blocks nothing. The quality gate may be red on coverage
-until tests exist.
+The task runs the tests with coverage first and sends the result along. A failing
+test stops it. The scan itself only reports and blocks nothing.
 
 ## Release
 

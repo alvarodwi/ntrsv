@@ -81,6 +81,11 @@ function addRows() {
   )
 }
 
+function deleteRow(key: string) {
+  clearFeedback() // the error names a row by its position
+  draft.deleteRow(key)
+}
+
 function discard() {
   if (draft.isDirty && !window.confirm('Discard your draft changes?')) return
   clearFeedback()
@@ -171,7 +176,10 @@ function setAlbum(key: string, song: DraftSong, code: string) {
     return
   }
   newAlbumRows.delete(key)
-  song.album = { code, name: draftAlbums.value.find((album) => album.code === code)?.name ?? '' }
+  const name = draftAlbums.value.find((album) => album.code === code)?.name ?? ''
+  // Set in place: the order of the keys counts when the draft is compared with the active list.
+  setAlbumField(song, 'code', code)
+  setAlbumField(song, 'name', name)
 }
 
 function setAlbumField(song: DraftSong, field: 'code' | 'name', value: string) {
@@ -180,7 +188,7 @@ function setAlbumField(song: DraftSong, field: 'code' | 'name', value: string) {
 }
 
 const isRenamed = (baseId: string | null, title: unknown) =>
-  baseId !== null && slugify(text(title)) !== baseId
+  slugify(text(title)) !== baseId && songs.songs.some((song) => song.id === baseId)
 
 const inputBase =
   'focus rule w-full min-w-0 border bg-transparent px-1.5 py-1 text-sm hover:border-charcoal/50 dark:hover:border-cream/50'
@@ -464,7 +472,7 @@ const cell = 'rule border-b px-2 py-2 align-top'
                 type="button"
                 class="focus press ink-soft hover:text-coral-ink dark:hover:text-coral p-1.5"
                 :aria-label="`Delete song ${i + 1}`"
-                @click="draft.deleteRow(row.key)"
+                @click="deleteRow(row.key)"
               >
                 <div class="i-ph-trash" />
               </button>
