@@ -12,7 +12,7 @@ Every group ends with `bun run format && bun run check && bun run build` passing
 - [x] 1.4 Add `bun run test` to `check`, and update the comment in `.githooks/pre-commit`. Verify: a failing test makes `bun run check` fail.
 - [x] 1.5 Set up Sonar. In `sonar-project.properties`: `sonar.tests=src`, test inclusions and matching source exclusions for `**/*.test.ts` and `src/testing/**`, `sonar.javascript.lcov.reportPaths=coverage/lcov.info`, and `src/main.ts` in `sonar.coverage.exclusions`. In `mise.toml`, run `bun run test --coverage` before the scan. Verify: the excluded files match `vite.config.ts`, and `mise run sonar` still refuses to run on this branch.
 - [x] 1.6 Update `CLAUDE.md` and `CONTRIBUTING.md`: how to run tests and coverage, where tests and helpers go, that a UI change needs a component test, and that `check` and the scan include tests. Verify: `git grep -niE "no automated|no test suite|until tests exist" -- CLAUDE.md CONTRIBUTING.md` finds nothing.
-- [ ] 1.7 Test `songService.ts` against the `song-library` spec (IDs, validation, override, file parsing, export shape) and `themes.ts` against the `theme` spec. Verify: both files are at 80% of lines or more.
+- [x] 1.7 Test `songService.ts` against the `song-library` spec (IDs, validation, override, file parsing, export shape) and `themes.ts` against the `theme` spec. Verify: both files are at 80% of lines or more.
 
 ## 2. Randomizer
 
@@ -44,3 +44,15 @@ Every group ends with `bun run format && bun run check && bun run build` passing
 ## Session notes
 
 Each session adds what the next ones need: helpers added, traps found, and the coverage reached.
+
+### Group 1
+
+- Helpers. `app.ts`: `openApp`, `named`, `button`, `press`, `text`, `says`, and the cleanup. `server.ts`: `serve`, `asked`, `settle`; `/songs.json` answers three songs unless a test serves its own. `songs.ts`: `songList(...partials)`, valid and numbered.
+- A test that touches module state or storage without opening the app still imports `@/testing/app`, for its cleanup and Pinia.
+- `text` joins neighbouring elements without a space, so the rating labels read `Min1` and `Max19`. There is no lookup for inputs yet; group 2 needs one first.
+- The theme button is there twice, in the desktop and the mobile header. `button` takes the first.
+- happy-dom reports a cancelled animation as an unhandled rejection, which fails the run. `app.ts` patches `Animation.prototype.cancel` for that.
+- `restoreMocks` and `unstubGlobals` are on, so tests don't restore spies or stubs themselves.
+- After adding packages, the build failed on a stale `node_modules`. `bun install --force --frozen-lockfile` fixed it.
+- Bug fixed: an explicit `id` was not counted as used, so another song could get the same ID.
+- Lines: `songService.ts` 98%, `themes.ts` 100%, overall 53%.
