@@ -33,7 +33,7 @@ One commit per group. The working tree already holds unrelated edits (`.gitignor
 
 ## 6. Integration check
 
-- [ ] 6.1 From a clean clone of the branch, run `bun install --frozen-lockfile && bun run check && bun run build`, and run `openspec validate --all` in the repo. Verify: all pass.
+- [x] 6.1 From a clean clone of the branch, run `bun install --frozen-lockfile && bun run check && bun run build`, and run `openspec validate --all` in the repo. Verify: all pass.
 
 ## Workflow follow-up
 
