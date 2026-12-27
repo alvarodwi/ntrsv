@@ -12,7 +12,7 @@ For new in-game song packs. Touches `public/songs.json` only.
    `charts { CASUAL, NORMAL, HARD, EXPERT }` (ratings 1-19), `sortNumber`, `tags[]`.
    No `id` field: IDs come from title slugs, so keep titles unique and
    don't rename existing titles (that changes their ID).
-3. Check: `yarn format && yarn check && yarn build`, then load the app and confirm the new
+3. Check: `bun run format && bun run check && bun run build`, then load the app and confirm the new
    album/tags appear in filters.
 4. Commit: `feat: update song list to include <pack name>`
 5. PR title: `[Patch] <EVENT NAME> (MM/DD/YY)`
@@ -28,7 +28,7 @@ Specs in `openspec/specs/` describe current behavior and are the source of truth
 3. Implement: `/openspec-apply-change` works through `tasks.md`.
 4. Branch: `feat/<name>` or `fix/<name>`; Conventional Commits
    (`feat:`, `fix:`, `chore:`).
-5. Check: `yarn format && yarn lint && yarn check && yarn build`. There are no automated
+5. Check: `bun run format && bun run lint && bun run check && bun run build`. There are no automated
    tests; verify by hand, including the lane cover popup if sync is touched
    (open both windows and randomize from each).
 6. Archive: `/openspec-archive-change` merges delta specs into `openspec/specs/`.

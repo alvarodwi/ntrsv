@@ -513,7 +513,7 @@ const cell = 'rule border-b px-2 py-2 align-top'
             <pre class="rule mt-2 max-h-64 overflow-auto border p-3 text-xs leading-relaxed">{{
               reviewJson
             }}</pre>
-            <p class="ink-soft mt-2 text-xs">Run yarn format before committing an export.</p>
+            <p class="ink-soft mt-2 text-xs">Use bun run format before committing an export.</p>
           </div>
         </div>
 

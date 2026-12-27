@@ -17,9 +17,9 @@ synced over BroadcastChannel `ntrsv-lane`. Netlify deploys from `main`.
 
 ## Checks
 
-- `yarn format && yarn lint && yarn check && yarn build`. No test suite exists.
+- `bun run format && bun run lint && bun run check && bun run build`. No test suite exists.
 - Prettier formats markdown too. OpenSpec and agents write unformatted `.md`,
-  so run `yarn format` before `yarn check`. `.agents/` and `.claude/` are
+  so run `bun run format` before `bun run check`. `.agents/` and `.claude/` are
   tool-managed and prettier-ignored.
 - Touching lane sync: verify with the main window and the popup open together.
 
