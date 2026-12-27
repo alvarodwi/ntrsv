@@ -22,8 +22,8 @@ Every group ends with `bun run format && bun run check && bun run build` passing
 
 ## 3. Lane cover and sync
 
-- [ ] 3.1 Test sync from the main page against the `lane-sync` spec, with a second channel as the popup: selection, clear, filter snapshots, the opening handshake, no echo of an applied filter, and unknown songs. Verify: `useLaneSync.ts` and `channel.ts` are at 80% of lines or more together.
-- [ ] 3.2 Test `/lane` against the `lane-cover` spec: standby, active, randomize, its own song list, and the state request on opening. Verify: `LaneCoverPage.vue` is at 80% of lines or more.
+- [x] 3.1 Test sync from the main page against the `lane-sync` spec, with a second channel as the popup: selection, clear, filter snapshots, the opening handshake, no echo of an applied filter, and unknown songs. Verify: `useLaneSync.ts` and `channel.ts` are at 80% of lines or more together.
+- [x] 3.2 Test `/lane` against the `lane-cover` spec: standby, active, randomize, its own song list, and the state request on opening. Verify: `LaneCoverPage.vue` is at 80% of lines or more.
 
 ## 4. Song editor
 
@@ -67,3 +67,12 @@ Each session adds what the next ones need: helpers added, traps found, and the c
 - Not testable in happy-dom, so still checked by hand: the `md` breakpoint, the colors and the pinned Randomize button.
 - No bugs found against the three specs.
 - Lines: every file of the group 100%, overall 70%.
+
+### Group 3
+
+- Helper file `windows.ts`: `otherWindow` (`post` a message, `hears` exactly these), the messages `pick` and `filters`, and `changedElsewhere`, moved from `HomePage.test.ts`.
+- `post` returns once the app has dealt with the message, so assert right after it. A message heard but never expected fails the test, so "sends nothing" needs no assertion of its own.
+- For group 4: applying or resetting a list sends no channel message. Other windows learn of it from the `storage` event, which happy-dom may not fire, so check `localStorage` instead.
+- Bug fixed: after taking over filters from another tab, changing them and then changing back sent no `SYNC_FILTER`, so the other windows kept the older filters.
+- Still checked by hand: both real windows together, the opaque background, the difficulty colors and the band.
+- Lines: every file of the group 100%, overall 75%.
