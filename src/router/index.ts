@@ -1,12 +1,12 @@
 import { createRouter, createWebHashHistory } from 'vue-router'
 
-import Home from '@/pages/Home.vue'
-import LaneCover from '@/pages/LaneCover.vue'
+import HomePage from '@/pages/HomePage.vue'
+import LaneCoverPage from '@/pages/LaneCoverPage.vue'
 
 export const router = createRouter({
   history: createWebHashHistory(),
   routes: [
-    { path: '/', component: Home },
-    { path: '/lane', component: LaneCover },
+    { path: '/', component: HomePage },
+    { path: '/lane', component: LaneCoverPage },
   ],
 })

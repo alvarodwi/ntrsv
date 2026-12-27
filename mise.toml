@@ -1,0 +1,17 @@
+[tools]
+bun = "1.5.0"
+
+[tasks.sonar]
+description = "Scan develop into SonarQube (needs SONAR_HOST_URL and SONAR_TOKEN in .env)"
+# Only this task loads .env, so nothing else sees the token.
+env = { _.file = ".env" }
+# The server keeps one branch per project, so another branch's scan would replace develop's.
+run = '''
+set -e
+[ "$(git branch --show-current)" = develop ] || { echo "Run this on develop." >&2; exit 1; }
+[ -n "$SONAR_HOST_URL" ] && [ -n "$SONAR_TOKEN" ] || { echo "Set SONAR_HOST_URL and SONAR_TOKEN in .env first." >&2; exit 1; }
+bun install --frozen-lockfile
+# New code is what changed since the last version.
+version="$(bun -p "require('./package.json').version")"
+bunx @sonar/scan@5.1.0 -Dsonar.projectVersion="$version"
+'''

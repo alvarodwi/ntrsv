@@ -2,9 +2,10 @@
 import { computed, nextTick, reactive, ref } from 'vue'
 
 import { clearCustomSongs, parseSongsFile, slugify, toSongsJson } from '@/services/songService'
-import { useSongDraftStore, type DraftDiff, type DraftSong } from '@/stores/songDraftStore'
+import { useSongDraftStore, type DraftDiff } from '@/stores/songDraftStore'
 import { useSongStore } from '@/stores/songStore'
 import { DifficultyList, type Difficulty } from '@/types/difficulty'
+import type { DraftSong } from '@/types/song'
 import { difficultyClasses } from '@/utils/difficultyClasses'
 
 const songs = useSongStore()
@@ -41,8 +42,8 @@ async function onImport(event: Event) {
     const raw = await parseSongsFile(file)
     if (draft.isDirty && !window.confirm('Replace your draft with this file?')) return
     draft.startFrom(raw, file.name)
-  } catch (error: any) {
-    notice.value = error?.message ?? 'Invalid song file.'
+  } catch (error) {
+    notice.value = error instanceof Error ? error.message : 'Invalid song file.'
   }
 }
 
@@ -121,8 +122,9 @@ const changeCount = computed(() => {
 
 // Imported rows may hold missing or wrong-typed values; cells show those as empty.
 const text = (value: unknown) => (typeof value === 'string' ? value : '')
-const listText = (value: unknown) =>
-  Array.isArray(value) ? value.filter((x) => typeof x === 'string').join(', ') : ''
+const strings = (value: unknown) =>
+  Array.isArray(value) ? value.filter((x) => typeof x === 'string') : []
+const listText = (value: unknown) => strings(value).join(', ')
 const numberText = (value: unknown) => (Number.isInteger(value) ? String(value) : '')
 
 // shortcut: comma split, switch to chip input if an artist name ever contains a comma
@@ -147,13 +149,13 @@ const draftAlbums = computed(() => {
   for (const song of draft.songs) {
     const code = song.album?.code
     if (typeof code === 'string' && code && !byCode.has(code))
-      byCode.set(code, text(song.album.name))
+      byCode.set(code, text(song.album?.name))
   }
   return [...byCode].map(([code, name]) => ({ code, name }))
 })
 
 const draftTags = computed(() =>
-  [...new Set(draft.songs.flatMap((song) => (Array.isArray(song.tags) ? song.tags : [])))].sort(),
+  [...new Set(draft.songs.flatMap((song) => strings(song.tags)))].sort(),
 )
 
 // rows entering a brand-new album show code + name inputs instead of the select
@@ -513,7 +515,7 @@ const cell = 'rule border-b px-2 py-2 align-top'
             <pre class="rule mt-2 max-h-64 overflow-auto border p-3 text-xs leading-relaxed">{{
               reviewJson
             }}</pre>
-            <p class="ink-soft mt-2 text-xs">Run yarn format before committing an export.</p>
+            <p class="ink-soft mt-2 text-xs">Use bun run format before committing an export.</p>
           </div>
         </div>
 

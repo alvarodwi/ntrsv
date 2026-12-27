@@ -8,6 +8,9 @@ synced over BroadcastChannel `ntrsv-lane`. Netlify deploys from `main`.
 ## Before working
 
 - Read `CONTRIBUTING.md` and follow the matching flow (song pack vs code change).
+- Code changes branch from `develop` and merge back with `--no-ff`. Song packs
+  branch from `main`, go to `main` by PR, then `main` is merged into `develop`.
+  A release fast-forwards `main` to `develop`.
 - Behavior specs live in `openspec/specs/`; read the relevant ones before
   changing behavior. Code changes go through OpenSpec (`/openspec-propose`,
   `/openspec-apply-change`, `/openspec-archive-change`). Never edit
@@ -17,11 +20,20 @@ synced over BroadcastChannel `ntrsv-lane`. Netlify deploys from `main`.
 
 ## Checks
 
-- `yarn format && yarn lint && yarn check && yarn build`. No test suite exists.
-- Prettier formats markdown too. OpenSpec and agents write unformatted `.md`,
-  so run `yarn format` before `yarn check`. `.agents/` and `.claude/` are
-  tool-managed and prettier-ignored.
+- `bun run format && bun run check && bun run build`. `check` covers formatting,
+  lint and types. No test suite exists.
+- `.githooks/pre-commit` runs `check`. Enable it once per clone:
+  `git config core.hooksPath .githooks`.
+- Oxfmt formats markdown too. OpenSpec and agents write unformatted `.md`,
+  so run `bun run format` before `bun run check`. `.agents/` and `.claude/` are
+  tool-managed and Oxfmt ignores them.
 - Touching lane sync: verify with the main window and the popup open together.
+
+## Code
+
+- Import from `@/`, never `../`.
+- Page components in `src/pages/` end in `Page` (`HomePage.vue`).
+- Fix lint findings in the code; no `eslint-disable`.
 
 ## Data
 

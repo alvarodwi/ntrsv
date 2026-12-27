@@ -4,32 +4,32 @@ import { computed } from 'vue'
 
 import { normalizeSongs, setCustomSongs, toSongsJson, validateSongs } from '@/services/songService'
 import { useSongStore } from '@/stores/songStore'
-import type { Song } from '@/types/song'
-
-// Raw entries as they will be saved: never holds `id`, may be invalid while drafting.
-export type DraftSong = Record<string, any>
+import type { DraftSong } from '@/types/song'
 
 export type DraftRow = {
   /** stable v-for key; titles (and so IDs) change while editing */
   key: string
   /** the song's ID when the draft started, null for added rows */
   baseId: string | null
+  /** the entry as it will be saved: never holds `id`, may be invalid while drafting */
   song: DraftSong
 }
 
 type Draft = { rows: DraftRow[]; origin: string | null }
 
-export type DraftDiff = { added: Song[]; changed: Song[]; removed: Song[] }
+type DiffSong = DraftSong & { id: string }
+
+export type DraftDiff = { added: DiffSong[]; changed: DiffSong[]; removed: DiffSong[] }
 
 const DRAFT_KEY = 'ntrsv-songs-draft'
 
-const toRaw = (song: object): DraftSong => {
-  const copy = JSON.parse(JSON.stringify(song))
+const toRaw = (song: DraftSong): DraftSong => {
+  const copy = JSON.parse(JSON.stringify(song)) as DraftSong
   delete copy.id
   return copy
 }
 
-const songJson = (song: object) => toSongsJson([song])
+const songJson = (song: DraftSong) => toSongsJson([song])
 
 export const useSongDraftStore = defineStore('songDraft', () => {
   const songStore = useSongStore()
@@ -81,7 +81,9 @@ export const useSongDraftStore = defineStore('songDraft', () => {
   // A pack is one free song plus paid ones, so the first added row is free and the rest paid.
   function addRows(count: number) {
     if (!draft.value) return
-    const numbers = rows.value.map((row) => row.song.sortNumber).filter(Number.isInteger)
+    const numbers = rows.value
+      .map((row) => row.song.sortNumber)
+      .filter((n): n is number => Number.isInteger(n))
     const next = numbers.length ? Math.max(...numbers) + 1 : 1
     for (let i = 0; i < count; i++) {
       draft.value.rows.push({
@@ -114,9 +116,10 @@ export const useSongDraftStore = defineStore('songDraft', () => {
     try {
       validateSongs(songs.value)
       return null
-    } catch (error: any) {
-      const match = /^Song (\d+):/.exec(error.message)
-      return { message: error.message, row: match ? Number(match[1]) - 1 : null }
+    } catch (error) {
+      const message = error instanceof Error ? error.message : String(error)
+      const match = /^Song (\d+):/.exec(message)
+      return { message, row: match ? Number(match[1]) - 1 : null }
     }
   }
 
