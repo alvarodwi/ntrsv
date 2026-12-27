@@ -322,6 +322,16 @@ describe('applying', () => {
     expect(review().element.open).toBe(true)
   })
 
+  it('drops the error and the mark when a row is deleted', async () => {
+    await enter('Song 2 HARD rating', 20)
+    await press(app, 'Apply')
+    expect(app.findAll('tr[aria-invalid]')).toHaveLength(1)
+
+    await press(app, 'Delete song 1')
+    expect(app.find('tr[aria-invalid]').exists()).toBe(false)
+    expect(app.find('[role=alert]').exists()).toBe(false)
+  })
+
   it('reports an emptied field', async () => {
     await enter('Song 1 sort number', '')
     await press(app, 'Apply')

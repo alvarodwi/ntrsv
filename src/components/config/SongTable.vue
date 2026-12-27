@@ -81,6 +81,11 @@ function addRows() {
   )
 }
 
+function deleteRow(key: string) {
+  clearFeedback() // the error names a row by its position
+  draft.deleteRow(key)
+}
+
 function discard() {
   if (draft.isDirty && !window.confirm('Discard your draft changes?')) return
   clearFeedback()
@@ -467,7 +472,7 @@ const cell = 'rule border-b px-2 py-2 align-top'
                 type="button"
                 class="focus press ink-soft hover:text-coral-ink dark:hover:text-coral p-1.5"
                 :aria-label="`Delete song ${i + 1}`"
-                @click="draft.deleteRow(row.key)"
+                @click="deleteRow(row.key)"
               >
                 <div class="i-ph-trash" />
               </button>
