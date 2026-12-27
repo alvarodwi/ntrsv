@@ -393,6 +393,26 @@ it('clears the pick once its song is deleted and that is applied', async () => {
   expect(picked(app)).toBeNull()
 })
 
+it('leaves the IDs of untouched songs alone', async () => {
+  const mine = songList({ id: 'mine', title: 'Explicit' }, { title: '星' }, { title: 'Third' })
+  localStorage.setItem(OVERRIDE, JSON.stringify(mine))
+  app = await reload(app)
+  vi.spyOn(Math, 'random').mockReturnValue(0.4) // a chart of the second song
+  await press(app, 'Randomize')
+  const before = picked(app)
+  expect(before).toContain('星')
+
+  await press(app, 'Config')
+  await press(app, 'Edit')
+  expect(text(app)).not.toContain(renameWarning)
+  await enter('Song 3 tags, comma separated', 'New')
+  await press(app, 'Apply')
+  expect(reviewed()).toEqual(['Added 0none', 'Changed 1Third', 'Removed 0none'])
+  await press(review(), 'Apply')
+  await press(app, 'Randomizer')
+  expect(picked(app)).toBe(before)
+})
+
 describe('importing', () => {
   const mine = songList({ title: 'Mine' }, { title: 'Also Mine' })
 

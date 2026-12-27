@@ -4,49 +4,21 @@ import type { DraftSong, RawSong, Song } from '@/types/song'
 const CUSTOM_SONGS_KEY = 'ntrsv-songs-json-override'
 
 export function slugify(value: string): string {
-  return value
+  const slug = value
     .normalize('NFKD')
     .replace(/\p{Diacritic}/gu, '')
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/(^-|-$)/g, '')
+  // Without Latin letters or digits, the text itself: every window must get the same ID.
+  return slug || value.normalize('NFKC').trim().toLowerCase()
 }
 
-function generateSongId(song: DraftSong, usedIds: Set<string>): string {
-  const title: unknown = song.title ?? ''
-  const titleSlug = slugify(String(title))
-  if (!titleSlug) return crypto.randomUUID()
-
-  let id = titleSlug
-  if (usedIds.has(id)) {
-    const artist: unknown = Array.isArray(song.artists) ? song.artists[0] : (song.artists ?? '')
-    const artistSlug = slugify(String(artist)) || 'artist'
-    id = `${titleSlug}-${artistSlug}`
-    let suffix = 1
-
-    while (usedIds.has(id)) {
-      id = `${titleSlug}-${artistSlug}-${suffix}`
-      suffix += 1
-    }
-  }
-
-  return id
-}
-
+// Unique in a valid list, as validation refuses titles with the same slug.
 export function normalizeSongs<T extends DraftSong>(raw: T[]): (T & { id: string })[] {
-  const usedIds = new Set<string>()
-
   return raw.map((song) => {
-    const id =
-      typeof song.id === 'string' && song.id && !usedIds.has(song.id)
-        ? song.id
-        : generateSongId(song, usedIds)
-    usedIds.add(id)
-
-    return {
-      ...song,
-      id,
-    }
+    const title: unknown = song.title ?? ''
+    return { ...song, id: slugify(String(title)) }
   })
 }
 
@@ -59,7 +31,7 @@ const isRecord = (v: unknown): v is Record<string, unknown> =>
 
 function invalidField(song: unknown): string | null {
   if (!isRecord(song)) return 'entry'
-  if (typeof song.title !== 'string' || !song.title) return 'title'
+  if (typeof song.title !== 'string' || !slugify(song.title)) return 'title'
   if (!isStringArray(song.artists) || !song.artists.length) return 'artists'
   const { album, charts } = song
   if (!isRecord(album) || typeof album.name !== 'string' || typeof album.code !== 'string')
