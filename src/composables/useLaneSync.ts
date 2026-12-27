@@ -66,6 +66,8 @@ export function useLaneSync() {
         randomizer.noMatch = false
         if (snapshot === lastApplied) return
 
+        // The filters have moved on, so a later return to that snapshot is a change to send.
+        lastApplied = ''
         postLaneEvent({ type: 'SYNC_FILTER', payload: JSON.parse(snapshot) })
       },
     )

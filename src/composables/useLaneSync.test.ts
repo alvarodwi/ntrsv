@@ -129,3 +129,11 @@ it('takes over filters from another tab without sending them back', async () => 
   const sliders = app.findAll<HTMLInputElement>('input[type=range]')
   expect(sliders.map((s) => s.element.value)).toEqual(['3', '15'])
 })
+
+it('sends a change that returns to the filters it last took over', async () => {
+  await popup.post(filters({ difficulties: ['CASUAL'] }))
+  await press(app, 'HARD')
+  await popup.hears(filters({ difficulties: ['CASUAL', 'HARD'] }))
+  await press(app, 'HARD')
+  await popup.hears(filters({ difficulties: ['CASUAL'] }))
+})
