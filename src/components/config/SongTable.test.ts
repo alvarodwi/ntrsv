@@ -425,6 +425,14 @@ describe('importing', () => {
     expect(stored()).toEqual([first, second, { ...third, charts: { ...charts, EXPERT: 15 } }])
   })
 
+  it('warns of a new ID only for songs in the active list', async () => {
+    await importSongs(songList({ title: 'Mine' }, { title: '' }, { title: 'Early' }))
+    await enter('Song 1 title', 'Renamed')
+    expect(text(app)).not.toContain(renameWarning)
+    await enter('Song 3 title', 'Renamed Too')
+    expect(cells(2)[1]).toBe(renameWarning)
+  })
+
   it('can fill an entry that holds nothing, or only wrong types', async () => {
     const wrong = { title: 1, artists: 'x', album: null, access: 5, charts: null, tags: {} }
     await importSongs([{}, { ...wrong, sortNumber: '1' }])

@@ -183,7 +183,7 @@ function setAlbumField(song: DraftSong, field: 'code' | 'name', value: string) {
 }
 
 const isRenamed = (baseId: string | null, title: unknown) =>
-  baseId !== null && slugify(text(title)) !== baseId
+  slugify(text(title)) !== baseId && songs.songs.some((song) => song.id === baseId)
 
 const inputBase =
   'focus rule w-full min-w-0 border bg-transparent px-1.5 py-1 text-sm hover:border-charcoal/50 dark:hover:border-cream/50'
