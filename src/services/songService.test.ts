@@ -22,32 +22,15 @@ describe('IDs', () => {
     expect(ids(normalizeSongs(songs))).toEqual(['be-my-star', 'ca-va-remix'])
   })
 
-  it('are kept from the data when they are strings', () => {
-    const songs = songList({ id: 'mine' }, { id: 7, title: 'Number' }, { id: '', title: 'Empty' })
-    expect(ids(normalizeSongs(songs))).toEqual(['mine', 'number', 'empty'])
+  it('ignore an id in the data', () => {
+    const songs = songList({ id: 'be-my-star', title: 'Other' }, { title: 'Be My Star' })
+    expect(ids(normalizeSongs(songs))).toEqual(['other', 'be-my-star'])
   })
 
-  it('add the first artist, then a number, when the slug is taken by an explicit id', () => {
-    const star = { title: 'Be My Star', artists: ['T.T. Star', 'Someone Else'] }
-    const songs = songList(
-      { id: 'be-my-star', title: 'Other' },
-      { id: 'be-my-star-t-t-star', title: 'Another' },
-      star,
-    )
-    expect(ids(normalizeSongs([songs[0], songs[2]]))).toEqual(['be-my-star', 'be-my-star-t-t-star'])
-    expect(ids(normalizeSongs(songs))[2]).toBe('be-my-star-t-t-star-1')
-  })
-
-  it('are not kept a second time', () => {
-    const songs = songList({ id: 'same', title: 'One' }, { id: 'same', title: 'Two' })
-    expect(ids(normalizeSongs(songs))).toEqual(['same', 'two'])
-  })
-
-  it('are still given to a title without letters or digits', () => {
-    const [first, second] = ids(normalizeSongs(songList({ title: '???' }, { title: '!!!' })))
-    expect(first).toBeTruthy()
-    expect(second).toBeTruthy()
-    expect(first).not.toBe(second)
+  it('are the title itself when it has no Latin letters or digits, on every load', async () => {
+    serve('/songs.json', songList({ title: ' 星 ' }, { title: 'Ω!' }, { title: '???' }))
+    expect(ids((await loadSongs()).songs)).toEqual(['星', 'ω!', '???'])
+    expect(ids((await loadSongs()).songs)).toEqual(['星', 'ω!', '???'])
   })
 })
 
@@ -59,6 +42,13 @@ describe('validation', () => {
     expect(() => validateSongs([{ ...songList({})[0], bpm: 'fast' }])).not.toThrow()
   })
 
+  it('tells apart titles without Latin letters or digits', () => {
+    expect(() => validateSongs(songList({ title: '星' }, { title: '月' }))).not.toThrow()
+    expect(() => validateSongs(songList({ title: '星' }, { title: ' 星' }))).toThrow(
+      'Song 2: invalid title',
+    )
+  })
+
   it('accepts the bundled list', () => {
     const files = import.meta.glob('/public/songs.json', { eager: true, import: 'default' })
     const bundled = files['/public/songs.json']
@@ -68,6 +58,7 @@ describe('validation', () => {
 
   it.each([
     ['title', { title: '' }],
+    ['title', { title: '  ' }],
     ['title', { title: 5 }],
     ['artists', { artists: [] }],
     ['artists', { artists: [1] }],

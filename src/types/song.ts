@@ -12,7 +12,7 @@ export interface Song {
   tags: string[]
 }
 
-/** A validated songs.json entry. IDs are assigned later, so one in the data is not checked. */
+/** A validated songs.json entry. IDs come from titles, so one in the data is ignored. */
 export type RawSong = Omit<Song, 'id'> & { id?: unknown }
 
 /** An entry that may still be invalid. Extra keys are not typed, but must be kept. */
