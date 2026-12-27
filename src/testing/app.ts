@@ -71,3 +71,23 @@ export const text = (e: { text: () => string }) => tidy(e.text())
 /** Waits until the page says these words. */
 export const says = (within: { text: () => string }, words: string) =>
   vi.waitFor(() => expect(text(within)).toContain(words))
+
+/** The chart on show, such as "Song 1 HARD", or null without one. */
+export function picked(app: VueWrapper) {
+  const chart = app.findAll('li').find((li) => text(li).includes('selected'))
+  return chart ? `${text(app.get('h2'))} ${text(chart).split(' ')[0]}` : null
+}
+
+/** Every chart Randomize can pick, in list order. It presses 16 times, so no more than 16 charts. */
+export async function drawable(app: VueWrapper) {
+  const random = vi.spyOn(Math, 'random')
+  const found = new Set<string>()
+  for (let i = 0; i < 16; i++) {
+    random.mockReturnValue((i + 0.5) / 16)
+    await press(app, 'Randomize')
+    const pick = picked(app)
+    if (pick) found.add(pick)
+  }
+  random.mockRestore()
+  return [...found]
+}
