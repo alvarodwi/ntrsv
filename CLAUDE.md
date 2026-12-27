@@ -8,6 +8,9 @@ synced over BroadcastChannel `ntrsv-lane`. Netlify deploys from `main`.
 ## Before working
 
 - Read `CONTRIBUTING.md` and follow the matching flow (song pack vs code change).
+- Code changes branch from `develop` and merge back with `--no-ff`. Song packs
+  branch from `main`, go to `main` by PR, then `main` is merged into `develop`.
+  A release fast-forwards `main` to `develop`.
 - Behavior specs live in `openspec/specs/`; read the relevant ones before
   changing behavior. Code changes go through OpenSpec (`/openspec-propose`,
   `/openspec-apply-change`, `/openspec-archive-change`). Never edit

@@ -29,7 +29,7 @@ One commit per group. The working tree already holds unrelated edits (`.gitignor
 
 ## 5. Branch model
 
-- [ ] 5.1 Rewrite the flows in `CONTRIBUTING.md`, and the matching lines in `CLAUDE.md`. Code changes branch from `develop` and merge back with `--no-ff`. Song packs (`public/songs.json`, plus the README count) branch from `main`, go to `main` by PR, and `main` is then merged into `develop`. A release bumps the version on `develop`, then runs `git merge --ff-only develop` on `main`. State that the first release with Bun waits for the Netlify settings and a passing deploy preview. Verify: both files agree, and neither says code changes go straight to `main`.
+- [x] 5.1 Rewrite the flows in `CONTRIBUTING.md`, and the matching lines in `CLAUDE.md`. Code changes branch from `develop` and merge back with `--no-ff`. Song packs (`public/songs.json`, plus the README count) branch from `main`, go to `main` by PR, and `main` is then merged into `develop`. A release bumps the version on `develop`, then runs `git merge --ff-only develop` on `main`. State that the first release with Bun waits for the Netlify settings and a passing deploy preview. Verify: both files agree, and neither says code changes go straight to `main`.
 
 ## 6. Integration check
 
