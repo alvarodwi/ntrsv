@@ -15,11 +15,7 @@ export function slugify(value: string): string {
 function generateSongId(song: DraftSong, usedIds: Set<string>): string {
   const title: unknown = song.title ?? ''
   const titleSlug = slugify(String(title))
-  if (!titleSlug) {
-    const fallback = crypto.randomUUID()
-    usedIds.add(fallback)
-    return fallback
-  }
+  if (!titleSlug) return crypto.randomUUID()
 
   let id = titleSlug
   if (usedIds.has(id)) {
@@ -34,7 +30,6 @@ function generateSongId(song: DraftSong, usedIds: Set<string>): string {
     }
   }
 
-  usedIds.add(id)
   return id
 }
 
@@ -46,6 +41,7 @@ export function normalizeSongs<T extends DraftSong>(raw: T[]): (T & { id: string
       typeof song.id === 'string' && song.id && !usedIds.has(song.id)
         ? song.id
         : generateSongId(song, usedIds)
+    usedIds.add(id)
 
     return {
       ...song,
