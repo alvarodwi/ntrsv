@@ -53,6 +53,15 @@ Import from `@/` instead of `../`, and end page component names in `Page`
 Known issues to pick from: "Known issues" in
 `openspec/changes/archive/2026-11-15-add-baseline-specs/proposal.md`.
 
+## SonarQube
+
+After a merge to `develop`, run `mise run sonar` on `develop`. It needs
+`SONAR_HOST_URL` and `SONAR_TOKEN` in `.env`; copy `.env.example` to start.
+Never commit either value, as this repo is public.
+
+The scan only reports and blocks nothing. The quality gate may be red on coverage
+until tests exist.
+
 ## Release
 
 Netlify builds and deploys automatically from `main`. To mark a release,

@@ -23,9 +23,9 @@ One commit per group. The working tree already holds unrelated edits (`.gitignor
 
 ## 4. Sonar
 
-- [ ] 4.1 Add `.env` and `.scannerwork/` to `.gitignore`, then `.env.example` with empty `SONAR_HOST_URL=` and `SONAR_TOKEN=`. Verify: `git check-ignore .env .scannerwork` lists both.
-- [ ] 4.2 Add `sonar-project.properties` (`sonar.projectKey=ntrsv`, `sonar.sources=src`, and shiniri's ignore of `typescript:S9383`), with no test or coverage settings. Add the `sonar` task to `mise.toml`, modelled on kirihari's: load `.env` for this task only, stop unless on `develop` with both variables set, run `bun install --frozen-lockfile`, then `bunx @sonar/scan@5.1.0` with `sonar.projectVersion` from `package.json`. Verify: `mise run sonar` on this branch stops with a clear message.
-- [ ] 4.3 Document the scan in `CONTRIBUTING.md`: run it after a merge to `develop`; it blocks nothing, and the gate may be red on coverage until tests exist. Verify: no tracked file holds the server's address or a token.
+- [x] 4.1 Add `.env` and `.scannerwork/` to `.gitignore`, then `.env.example` with empty `SONAR_HOST_URL=` and `SONAR_TOKEN=`. Verify: `git check-ignore .env .scannerwork` lists both.
+- [x] 4.2 Add `sonar-project.properties` (`sonar.projectKey=ntrsv`, `sonar.sources=src`, and shiniri's ignore of `typescript:S9383`), with no test or coverage settings. Add the `sonar` task to `mise.toml`, modelled on kirihari's: load `.env` for this task only, stop unless on `develop` with both variables set, run `bun install --frozen-lockfile`, then `bunx @sonar/scan@5.1.0` with `sonar.projectVersion` from `package.json`. Verify: `mise run sonar` on this branch stops with a clear message.
+- [x] 4.3 Document the scan in `CONTRIBUTING.md`: run it after a merge to `develop`; it blocks nothing, and the gate may be red on coverage until tests exist. Verify: no tracked file holds the server's address or a token.
 
 ## 5. Branch model
 
