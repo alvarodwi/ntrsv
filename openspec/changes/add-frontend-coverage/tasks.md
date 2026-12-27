@@ -16,9 +16,9 @@ Every group ends with `bun run format && bun run check && bun run build` passing
 
 ## 2. Randomizer
 
-- [ ] 2.1 Test filtering against the `song-filtering` spec through the main page: each filter, how they combine, reset, and paid-only albums. Verify: `filterStore.ts`, `songStore.ts` and `FilterPanel.vue` are at 80% of lines or more together.
-- [ ] 2.2 Test the draw and result against the `chart-randomizer` spec: candidates, the pick shown, and an empty pool. Verify: `randomizerStore.ts`, `RandomizerTab.vue` and `ResultPanel.vue` are at 80% of lines or more together.
-- [ ] 2.3 Test the main page against the `app-shell` spec: tabs, theme button, version, opening the lane cover, a song list that fails to load, and a list changed in another window. Verify: `HomePage.vue` is at 80% of lines or more.
+- [x] 2.1 Test filtering against the `song-filtering` spec through the main page: each filter, how they combine, reset, and paid-only albums. Verify: `filterStore.ts`, `songStore.ts` and `FilterPanel.vue` are at 80% of lines or more together.
+- [x] 2.2 Test the draw and result against the `chart-randomizer` spec: candidates, the pick shown, and an empty pool. Verify: `randomizerStore.ts`, `RandomizerTab.vue` and `ResultPanel.vue` are at 80% of lines or more together.
+- [x] 2.3 Test the main page against the `app-shell` spec: tabs, theme button, version, opening the lane cover, a song list that fails to load, and a list changed in another window. Verify: `HomePage.vue` is at 80% of lines or more.
 
 ## 3. Lane cover and sync
 
@@ -56,3 +56,14 @@ Each session adds what the next ones need: helpers added, traps found, and the c
 - After adding packages, the build failed on a stale `node_modules`. `bun install --force --frozen-lockfile` fixed it.
 - Bug fixed: an explicit `id` was not counted as used, so another song could get the same ID.
 - Lines: `songService.ts` 98%, `themes.ts` 100%, overall 53%.
+
+### Group 2
+
+- Helpers in `app.ts`: `picked` (the chart on show, or null) and `drawable` (every chart Randomize can pick, for pools of up to 16).
+- `text` does separate siblings that Vue condensed to one space, so a chart in the result reads `EXPERT selected 15`.
+- `changedElsewhere` in `HomePage.test.ts` plays a song list changed in another window. Move it to `src/testing/` if group 3 needs it for `/lane`.
+- For the editor's inputs in group 4, `named(app, 'input', 'Song 1 title')` works, as they have an `aria-label`. The rating sliders don't, so `FilterPanel.test.ts` finds them through their label.
+- Left for 3.1: the messages a pick or an empty pool sends, and "No matches" ending on a pick from another window.
+- Not testable in happy-dom, so still checked by hand: the `md` breakpoint, the colors and the pinned Randomize button.
+- No bugs found against the three specs.
+- Lines: every file of the group 100%, overall 70%.
