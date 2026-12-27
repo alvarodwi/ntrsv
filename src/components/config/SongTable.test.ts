@@ -214,6 +214,13 @@ describe('editing', () => {
     expect(stored().map((song) => song.album)).toEqual([added, added, two])
   })
 
+  it('has no changes once an album is changed back', async () => {
+    await album(1).setValue('TWO')
+    expect(text(app)).toContain('1 change')
+    await album(1).setValue('ONE')
+    expect(text(app)).toContain('no changes')
+  })
+
   it('warns that a new title changes the ID, until the old one is back', async () => {
     expect(text(app)).not.toContain(renameWarning)
     await enter('Song 2 title', 'Middle (Remix)')

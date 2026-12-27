@@ -171,7 +171,10 @@ function setAlbum(key: string, song: DraftSong, code: string) {
     return
   }
   newAlbumRows.delete(key)
-  song.album = { code, name: draftAlbums.value.find((album) => album.code === code)?.name ?? '' }
+  const name = draftAlbums.value.find((album) => album.code === code)?.name ?? ''
+  // Set in place: the order of the keys counts when the draft is compared with the active list.
+  setAlbumField(song, 'code', code)
+  setAlbumField(song, 'name', name)
 }
 
 function setAlbumField(song: DraftSong, field: 'code' | 'name', value: string) {
