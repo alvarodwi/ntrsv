@@ -44,6 +44,10 @@ export default defineConfigWithVueTs(
     },
   },
   {
+    files: ['**/*.test.ts'],
+    rules: { '@typescript-eslint/require-await': 'off' },
+  },
+  {
     files: ['src/**'],
     rules: { 'no-restricted-imports': ['error', { patterns: [parentImport] }] },
   },
@@ -66,6 +70,7 @@ export default defineConfigWithVueTs(
   },
   {
     files: ['src/services/**'],
+    ignores: ['**/*.test.ts'],
     rules: {
       'no-restricted-imports': [
         'error',

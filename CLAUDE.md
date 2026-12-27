@@ -21,7 +21,9 @@ synced over BroadcastChannel `ntrsv-lane`. Netlify deploys from `main`.
 ## Checks
 
 - `bun run format && bun run check && bun run build`. `check` covers formatting,
-  lint and types. No test suite exists.
+  lint, types and tests.
+- `bun run test` runs the tests alone; `bun run test --coverage` adds line coverage
+  and writes `coverage/lcov.info`.
 - `.githooks/pre-commit` runs `check`. Enable it once per clone:
   `git config core.hooksPath .githooks`.
 - Oxfmt formats markdown too. OpenSpec and agents write unformatted `.md`,
@@ -34,6 +36,17 @@ synced over BroadcastChannel `ntrsv-lane`. Netlify deploys from `main`.
 - Import from `@/`, never `../`.
 - Page components in `src/pages/` end in `Page` (`HomePage.vue`).
 - Fix lint findings in the code; no `eslint-disable`.
+
+## Tests
+
+- Tests sit beside their source as `*.test.ts`. What they share is in
+  `src/testing/`, which the app never imports: `app.ts` (opens the app at `/` or
+  `/lane`, finds elements by accessible name, cleans up), `server.ts` (answers
+  `fetch`; an unknown request fails its test) and `songs.ts` (invented songs).
+- A UI change needs a component test. Open the real app and assert on text, roles,
+  labels, stored values and messages sent, not on CSS classes or snapshots.
+- The scenarios in `openspec/specs/` say what to test. Never write a test that locks
+  in wrong behavior.
 
 ## Data
 
