@@ -65,28 +65,38 @@ The system SHALL let the user clear the custom override, which reloads the bundl
 
 ### Requirement: Song ID assignment
 
-Every loaded song SHALL receive an ID unique within the list. A string `id` field in the data SHALL be kept if not already used. Otherwise the ID SHALL be the slugified title. If that slug is already used by an explicit `id`, the ID SHALL be the title slug plus first-artist slug, then a numeric suffix.
+Every loaded song SHALL receive an ID unique within the list, derived only from its title. The ID SHALL be the title slug. If a title has no Latin letters or digits, its slug SHALL be the title itself, trimmed and lowercased. The same title SHALL give the same ID on every load and in every window. An `id` field in the data SHALL be ignored.
 
 #### Scenario: Data has no ids
 
 - **WHEN** songs without `id` fields are loaded
 - **THEN** each song's ID is its slugified title (e.g. "Be My Star" becomes `be-my-star`)
 
+#### Scenario: Title slug taken by explicit id
+
+- **WHEN** a song titled "Other" has `id` `be-my-star` and another song titled "Be My Star" has no `id`
+- **THEN** their IDs are `other` and `be-my-star`, with no suffix
+
+#### Scenario: Title without Latin letters or digits
+
+- **WHEN** a list with a song titled "星" is loaded twice, or in two windows
+- **THEN** the song's ID is `星` each time
+
+#### Scenario: Untouched songs keep their IDs
+
+- **WHEN** the active list has a song with an explicit `id` and one titled "星", and the user edits the tags of a third song and presses Apply
+- **THEN** the review lists only the third song, as changed
+
 #### Scenario: Duplicate titles
 
 - **WHEN** two songs share a title
 - **THEN** the list fails song entry validation and no IDs are assigned
 
-#### Scenario: Title slug taken by explicit id
-
-- **WHEN** one song has `id` `be-my-star` and another song titled "Be My Star" by "T.T. Star" has no `id`
-- **THEN** the second gets `be-my-star-t-t-star`, and further collisions get a numeric suffix
-
 ### Requirement: Song entry validation
 
 Every song entry SHALL be an object with:
 
-- a non-empty string `title`
+- a string `title` with at least one character that is not a space
 - a non-empty array of strings `artists`
 - an `album` object with string `name` and `code`
 - an `access` of `free` or `paid`
@@ -100,6 +110,11 @@ Across the list, title slugs and sort numbers SHALL be unique, and each album co
 
 - **WHEN** an entry has all required fields with the right types
 - **THEN** it passes validation
+
+#### Scenario: Blank title
+
+- **WHEN** an entry's `title` is `"  "`
+- **THEN** it fails validation on `title`
 
 #### Scenario: Unknown difficulty key
 
@@ -135,6 +150,11 @@ Across the list, title slugs and sort numbers SHALL be unique, and each album co
 
 - **WHEN** song 5 has title "Be My Star" and song 9 has title "be my star!"
 - **THEN** validation fails naming song 9 and `title`
+
+#### Scenario: Titles without Latin letters or digits
+
+- **WHEN** a list has the titles "星" and "月"
+- **THEN** they do not clash and the list passes validation
 
 #### Scenario: Duplicate sort number
 

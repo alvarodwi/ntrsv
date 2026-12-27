@@ -9,7 +9,7 @@
 ## 2. Closing
 
 - [x] 2.1 Run `bun run format && bun run check && bun run build` and `openspec validate --all`. Verify: all pass.
-- [ ] 2.2 By hand, with the main window and the popup open together, apply a list with a song titled `星` and pick it from each window. Verify: the other window shows it.
+- [x] 2.2 By hand, with the main window and the popup open together, apply a list with a song titled `星` and pick it from each window. Verify: the other window shows it.
 
 ## Workflow follow-up
 
