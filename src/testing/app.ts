@@ -31,6 +31,16 @@ export async function openApp(path: '/' | '/lane') {
   return mount(App, { attachTo: document.body, global: { plugins: [pinia, router] } })
 }
 
+/** Reloads the main page: the app starts over with only what is in storage. */
+export async function reload(app: VueWrapper) {
+  await settle()
+  app.unmount()
+  disposePinia(pinia)
+  pinia = createPinia()
+  setActivePinia(pinia)
+  return openApp('/')
+}
+
 // What outlives a mounted app. `lastApplied` in useLaneSync.ts can't be reset, so use a different filter in each sync test.
 afterEach(async () => {
   // The lane cover starts listening only once its songs are in.
