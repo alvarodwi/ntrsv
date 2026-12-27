@@ -27,8 +27,8 @@ Every group ends with `bun run format && bun run check && bun run build` passing
 
 ## 4. Song editor
 
-- [ ] 4.1 Test the draft against the `song-editor` spec: start, import, persistence, add and delete rows, check, diff, apply and discard. Verify: `songDraftStore.ts` is at 80% of lines or more.
-- [ ] 4.2 Test the table through the Config tab: viewing, every editable field, the new album inputs, the rename warning, validation messages, review and confirm, import over an open draft, export and reset. Verify: `SongTable.vue` is at 80% of lines or more.
+- [x] 4.1 Test the draft against the `song-editor` spec: start, import, persistence, add and delete rows, check, diff, apply and discard. Verify: `songDraftStore.ts` is at 80% of lines or more.
+- [x] 4.2 Test the table through the Config tab: viewing, every editable field, the new album inputs, the rename warning, validation messages, review and confirm, import over an open draft, export and reset. Verify: `SongTable.vue` is at 80% of lines or more.
 
 ## 5. Closing
 
@@ -76,3 +76,12 @@ Each session adds what the next ones need: helpers added, traps found, and the c
 - Bug fixed: after taking over filters from another tab, changing them and then changing back sent no `SYNC_FILTER`, so the other windows kept the older filters.
 - Still checked by hand: both real windows together, the opaque background, the difficulty colors and the band.
 - Lines: every file of the group 100%, overall 75%.
+
+### Group 4
+
+- Helper in `app.ts`: `reload`, which starts the main page over with only what is in storage.
+- happy-dom has no `confirm` or `prompt`, so stub them with `vi.stubGlobal`. The artists and tags fields save on `change`, which `setValue` doesn't send for an input.
+- Bug fixed: choosing another album and then the old one again still counted as a change, so Discard asked for confirmation.
+- `bugs.md` has three entries for 5.2, all about the editor. No test covers what they describe.
+- Still checked by hand: the real file picker and download, the sticky toolbar, and the focus and Escape key in the review dialog.
+- Lines: both files of the group 100%, overall 99.8%.
