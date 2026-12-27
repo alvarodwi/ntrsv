@@ -18,7 +18,7 @@ git config core.hooksPath .githooks
 ```
 
 The hook runs `bun run check` (formatting, lint, types and tests) before each commit.
-`mise.toml` pins the Bun version.
+`mise.toml` pins the Bun version; `netlify.toml` repeats it for deploys.
 
 ## A. Song pack update (data only)
 
@@ -85,6 +85,6 @@ test stops it. The scan itself only reports and blocks nothing.
    merged back: merge `main` into `develop` and try again.
 3. Push both branches. Netlify builds and deploys `main`.
 
-The first release with Bun must wait until Netlify's build command and
-`BUN_VERSION` are set in its dashboard and a deploy preview passes. Until then
-`main` keeps building with its old setup.
+`netlify.toml` sets the build command and `BUN_VERSION`, and overrides the Netlify
+dashboard. The first release with Bun must wait until a deploy preview of `develop`
+passes. Until then `main` keeps building with its old setup.
