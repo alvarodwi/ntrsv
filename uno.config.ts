@@ -3,7 +3,6 @@ import { createLocalFontProcessor } from '@unocss/preset-web-fonts/local'
 import { defineConfig, presetWind3, presetIcons, presetAttributify, presetWebFonts } from 'unocss'
 
 export default defineConfig({
-  dark: 'class',
   presets: [
     presetWind3(),
     presetAttributify(),

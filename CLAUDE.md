@@ -17,11 +17,20 @@ synced over BroadcastChannel `ntrsv-lane`. Netlify deploys from `main`.
 
 ## Checks
 
-- `bun run format && bun run lint && bun run check && bun run build`. No test suite exists.
+- `bun run format && bun run check && bun run build`. `check` covers formatting,
+  lint and types. No test suite exists.
+- `.githooks/pre-commit` runs `check`. Enable it once per clone:
+  `git config core.hooksPath .githooks`.
 - Oxfmt formats markdown too. OpenSpec and agents write unformatted `.md`,
   so run `bun run format` before `bun run check`. `.agents/` and `.claude/` are
   tool-managed and Oxfmt ignores them.
 - Touching lane sync: verify with the main window and the popup open together.
+
+## Code
+
+- Import from `@/`, never `../`.
+- Page components in `src/pages/` end in `Page` (`HomePage.vue`).
+- Fix lint findings in the code; no `eslint-disable`.
 
 ## Data
 

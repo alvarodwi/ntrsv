@@ -15,7 +15,7 @@ const lane = useLaneSync()
 
 onMounted(() => {
   lane.init()
-  songs.load()
+  songs.load().catch((error: unknown) => console.error('Could not load the song list.', error))
   onCustomSongsChange(() => songs.load())
 })
 

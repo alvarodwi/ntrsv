@@ -2,6 +2,18 @@
 
 Two kinds of change, two flows.
 
+## Setup
+
+Once per clone:
+
+```sh
+bun install
+git config core.hooksPath .githooks
+```
+
+The hook runs `bun run check` (formatting, lint and types) before each commit.
+`mise.toml` pins the Bun version.
+
 ## A. Song pack update (data only)
 
 For new in-game song packs. Touches `public/songs.json` only.
@@ -28,12 +40,15 @@ Specs in `openspec/specs/` describe current behavior and are the source of truth
 3. Implement: `/openspec-apply-change` works through `tasks.md`.
 4. Branch: `feat/<name>` or `fix/<name>`; Conventional Commits
    (`feat:`, `fix:`, `chore:`).
-5. Check: `bun run format && bun run lint && bun run check && bun run build`. There are no automated
+5. Check: `bun run format && bun run check && bun run build`. There are no automated
    tests; verify by hand, including the lane cover popup if sync is touched
    (open both windows and randomize from each).
 6. Archive: `/openspec-archive-change` merges delta specs into `openspec/specs/`.
    Do this in the same PR, before merging.
 7. Never edit `openspec/specs/` directly; go through a change.
+
+Import from `@/` instead of `../`, and end page component names in `Page`
+(`HomePage.vue`). ESLint enforces the first.
 
 Known issues to pick from: "Known issues" in
 `openspec/changes/archive/2026-11-15-add-baseline-specs/proposal.md`.
