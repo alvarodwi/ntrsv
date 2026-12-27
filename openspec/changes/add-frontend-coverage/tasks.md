@@ -32,9 +32,9 @@ Every group ends with `bun run format && bun run check && bun run build` passing
 
 ## 5. Closing
 
-- [ ] 5.1 Run `bun run test --coverage`. Verify: at least 80% of lines overall. If not, close the gap in the files with the most uncovered lines.
-- [ ] 5.2 If `bugs.md` exists, go through it with the owner and record a decision for each entry. Verify: every entry ends with one.
-- [ ] 5.3 From a clean clone of the branch, run `bun install --frozen-lockfile && bun run check && bun run build`, and run `openspec validate --all` in the repo. Verify: all pass.
+- [x] 5.1 Run `bun run test --coverage`. Verify: at least 80% of lines overall. If not, close the gap in the files with the most uncovered lines.
+- [x] 5.2 If `bugs.md` exists, go through it with the owner and record a decision for each entry. Verify: every entry ends with one.
+- [x] 5.3 From a clean clone of the branch, run `bun install --frozen-lockfile && bun run check && bun run build`, and run `openspec validate --all` in the repo. Verify: all pass.
 
 ## Workflow follow-up
 
@@ -85,3 +85,9 @@ Each session adds what the next ones need: helpers added, traps found, and the c
 - `bugs.md` has three entries for 5.2, all about the editor. No test covers what they describe.
 - Still checked by hand: the real file picker and download, the sticky toolbar, and the focus and Escape key in the review dialog.
 - Lines: both files of the group 100%, overall 99.8%.
+
+### Group 5
+
+- Decisions on `bugs.md`: the rename warning and the misplaced error mark are fixed, each in its own `fix:` commit with a test. The lost IDs wait for their own OpenSpec change, so keep that entry in view when archiving.
+- In the clean clone, the parts of `check` and `build` ran side by side instead of as one chain. The same commands ran, and all passed.
+- Lines: overall 99.8% (529 of 530), 155 tests.
