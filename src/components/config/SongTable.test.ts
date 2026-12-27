@@ -192,7 +192,7 @@ describe('editing', () => {
   it('toggles the access both ways', async () => {
     await press(app, 'Song 1 access: free, toggle')
     await press(app, 'Song 1 access: paid, toggle')
-    button(app, 'Song 1 access: free, toggle')
+    expect(has('Song 1 access: free, toggle')).toBe(true)
   })
 
   it('suggests the tags of the draft', async () => {
