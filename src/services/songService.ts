@@ -169,7 +169,7 @@ export function setCustomSongs(raw: unknown[]): Song[] {
 
 const SONG_KEYS = ['title', 'artists', 'album', 'access', 'charts', 'sortNumber', 'tags']
 
-// songs.json shape: no ids, known keys first, sorted by sortNumber. Prettier collapses arrays later.
+// songs.json shape: no ids, known keys first, sorted by sortNumber. Oxfmt collapses arrays later.
 export function toSongsJson(songs: object[]): string {
   const ordered = [...songs]
     .sort((a: any, b: any) => a.sortNumber - b.sortNumber)

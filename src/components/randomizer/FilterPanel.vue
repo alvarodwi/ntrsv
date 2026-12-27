@@ -131,7 +131,7 @@ const toggleOff = 'rule hover:bg-charcoal/6 dark:hover:bg-cream/8'
         Albums
       </h3>
       <div
-        class="rule-ink flex gap-1 overflow-x-auto border-b-2 pt-1 [scrollbar-width:none] md:sticky md:top-0 md:max-h-dvh md:flex-col md:gap-px md:overflow-x-visible md:overflow-y-auto md:border-b-0"
+        class="rule-ink flex [scrollbar-width:none] gap-1 overflow-x-auto border-b-2 pt-1 md:sticky md:top-0 md:max-h-dvh md:flex-col md:gap-px md:overflow-x-visible md:overflow-y-auto md:border-b-0"
       >
         <button
           v-for="(album, i) in songs.allAlbums"

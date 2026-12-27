@@ -10,8 +10,8 @@ One commit per group. The working tree already holds unrelated edits (`.gitignor
 
 ## 2. Oxfmt replaces Prettier
 
-- [ ] 2.1 Add `oxfmt` pinned at `0.84.0` and `.oxfmtrc.json` (`semi: false`, `singleQuote: true`, `printWidth: 100`, `sortTailwindcss: {}`, ignoring `.agents/**` and `.claude/**`). Remove `prettier`, `prettier-plugin-tailwindcss`, `.prettierrc` and `.prettierignore`; keep `eslint-config-prettier`. Set `format` to `oxfmt` and `check` to `oxfmt --check`. Verify: after `bun run format`, `bun run check` passes, `public/songs.json` is unchanged, and `FilterPanel.vue` is the only source file changed.
-- [ ] 2.2 Update the text that names Prettier in `CLAUDE.md` and the `toSongsJson` comment in `songService.ts`. Verify: `git grep -i prettier` finds only `eslint-config-prettier`, `bun.lock` and `openspec/changes/`.
+- [x] 2.1 Add `oxfmt` pinned at `0.84.0` and `.oxfmtrc.json` (`semi: false`, `singleQuote: true`, `printWidth: 100`, `sortTailwindcss: {}`, ignoring `.agents/**` and `.claude/**`). Remove `prettier`, `prettier-plugin-tailwindcss`, `.prettierrc` and `.prettierignore`; keep `eslint-config-prettier`. Set `format` to `oxfmt` and `check` to `oxfmt --check`. Verify: after `bun run format`, `bun run check` passes, `public/songs.json` is unchanged, and `FilterPanel.vue` is the only source file changed.
+- [x] 2.2 Update the text that names Prettier in `CLAUDE.md` and the `toSongsJson` comment in `songService.ts`. Verify: `git grep -i prettier` finds only `eslint-config-prettier`, `bun.lock` and `openspec/changes/`.
 
 ## 3. ESLint config, code fixes and one `check`
 

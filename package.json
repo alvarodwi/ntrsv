@@ -1,13 +1,13 @@
 {
   "name": "ntrsv",
-  "private": true,
   "version": "1.5.0",
+  "private": true,
   "type": "module",
   "scripts": {
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
-    "format": "prettier . --write",
-    "check": "prettier . --check",
+    "format": "oxfmt",
+    "check": "oxfmt --check",
     "dev": "vite",
     "build": "vue-tsc -b && vite build",
     "preview": "vite preview"
@@ -41,8 +41,7 @@
     "eslint-plugin-unused-imports": "^4.4.1",
     "eslint-plugin-vue": "^10.12.1",
     "globals": "^17.14.0",
-    "prettier": "^3.10.1",
-    "prettier-plugin-tailwindcss": "^0.8.1",
+    "oxfmt": "0.84.0",
     "typescript": "~6.0.3",
     "typescript-eslint": "^8.72.2",
     "unocss": "^66.13.0",

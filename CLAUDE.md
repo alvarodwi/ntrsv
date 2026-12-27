@@ -18,9 +18,9 @@ synced over BroadcastChannel `ntrsv-lane`. Netlify deploys from `main`.
 ## Checks
 
 - `bun run format && bun run lint && bun run check && bun run build`. No test suite exists.
-- Prettier formats markdown too. OpenSpec and agents write unformatted `.md`,
+- Oxfmt formats markdown too. OpenSpec and agents write unformatted `.md`,
   so run `bun run format` before `bun run check`. `.agents/` and `.claude/` are
-  tool-managed and prettier-ignored.
+  tool-managed and Oxfmt ignores them.
 - Touching lane sync: verify with the main window and the popup open together.
 
 ## Data
