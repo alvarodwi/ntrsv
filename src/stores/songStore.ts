@@ -16,7 +16,8 @@ export const useSongStore = defineStore('songs', {
       return (id: string) => state.songs.find((s) => s.id === id)
     },
 
-    allTags: (state) => [...new Set(state.songs.flatMap((s) => s.tags))].sort(),
+    allTags: (state) =>
+      [...new Set(state.songs.flatMap((s) => s.tags))].sort((a, b) => a.localeCompare(b)),
 
     allAlbums: (state) => [...new Map(state.songs.map((s) => [s.album.code, s.album])).values()],
 

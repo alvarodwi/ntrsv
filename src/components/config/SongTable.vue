@@ -155,7 +155,9 @@ const draftAlbums = computed(() => {
 })
 
 const draftTags = computed(() =>
-  [...new Set(draft.songs.flatMap((song) => strings(song.tags)))].sort(),
+  [...new Set(draft.songs.flatMap((song) => strings(song.tags)))].sort((a, b) =>
+    a.localeCompare(b),
+  ),
 )
 
 // rows entering a brand-new album show code + name inputs instead of the select
