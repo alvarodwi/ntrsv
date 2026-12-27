@@ -4,17 +4,10 @@ import { expect, it, vi } from 'vitest'
 import { button, openApp, picked, press, says, text } from '@/testing/app'
 import { asked, serve, settle } from '@/testing/server'
 import { songList } from '@/testing/songs'
+import { changedElsewhere } from '@/testing/windows'
 
 const isCurrent = (app: VueWrapper, tab: string) =>
   button(app, tab).attributes('aria-current') === 'page'
-
-/** What the browser does here when another window saves a song list, or removes it with null. */
-function changedElsewhere(songs: ReturnType<typeof songList> | null) {
-  const key = 'ntrsv-songs-json-override'
-  if (songs) localStorage.setItem(key, JSON.stringify(songs))
-  else localStorage.removeItem(key)
-  window.dispatchEvent(new StorageEvent('storage', { key }))
-}
 
 it('has the tabs, the lane cover and the theme button in the top bar', async () => {
   const app = await openApp('/')

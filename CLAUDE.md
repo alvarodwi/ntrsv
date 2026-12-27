@@ -42,7 +42,8 @@ synced over BroadcastChannel `ntrsv-lane`. Netlify deploys from `main`.
 - Tests sit beside their source as `*.test.ts`. What they share is in
   `src/testing/`, which the app never imports: `app.ts` (opens the app at `/` or
   `/lane`, finds elements by accessible name, cleans up), `server.ts` (answers
-  `fetch`; an unknown request fails its test) and `songs.ts` (invented songs).
+  `fetch`; an unknown request fails its test), `songs.ts` (invented songs) and
+  `windows.ts` (plays the other window; an unexpected message fails its test).
 - A UI change needs a component test. Open the real app and assert on text, roles,
   labels, stored values and messages sent, not on CSS classes or snapshots.
 - The scenarios in `openspec/specs/` say what to test. Never write a test that locks
