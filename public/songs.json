@@ -1477,5 +1477,175 @@
     },
     "sortNumber": 87,
     "tags": ["Battle"]
+  },
+  {
+    "title": "In Neverland",
+    "artists": ["Cosmograph", "pernelle"],
+    "album": {
+      "name": "T.T.S EXTENSION PACK V.3",
+      "code": "TTS_EP_V3"
+    },
+    "access": "free",
+    "charts": {
+      "CASUAL": 3,
+      "NORMAL": 6,
+      "HARD": 10,
+      "EXPERT": 14
+    },
+    "sortNumber": 88,
+    "tags": ["Event", "Vocal"]
+  },
+  {
+    "title": "Hands up High",
+    "artists": ["Cosmograph", "laco", "ember"],
+    "album": {
+      "name": "T.T.S EXTENSION PACK V.3",
+      "code": "TTS_EP_V3"
+    },
+    "access": "paid",
+    "charts": {
+      "CASUAL": 4,
+      "NORMAL": 8,
+      "HARD": 13,
+      "EXPERT": 16
+    },
+    "sortNumber": 89,
+    "tags": ["Story", "Vocal"]
+  },
+  {
+    "title": "ICE DRAGON SAGA",
+    "artists": ["Nauts"],
+    "album": {
+      "name": "T.T.S EXTENSION PACK V.3",
+      "code": "TTS_EP_V3"
+    },
+    "access": "paid",
+    "charts": {
+      "CASUAL": 1,
+      "NORMAL": 6,
+      "HARD": 11,
+      "EXPERT": 15
+    },
+    "sortNumber": 90,
+    "tags": ["Event"]
+  },
+  {
+    "title": "Dragon Dungeon Run",
+    "artists": ["Nauts", "steelplus"],
+    "album": {
+      "name": "T.T.S EXTENSION PACK V.3",
+      "code": "TTS_EP_V3"
+    },
+    "access": "paid",
+    "charts": {
+      "CASUAL": 2,
+      "NORMAL": 5,
+      "HARD": 9,
+      "EXPERT": 13
+    },
+    "sortNumber": 91,
+    "tags": ["Event"]
+  },
+  {
+    "title": "Christmas Travel",
+    "artists": ["Nauts"],
+    "album": {
+      "name": "T.T.S EXTENSION PACK V.3",
+      "code": "TTS_EP_V3"
+    },
+    "access": "paid",
+    "charts": {
+      "CASUAL": 1,
+      "NORMAL": 6,
+      "HARD": 9,
+      "EXPERT": 12
+    },
+    "sortNumber": 92,
+    "tags": ["Event"]
+  },
+  {
+    "title": "Scardi",
+    "artists": ["Feryquitous"],
+    "album": {
+      "name": "T.T.S EXTENSION PACK V.3",
+      "code": "TTS_EP_V3"
+    },
+    "access": "paid",
+    "charts": {
+      "CASUAL": 3,
+      "NORMAL": 7,
+      "HARD": 12,
+      "EXPERT": 17
+    },
+    "sortNumber": 93,
+    "tags": ["Battle"]
+  },
+  {
+    "title": "Annihilio",
+    "artists": ["Zekk"],
+    "album": {
+      "name": "T.T.S EXTENSION PACK V.3",
+      "code": "TTS_EP_V3"
+    },
+    "access": "paid",
+    "charts": {
+      "CASUAL": 4,
+      "NORMAL": 9,
+      "HARD": 13,
+      "EXPERT": 18
+    },
+    "sortNumber": 94,
+    "tags": ["Battle"]
+  },
+  {
+    "title": "Stronghold Land Eater",
+    "artists": ["Cosmograph"],
+    "album": {
+      "name": "T.T.S EXTENSION PACK V.3",
+      "code": "TTS_EP_V3"
+    },
+    "access": "paid",
+    "charts": {
+      "CASUAL": 3,
+      "NORMAL": 7,
+      "HARD": 12,
+      "EXPERT": 16
+    },
+    "sortNumber": 95,
+    "tags": ["Battle"]
+  },
+  {
+    "title": "Beautiful Me",
+    "artists": ["Artive Sound", "Cosmograph", "Sunnie"],
+    "album": {
+      "name": "T.T.S EXTENSION PACK V.3",
+      "code": "TTS_EP_V3"
+    },
+    "access": "paid",
+    "charts": {
+      "CASUAL": 3,
+      "NORMAL": 7,
+      "HARD": 11,
+      "EXPERT": 15
+    },
+    "sortNumber": 96,
+    "tags": ["Event", "Vocal"]
+  },
+  {
+    "title": "MIND OVER",
+    "artists": ["NieN"],
+    "album": {
+      "name": "T.T.S EXTENSION PACK V.3",
+      "code": "TTS_EP_V3"
+    },
+    "access": "paid",
+    "charts": {
+      "CASUAL": 5,
+      "NORMAL": 11,
+      "HARD": 15,
+      "EXPERT": 19
+    },
+    "sortNumber": 97,
+    "tags": ["Battle"]
   }
 ]
