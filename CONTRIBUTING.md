@@ -37,6 +37,9 @@ without waiting for unreleased code.
 4. Update the song count/date in README if it's stated there.
 5. Commit: `feat: update song list to include <pack name>`
 6. Open a PR to `main`, titled `[Patch] <EVENT NAME> (MM/DD/YY)`.
+   Start the body with `Added N new songs from <pack name>`, then list the new songs
+   in a table: `#` (`sortNumber`), title, artists, access, the four chart ratings
+   and tags. See [#7](https://github.com/alvarodwi/ntrsv/pull/7) for an example.
 7. After it merges, merge `main` into `develop`. Otherwise the next release can't
    fast-forward.
 
